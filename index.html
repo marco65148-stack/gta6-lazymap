@@ -37,6 +37,12 @@ button,input,textarea{font:inherit;color:inherit}
 .stars i{font-style:normal;color:#4b3a63}
 .stars i.on{color:var(--gold);text-shadow:0 0 8px rgba(255,200,61,.75)}
 .top .cash{color:var(--green);font-size:18px;text-shadow:0 0 10px rgba(61,220,132,.45)}
+.cur{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:6px;padding:4px 14px;border-radius:12px;border:2px solid var(--cyan);
+  background:linear-gradient(90deg,rgba(46,230,255,.18),rgba(123,44,255,.12));cursor:pointer;text-align:left;font-weight:700}
+.cur b{font:900 15px/1 var(--display);color:var(--cyan);letter-spacing:1px;flex:0 0 auto}
+.cur .cn{color:#fff;font:900 20px/1 var(--display);letter-spacing:.5px}
+.cur .cs{min-width:0;color:var(--muted);font-weight:400;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.cur .go{flex:0 0 auto;color:var(--cyan)}
 @media (max-width:600px){.top .wanted{margin-left:0;width:100%}.stars{font-size:17px}.top .cash{font-size:15px}}
 
 /* ---- 章節時間軸 ---- */
@@ -52,8 +58,12 @@ button,input,textarea{font:inherit;color:inherit}
 .tl-arrow{color:var(--pink);font-weight:700;flex:0 0 auto}
 
 /* ---- 版面 ---- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding-top:16px;padding-bottom:40px;align-items:start}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding-top:16px;padding-bottom:40px;align-items:start}
 @media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:981px){
+  /* 桌機：地圖欄黏在畫面上，捲左邊步驟清單時地圖一直看得到 */
+  .col-map{position:sticky;top:calc(var(--tl-h) + 8px);max-height:calc(100vh - var(--tl-h) - 16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+}
 section,article{scroll-margin-top:calc(var(--tl-h) + 10px)}
 
 /* ---- 不可逆紅色關卡 ---- */
@@ -92,15 +102,62 @@ section,article{scroll-margin-top:calc(var(--tl-h) + 10px)}
 .blk.now{border:2px solid var(--red);background:linear-gradient(180deg,rgba(255,59,59,.16),rgba(255,59,59,.05))}
 .blk.now h3{color:#ff8f8f}.blk.now h3 .n{background:var(--red);color:#fff}
 .blk.later h3 .n{background:var(--green);color:#03200f}
-.steps{margin:0;padding:0;list-style:none;counter-reset:st}
-@media (min-width:1100px){.steps.long{columns:2;column-gap:18px}}
-.steps li{break-inside:avoid;display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
-.steps li::before{counter-increment:st;content:counter(st);flex:0 0 26px;height:24px;border-radius:6px;background:rgba(255,200,61,.16);color:var(--gold);font:700 13px/24px var(--display);text-align:center}
-.steps .nm{font-weight:600}
-.steps .tip{display:block;font-size:13px;color:var(--muted)}
-.steps li.gate-step{border:2px solid var(--red);border-radius:8px;padding:6px 6px 6px 16px;margin:4px 0;
-  background:repeating-linear-gradient(-45deg,var(--tape) 0 6px,#111 6px 12px) left/8px 100% no-repeat,rgba(255,59,59,.18)}
-.steps li.gate-step::before{background:var(--red);color:#fff;content:"⛔"}
+.gate .gojump{margin-top:6px;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-weight:800;cursor:pointer}
+/* ---- 照順序的步驟清單 ---- */
+.order-hint{margin:0 0 8px;font-size:13px;color:#ffd27a}
+.slist{margin:0;padding:0;list-style:none;position:relative}
+.step{display:flex;align-items:stretch;gap:4px;border-bottom:1px dashed rgba(255,255,255,.09);scroll-margin-top:calc(var(--tl-h) + 12px);border-radius:10px;transition:background .2s}
+.step .sopen{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;min-height:48px;padding:7px 4px;border:0;background:transparent;text-align:left;cursor:pointer;border-radius:10px}
+.step .sopen:hover{background:rgba(255,255,255,.05)}
+.sno{position:relative;flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1b0b00;font:900 17px/1 var(--display);letter-spacing:0;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.sno i{display:none;position:absolute;right:-5px;top:-5px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#03200f;font:900 13px/20px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #12061f}
+.sbody{display:block;min-width:0;line-height:1.35}
+.sbody .nm{font-weight:700;font-size:16px}
+.sbody .en{display:inline;margin-left:6px;font-size:12px;color:var(--muted);letter-spacing:.3px}
+.sbody .meta{display:block;font-size:13px;color:#cfe9ff}
+.sbody .meta b{color:var(--gold);font-weight:700}
+.sbody .tip{display:block;font-size:13px;color:var(--muted)}
+.step.side{margin-left:22px}
+.step.side .sno{width:34px;height:34px;font-size:14px;background:#0c3440;color:var(--cyan);box-shadow:0 0 0 2px var(--cyan)}
+.step.side .nm{font-weight:500;font-size:15px}
+.step.auto .sno,.step.hidden .sno{background:#4a3a60;color:#eee}
+.step .schk{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
+.step .schk input{width:22px;height:22px;margin:0;accent-color:var(--green)}
+.step.done .sno{background:#3a3346;color:#9d93ad;box-shadow:0 0 0 2px #5b5070}
+.step.done .sno i{display:block}
+.step.done .nm,.step.done .meta,.step.done .tip{color:#8f86a0}
+.step.done .nm{text-decoration:line-through}
+.step.sel{background:rgba(46,230,255,.13);box-shadow:inset 0 0 0 2px var(--cyan)}
+.step.next .sno{animation:snoPulse 1.4s ease-in-out infinite}
+@keyframes snoPulse{0%,100%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 0 rgba(46,230,255,.8)}50%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 9px rgba(46,230,255,0)}}
+.step .tag.cyan{background:var(--cyan);color:#001b20}
+.step .tag.loose{background:#5a4a12;color:#ffe28a}
+/* 不可逆關卡就在清單裡它發生的那一步 */
+.step.gate-step{position:relative;margin:8px 0;padding:12px 2px 12px 0;border:3px solid var(--red);border-radius:12px;overflow:hidden;
+  background:repeating-linear-gradient(135deg,rgba(255,59,59,0) 0 14px,rgba(255,59,59,.08) 14px 28px),linear-gradient(135deg,#5a0716,#2c0610);box-shadow:0 0 22px rgba(255,59,59,.4)}
+.step.gate-step::before,.step.gate-step::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(-45deg,var(--tape) 0 10px,#111 10px 20px)}
+.step.gate-step::before{top:0}.step.gate-step::after{bottom:0}
+.step.gate-step .sno{background:var(--red);color:#fff;width:42px;height:42px;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.step.gate-step .nm{font-family:var(--display);font-size:20px;color:#fff}
+.step.gate-step .must{display:block;margin-top:4px;font-size:15px;font-weight:700;color:#fff}
+.step.gate-step .must em{font-style:normal;color:#ffe066}
+.step.gate-step .gsub{display:block;font-size:13px;color:#ffd6d6}
+.step.gate-step .gsub b{color:#fff}
+.step.gate-step.done{opacity:.75}
+@media (max-width:980px){
+  /* 手機：清單自己捲動，點地圖時只捲清單、不把整頁拉走 */
+  .slist{max-height:64vh;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;scrollbar-width:thin}
+}
+/* ---- 上一步／下一步 ---- */
+.stepbar{display:flex;align-items:stretch;gap:6px;margin:8px 0}
+.stepbar button{min-height:48px;border-radius:12px;border:2px solid var(--line2);background:var(--card2);cursor:pointer}
+.stepbar .sb-prev,.stepbar .sb-next{flex:0 0 auto;min-width:88px;padding:0 10px;font-weight:700}
+.stepbar .sb-next{border-color:var(--cyan);color:var(--cyan)}
+.stepbar .sb-cur{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:2px 10px;text-align:left;border-color:var(--cyan);background:linear-gradient(90deg,rgba(46,230,255,.16),rgba(46,230,255,.02))}
+.stepbar .sb-cur b{flex:0 0 auto;font:900 15px/1 var(--display);color:var(--cyan);letter-spacing:.5px}
+.stepbar .sb-cur span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stepbar button:disabled{opacity:.4;cursor:default}
+@media (max-width:600px){.stepbar .sb-prev,.stepbar .sb-next{min-width:64px;font-size:14px}}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:6px;margin-left:6px;vertical-align:2px}
 .tag.red{background:var(--red);color:#fff}.tag.gray{background:#4a3a60;color:#ddd}
 .checks{list-style:none;margin:0;padding:0}
@@ -165,7 +222,15 @@ section,article{scroll-margin-top:calc(var(--tl-h) + 10px)}
 .mk.done{opacity:.55}
 .pulse{fill:none;stroke:#2ee6ff;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.9);opacity:0}}
-.route{fill:none;stroke:#2ee6ff;stroke-dasharray:8 7;stroke-linecap:round;opacity:.85}
+.route{fill:none;stroke:#2ee6ff;stroke-dasharray:8 7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.route-shadow{fill:none;stroke:#05010c;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.rarrow{fill:#2ee6ff;stroke:#05010c;stroke-width:1.5}
+.mk.stepmk .num{font:900 17px/1 "Arial Black",Impact,system-ui,sans-serif;fill:#1b0b00;pointer-events:none}
+.mk.stepmk.side .num{fill:#d9fbff}
+.mk.stepmk.gate .num{fill:#fff}
+.mk.stepmk.done .num{fill:#b9b0c8}
+.mk.stepmk.done{opacity:.8}
+.mkc .num{font:900 15px/1 "Arial Black",Impact,system-ui,sans-serif;fill:#fff;pointer-events:none}
 #rtLayer{pointer-events:none}
 .mkc:focus-visible circle.body{stroke:#fff}
 .lbl{pointer-events:none}
@@ -202,6 +267,13 @@ section,article{scroll-margin-top:calc(var(--tl-h) + 10px)}
 .mc-en{margin:0;color:var(--muted);font-size:14px}
 .mc-chips{margin-top:4px;display:flex;gap:6px;flex-wrap:wrap}
 .mc-chips span{font-size:12px;padding:1px 8px;border-radius:8px;background:#3b2756}
+.mc-nav{display:flex;gap:8px;margin-top:10px}
+.mc-nav button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line2);background:var(--card2);font-weight:700;cursor:pointer}
+.mc-nav button#mcNext{border-color:var(--cyan);color:var(--cyan)}
+.mc-nav button:disabled{opacity:.4;cursor:default}
+.mc-step{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 6px;margin-right:6px;border-radius:15px;background:var(--gold);color:#1b0b00;font:900 16px/1 var(--display);vertical-align:2px}
+.mapcard.gate .mc-step{background:var(--red);color:#fff}
+.mapcard.side .mc-step{background:#0c3440;color:var(--cyan);box-shadow:0 0 0 2px var(--cyan)}
 #mcClose{flex:0 0 auto;width:48px;height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);font-size:22px;cursor:pointer}
 .mc-dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px}
 .mc-dl dt{font-weight:700;color:var(--gold);white-space:nowrap}
@@ -210,12 +282,13 @@ section,article{scroll-margin-top:calc(var(--tl-h) + 10px)}
 .mc-done input{width:24px;height:24px;accent-color:var(--green)}
 @media (min-width:981px){
   /* 地圖在右欄：卡片放左欄上方，不蓋住被點的圖示 */
-  .mapcard{right:auto;left:max(24px,calc(50vw - 616px))}
+  .mapcard{right:auto;left:max(24px,calc(50vw - 616px));top:auto;bottom:16px;transform:none;max-height:min(62vh,560px)}
   .sheet-backdrop{background:rgba(5,0,14,.35)}
 }
 @media (max-width:760px){
   .mapcard{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-width:none;max-height:78vh;border-radius:20px 20px 0 0;border-width:2px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
   .mapcard::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#6a5788;margin:0 auto 8px}
+  .mapcard.stepmode{max-height:46vh}
 }
 @media (max-width:600px){
   .wrap{padding:0 12px}
@@ -236,7 +309,7 @@ section,article{scroll-margin-top:calc(var(--tl-h) + 10px)}
 .passed .sm{display:block;font-size:14px;color:#fff}
 .passed button{flex:0 0 auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);font-size:20px;cursor:pointer}
 @keyframes passIn{from{transform:translate(-50%,-14px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
-@media (prefers-reduced-motion:reduce){.pulse,.passed{animation:none}.pulse{opacity:.9;transform:scale(1.35)}.switch .knob,.switch .knob::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.pulse,.passed,.step.next .sno{animation:none}.step{transition:none}.step.next .sno{box-shadow:0 0 0 3px var(--cyan)}.pulse{opacity:.9;transform:scale(1.35)}.switch .knob,.switch .knob::after{transition:none}}
 footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -244,8 +317,9 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
 <header class="top">
   <div class="wrap">
     <h1><span class="g">GTA6</span> 懶人地圖</h1>
-    <p>照章節順序玩：先做主線、紅色的趁現在做、綠色的晚點再補</p>
+    <p>照章節順序玩：照編號一步一步做，紅色關卡前把該做的做完</p>
     <div class="wanted" id="wanted" role="img" aria-label="整體進度"><span class="stars" id="hdrStars" aria-hidden="true"></span><span class="cash" id="hdrCash" aria-hidden="true"></span></div>
+    <button type="button" class="cur" id="curStep"></button>
   </div>
 </header>
 
@@ -259,22 +333,19 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
   <div class="col-guide">
     <section class="gate" id="gate" aria-label="不可逆點警告" aria-live="polite"></section>
     <nav class="jump" aria-label="快速跳到">
-      <a href="#blkMain">① 先做</a><a href="#blkNow" class="red">② 趁現在做</a><a href="#blkLater">③ 晚點做</a><a href="#mapSec">地圖</a>
+      <a href="#blkSteps">① 照順序做</a><a href="#blkLater">② 可以晚點做</a><a href="#mapSec">地圖</a>
     </nav>
     <article class="card" id="chapterCard" aria-labelledby="chTitle">
       <div class="ch-art" id="chArt" aria-hidden="true"></div>
       <h2 class="ch-title" id="chTitle"></h2>
       <p class="ch-area" id="chArea"></p>
-      <section class="blk main" id="blkMain" aria-labelledby="blkMainH">
-        <h3 id="blkMainH"><span class="n">1</span>先做：主線</h3>
-        <ol class="steps" id="mainSteps"></ol>
-      </section>
-      <section class="blk now" id="blkNow" aria-labelledby="blkNowH">
-        <h3 id="blkNowH"><span class="n">2</span>趁現在做：過了不可逆點就沒了</h3>
-        <ul class="checks" id="nowList"></ul>
+      <section class="blk main" id="blkSteps" aria-labelledby="blkStepsH">
+        <h3 id="blkStepsH"><span class="n">1</span>照順序做：主線＋該趁早做的事</h3>
+        <p class="order-hint" id="orderHint" hidden></p>
+        <ol class="slist" id="stepList" aria-label="本章步驟"></ol>
       </section>
       <section class="blk later" id="blkLater" aria-labelledby="blkLaterH">
-        <h3 id="blkLaterH"><span class="n">3</span>可以晚點做</h3>
+        <h3 id="blkLaterH"><span class="n">2</span>可以晚點做</h3>
         <ul class="checks" id="laterList"></ul>
         <span class="hint blkhint" id="laterHint" hidden></span>
       </section>
@@ -303,11 +374,11 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
       <h2 id="mapH">地圖<small id="mapScope"></small></h2>
       <button type="button" class="switch" id="allToggle" role="switch" aria-checked="false"><span class="knob" aria-hidden="true"></span>看全部章節</button>
     </div>
-    <div class="legend" id="mapLegend" role="group" aria-label="圖例：點一下開關分類"></div>
-    <div class="hide-row" id="hideRow" role="group" aria-label="藏匿點：安全屋與藏匿屋">
-      <button type="button" class="switch" id="hideToggle" role="switch" aria-checked="true"><span class="knob" aria-hidden="true"></span><span>藏匿點常駐<small>打開時換章節也看得到</small></span></button>
+    <div class="stepbar" id="stepBar" role="group" aria-label="本章步驟：上一步／下一步">
+      <button type="button" class="sb-prev" id="sbPrev">‹ 上一步</button>
+      <button type="button" class="sb-cur" id="sbCur"><b id="sbNo"></b><span id="sbTx"></span></button>
+      <button type="button" class="sb-next" id="sbNext">下一步 ›</button>
     </div>
-    <button type="button" class="next" id="nextBtn" hidden><b>▶ 下一步</b><span id="nextTx"></span></button>
     <div class="mapbox" id="mapBox">
       <svg id="mapSvg" viewBox="0 0 1000 960" role="group" aria-labelledby="mapTitle">
         <title id="mapTitle">雷奧尼達（Leonida）自繪示意地圖</title>
@@ -406,7 +477,11 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
         <button type="button" id="mapZoomFit" class="fit" aria-label="回到本章範圍">本章</button>
       <span class="map-note" style="margin:0">放大後可以拖曳地圖</span>
     </div>
-    <p class="map-note">示意圖，非官方地圖，位置以遊戲內為準。數字圓圈＝多個地點擠在一起，點一下放大。</p>
+    <p class="map-note">示意圖，非官方地圖，位置以遊戲內為準。大圓圈數字＝本章步驟號碼，虛線箭頭照順序連起來；角落有小數字的圓圈＝多個地點擠在一起，點一下放大。</p>
+    <div class="legend" id="mapLegend" role="group" aria-label="圖例：點一下開關分類"></div>
+    <div class="hide-row" id="hideRow" role="group" aria-label="藏匿點：安全屋與藏匿屋">
+      <button type="button" class="switch" id="hideToggle" role="switch" aria-checked="true"><span class="knob" aria-hidden="true"></span><span>藏匿點常駐<small>打開時換章節也看得到</small></span></button>
+    </div>
     <div class="mlist">
       <h3 id="mkListH"></h3>
       <ul id="mkList"></ul>
@@ -431,16 +506,15 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
     </div>
     <button type="button" id="mcClose" aria-label="關閉資訊卡">✕</button>
   </div>
-  <dl class="mc-dl">
-    <dt>是什麼</dt><dd id="mcWhat"></dd>
-    <dt>在哪</dt><dd id="mcWhere"></dd>
-    <dt id="mcWhenDt">什麼時候拿</dt><dd id="mcWhen"></dd>
-    <dt>注意事項</dt><dd id="mcNote"></dd>
-  </dl>
-  <label class="mc-done"><input type="checkbox" id="mcDone">已經拿到／做完</label>
+  <dl class="mc-dl" id="mcDl"></dl>
+  <label class="mc-done"><input type="checkbox" id="mcDone"><span id="mcDoneTx">已經拿到／做完</span></label>
+  <div class="mc-nav" id="mcNav" hidden>
+    <button type="button" id="mcPrev">‹ 上一步</button>
+    <button type="button" id="mcNext">下一步 ›</button>
+  </div>
 </aside>
 
-<script id="data" type="application/json">{"guide":{"chapters":[{"no":1,"label":"第1章","zh":"彷彿天堂","en":"Just Like Paradise","area":"基蘭多（Key Lento）","main":[{"zh":"序章","en":"Prologue","tip":"序章中不能存檔"},{"zh":"出海釣魚","en":"Gone Fishing"},{"zh":"整裝上陣","en":"Gear Up"},{"zh":"小擦傷而已","en":"Just A Scratch"},{"zh":"實驗室費用","en":"Lab Fees"},{"zh":"不速關注","en":"Unwanted Attention"},{"zh":"修水管","en":"Pipework","tip":"結束後撿 Mandy 丟的雪茄盒"},{"zh":"嘿，阿諾！","en":"Hey Arnold!","tip":"放過 Arnold，犯罪檔案較乾淨"},{"zh":"海島夢","en":"Island Dreams"},{"zh":"風水","en":"Feng Shui","tip":"之後就能買 Tomas 項鍊"},{"zh":"回家","en":"Coming Home","tip":"出發前做完返家準備"},{"zh":"BuckMe 銀行","en":"Buck Me","tip":"解鎖活存和家庭儲蓄"},{"zh":"幫唐尼收拾殘局","en":"Clean Up After Donnie"},{"zh":"回到地面","en":"Down to Earth","tip":"隔天早上陪 Lucia 冥想"},{"zh":"晴空萬里","en":"Clear Skies"},{"zh":"放風日","en":"Day Release","tip":"遊艇上拿 Lucia 太陽眼鏡"},{"zh":"沼澤之亂","en":"Swamped","tip":"開頭回 Cal 簡訊做「敲鐘！」"},{"zh":"唐尼不在了","en":"Don Gone","tip":"拿墨鏡和後車廂左輪"},{"zh":"重新校準","en":"Recalibration","tip":"最後一站：清空信箱、存檔"},{"zh":"觀光陷阱","en":"Tourist Trap","tip":"地圖上叫「接受 Mattia 的提議」","kind":"gate"},{"zh":"甜蜜的家","en":"Home Sweet Home","tip":"自動連續；叫 Lucia 來接可拿 Andy 外套","kind":"auto"},{"zh":"出院時刻","en":"Discharge Time","tip":"自動連續，直接進第2章","kind":"auto"}],"now":[{"id":"c1-01","text":"序章後開始手動存檔，留一格給觀光陷阱前"},{"id":"c1-02","text":"修水管後：撿 Mandy 丟的 Macizo 雪茄盒"},{"id":"c1-03","text":"Shirley 的蘭姆酒（Get Shirley's Rum）：順手拿酒行鸚鵡旁發電機邊通風口的現金"},{"id":"c1-04","text":"偷代步車（Steal the Scooter）：約一天後出現"},{"id":"c1-05","text":"風水之後：到 The Siren's Chest 花 $475 買 Tomas 項鍊"},{"id":"c1-06","text":"回家前：買雜貨、花、理髮、修房子"},{"id":"c1-07","text":"找回失落的毒品（Find the Lost Drugs），沼澤之亂前賣給 Donnie"},{"id":"c1-08","text":"放風日：遊艇中層樓梯旁的情侶，拿 Lucia 太陽眼鏡"},{"id":"c1-09","text":"沼澤之亂開頭：敲鐘！（Ring the Bell!）→ T 恤和帽子"},{"id":"c1-10","text":"唐尼不在了：拖車廁所拿飛行員墨鏡、後車廂拿 .38 左輪"},{"id":"c1-11","text":"回到地面隔天早上：陪 Lucia 去陽台冥想"},{"id":"c1-12","text":"重新校準前：清空 Jason 家信箱（交貨的錢在裡面）"},{"id":"c1-13","text":"別在第1章花錢改車（車和改裝都會沒）"},{"id":"c1-16","text":"家庭儲蓄存到 $5,000，其餘現金花在槍、衣服、刺青"},{"id":"c1-17","text":"另存一格，再去接 Mattia 的提議"}],"later":[{"id":"c1-15","text":"第1章的獨特武器（拿了會保留）"},{"id":"l1-dive","text":"搜尋潛水點（Search the Dive Sites）"},{"id":"l1-fish","text":"釣更大的魚（Catch a Bigger Fish）"},{"id":"l1-skunk","text":"尋找臭鼬猿（Search for the Skunk Ape），只在夜間"},{"id":"l1-flush","text":"最後一沖、Freddie、渡渡鳥崛起（任何章節都能做）"}],"gate":{"zh":"觀光陷阱","en":"Tourist Trap","trigger":"地圖上叫「接受 Mattia 的提議」，在重新校準之後出現","must":["Shirley 的兩件事","返家準備","毒品賣給 Donnie","清空信箱","錢存進家庭儲蓄"],"lose":["身上現金和 BuckMe 活存","Jason 家、所有車輛與改裝","Shirley 支線和返家任務"],"keep":["家庭儲蓄（上限 $5,000）","獨特武器、衣服、刺青"],"chain":"一開始就連打三關直接進第2章，中間不能自由行動。"}},{"no":2,"label":"第2章","zh":"失樂園","en":"Paradise Lost","area":"蓋爾霍恩港（Port Gellhorn）","main":[{"zh":"袋子裡是什麼？","en":"What's in the Bag?"},{"zh":"追救護車","en":"Ambulance Chaser","tip":"可錯過，沒什麼獎勵"},{"zh":"剛搬進來","en":"Just Moved In"},{"zh":"姊妹出遊","en":"Girls' Trip","tip":"結束後立刻去看 Vicki 跳舞"},{"zh":"摩西","en":"Moses"},{"zh":"日常座駕","en":"Daily Driver","tip":"之後可買車庫"},{"zh":"灌籃","en":"Slam Dunk"},{"zh":"早餐跑腿","en":"Breakfast Run","tip":"之後能自由切換角色"},{"zh":"咖啡時間","en":"Coffee Break","tip":"之後出現「Capri 警察」"},{"zh":"午後歡愉","en":"Afternoon Delight"},{"zh":"退房","en":"Checking Out","tip":"BuckMe 活存滿 $15,000 才出現","kind":"gate"}],"now":[{"id":"c2-01","text":"姊妹出遊（Girls' Trip）後立刻去 Delights 看 Vicki 跳舞"},{"id":"c2-02","text":"Capri 警察（Capri Cops）：拿警車後車廂的 CPD Moreland 850"},{"id":"c2-06","text":"摩西之後：第一次登記免費，留給最想要、沒追蹤器的車"},{"id":"c2-03","text":"向 Linda 分期付房租的話，先還清拿回 Tomas 項鍊"},{"id":"c2-05","text":"BuckMe 活存存到 $15,000，退房前另存一格"}],"later":[{"id":"c2-04","text":"查看麥基崔克農場（Check Out McKittrick Farm）：別讓 Kyle 死或飛機毀"},{"id":"l2-tour","text":"蓋爾霍恩失蹤遊客（Gellhorn's Missing Tourists）"},{"id":"l2-moses","text":"幫摩西偷車（Steal Vehicles for Moses）"},{"id":"l2-vet","text":"老兵獵殺（Veteran Hunted）"},{"id":"l2-mud","text":"泥巴俱樂部（Thrillbillies）"},{"id":"l2-impound","text":"取回被扣押的車（Impounded Vehicle）"}],"laterHint":"也有人說農場、失蹤遊客、摩西這三條進第3章就斷，保險起見退房前做完。","gate":{"zh":"退房","en":"Checking Out","trigger":"BuckMe 活存存到 $15,000 後出現（現金和家庭儲蓄不算）","must":["看 Vicki 跳舞","拿 CPD Moreland 850","贖回 Tomas 項鍊","另存一格"],"lose":["星光汽車旅館這個家","Vicki 的舞"],"keep":["錢會保留","被扣的車留在蓋爾霍恩港"],"chain":""}},{"no":3,"label":"第3章","zh":"胸臀與毒錢","en":"Tits Ass Drug Money","area":"罪惡城（Vice City）","main":[{"zh":"歡迎來到罪惡城","en":"Welcome to Vice City","tip":"拿到 Bayside 公寓，筆電謎題開始"},{"zh":"莊家選擇","en":"Dealer's Choice"},{"zh":"認識海德一家","en":"Meet the Heders"},{"zh":"來路不明","en":"Dubious Provenance","tip":"第一次就答應把雕像給 Halifax"},{"zh":"媽咪最懂","en":"Mami Knows Best"},{"zh":"南雷奧尼達房地產","en":"South Leonida Real Estate"},{"zh":"泰隆","en":"Tyrone"},{"zh":"小貓咪過來","en":"Here, Kitty Kitty"},{"zh":"汽車服務","en":"Car Services"},{"zh":"頭條演出","en":"Top Billing"},{"zh":"布比時間","en":"Boobie Time"},{"zh":"第一印象","en":"First Impressions"},{"zh":"被逮個正著","en":"Caught Slipping"},{"zh":"跨城車流","en":"Crosstown Traffic"},{"zh":"信用查核","en":"Credit Check"},{"zh":"幫蘭迪偷 Zorrusso","en":"Steal the Zorruso for Randy","tip":"拿到複製鑰匙器"},{"zh":"無國界國家銀行","en":"Sinfrontera National Bank"},{"zh":"保全專家","en":"Security Expert"},{"zh":"生死與共","en":"Ride or Die"},{"zh":"公司財產","en":"Company Property","tip":"三個炸藥保持完好，報酬較高"},{"zh":"失落的環節","en":"The Missing Link","tip":"回攝影室撿 Monty 的 1922"},{"zh":"安全詞","en":"Safe Word","tip":"練習保險箱一次打開"},{"zh":"蝨子","en":"Cooties"},{"zh":"磚塊堆滿","en":"Bricked Up"},{"zh":"隱藏費用","en":"Hidden Charges"},{"zh":"卡特爾大劫案","en":"The Cartel Heist","tip":"下一章開頭會搬離公寓","kind":"gate"}],"now":[{"id":"c3-01","text":"Bayside 公寓筆電謎題：答案 Muffins／女王／15，密碼 92665 → Del Rio 大道車庫拿 Vanessa 的 Growler","hint":"也有人說第二題答案是國王"},{"id":"c3-02","text":"來路不明：第一次就答應給雕像 → Crowex Octane 名錶"},{"id":"n3-halifax","text":"之後持續打給 Halifax（Find Halifax）並相信他 → Hustler 熱狗車"},{"id":"c3-06","text":"和 Yago 比賽（Race Against Yago）：沙漏一出現就去"},{"id":"c3-03","text":"失落的環節：離開前撿 Monty 的 1922 手槍"},{"id":"c3-04","text":"安全詞：先存檔，練習保險箱一次打開 → Kalinga .50＋$1,500"},{"id":"c3-05","text":"最後一哩：傳承（The Last Mile）：3 號機庫保險箱 3718 → Pete 的 KZ-59","hint":"有人說這條第4章才出現"},{"id":"c3-07","text":"劫案前把現金存進銀行、另存一格"}],"later":[{"id":"l3-randy","text":"蘭迪願望清單（Randy's Wish List）：用複製鑰匙器偷指定車"},{"id":"l3-bunker","text":"總統地堡謎題（President Russo's Bunkers）"},{"id":"l3-yas","text":"Yasmani 搶劫工作（Yasmani's Jobs）"},{"id":"l3-kitty","text":"剷除貓砂實驗室（Take Out Kitty Litter）"},{"id":"l3-andy","text":"Cellerica 直銷（Climbing the Cellerichain）"},{"id":"l3-stunt","text":"無名特技人（The Unknown Stuntman）"}],"gate":{"zh":"卡特爾大劫案","en":"The Cartel Heist","trigger":"第3章最後任務；下一章第一關就搬離 Bayside 公寓","must":["筆電謎題拿 Growler","Halifax 和 Yago 限時支線","現金存銀行","另存一格"],"lose":["Bayside 公寓和筆電謎題","Halifax、Yago 限時支線"],"keep":["錢與已擁有的物品"],"chain":""}},{"no":4,"label":"第4章","zh":"罪惡城，寶貝","en":"Vice City, Baby","area":"海洋灘（Ocean Beach）","main":[{"zh":"海洋灘","en":"Ocean Beach","tip":"吧台的 Eddie 邀請要回應"},{"zh":"另一段人生","en":"Another Life"},{"zh":"公司車","en":"Company Cars"},{"zh":"請律師","en":"Lawyer Up"},{"zh":"狂歡派對","en":"Party Hard","tip":"之後可能收到「壞司機！」"},{"zh":"重活","en":"Heavy Lifting"},{"zh":"拍照／槍擊","en":"Photo/Shoot"},{"zh":"增肌","en":"Making Gainz","tip":"到拿下 VCIA 前兩人不能一起出門"},{"zh":"盯好它","en":"Watch It","tip":"Nola 服裝二選一"},{"zh":"現金注射","en":"Cash Injections"},{"zh":"業餘時段","en":"Amateur Hour"},{"zh":"髒活","en":"Dirty Work"},{"zh":"行李過多","en":"Too Much Baggage"},{"zh":"保母歷險記","en":"Adventures in Babysitting"},{"zh":"新證據","en":"Fresh Evidence"},{"zh":"權力遊戲","en":"Power Play","tip":"開始前做完「壞司機！」"},{"zh":"兒戲","en":"Child's Play","tip":"之後切 Lucia 接 Shayna（限時）"},{"zh":"頭牌演出","en":"Headliners","tip":"選「留在夜店」"},{"zh":"嚴密監視","en":"Close Surveillance"},{"zh":"送貨方式","en":"Delivery Method"},{"zh":"團隊建立","en":"Team Building"},{"zh":"全包外燴","en":"Fully Catered"},{"zh":"拿下 VCIA","en":"VCIA Takedown","tip":"立刻撿 Francisco 的 LMG 6"},{"zh":"日落","en":"Sunset","tip":"地圖上叫「到櫃檯一趟」","kind":"gate"},{"zh":"（劇透隱藏）","en":"","tip":"自動連續","kind":"hidden"}],"now":[{"id":"c4-01","text":"開場吧台的 Eddie 邀請要回應 → 參加 Eddie 的派對"},{"id":"c4-02","text":"盯好它：快點挑一套 Nola 服裝"},{"id":"c4-03","text":"壞司機！（Bad Driver!）：權力遊戲前做完，放過 Felipe → '80 Impaler"},{"id":"c4-05","text":"兒戲之後：切 Lucia 接 Shayna（This Is a Free Call From…）"},{"id":"c4-04","text":"頭牌演出：選「留在夜店」→ DWNPLY 的 K17"},{"id":"c4-06","text":"拿下 VCIA 前：Ajax 健身房 Kordell 區想做的做完"},{"id":"c4-07","text":"拿下 VCIA：打完 Francisco 幾秒內撿 LMG 6"},{"id":"c4-08","text":"撿起櫃檯紙條前另存一格"}],"later":[{"id":"l4-pete","text":"Pilot Pete 送貨（Pete's Deliveries）"},{"id":"l4-randy","text":"繼續蘭迪願望清單、地堡謎題"}],"gate":{"zh":"日落","en":"Sunset","trigger":"地圖上叫「到櫃檯一趟」，撿起飯店櫃檯紙條就開始","must":["壞司機！","接 Shayna","Kordell 健身區","另存一格"],"lose":["第4章據點","第4章所有限時支線","自由行動（最終章中段才恢復）"],"keep":["錢與已擁有的物品"],"chain":""}},{"no":5,"label":"最終章","zh":"媽，我站上世界頂端了","en":"Top of the World, Ma","area":"罪惡城與全雷奧尼達","main":[{"zh":"一鳥在手","en":"Bird in the Hand"},{"zh":"放肆","en":"Taking Liberties"},{"zh":"罪惡城寶貝","en":"VC Baby"},{"zh":"打包剩菜","en":"Doggie Bag"},{"zh":"野蠻榮耀行動","en":"Operation Savage Glory","tip":"之後恢復自由行動"},{"zh":"保護性拘留","en":"Protective Custody","tip":"地圖上叫「去見 Abe」，可以先說不","kind":"gate"},{"zh":"結局（劇透隱藏）","en":"","tip":"自動連續","kind":"hidden"}],"now":[{"id":"c5-01","text":"經 BuckMe 付清 Abe 的 $150,000 帳單"},{"id":"c5-02","text":"關係等級、兩人犯罪檔案、家庭儲蓄調到想要的狀態（最好結局要儲蓄 $2,000,000）"},{"id":"c5-03","text":"接「去見 Abe」前另存一格"}],"later":[{"id":"l5-brian","text":"破關後：Hamlet 的 Brian 車庫拿 Ganado＋Brian 的 1922"},{"id":"l5-redo","text":"破關後回到「去見 Abe」前，可重打結局、繼續收集"}],"gate":{"zh":"去見 Abe","en":"Meet Abe","trigger":"接受後一路打到結局；結局看關係、犯罪檔案、家庭儲蓄","must":["付清 Abe 帳單","調好關係和儲蓄","另存一格"],"lose":["關係等級從此凍結"],"keep":["破關後可重打結局"],"chain":""}}],"markers":[{"id":"m1-home","ch":1,"cat":"safe","zh":"Jason 的家","en":"Jason's House","what":"第1章安全屋：衣櫃換裝、睡到隔天、冰箱補給","where":"基蘭多（Key Lento）中段","when":"第1章一開始就有｜不用花錢，劇情給的","note":"觀光陷阱後就失去這個家，車和改裝也一起沒","x":432,"y":846},{"id":"m1-gate","ch":1,"cat":"ponr","zh":"觀光陷阱","en":"Tourist Trap","what":"第1章不可逆點","where":"基蘭多（Key Lento）碼頭","when":"重新校準之後","note":"先做完紅色清單、另存一格","x":486,"y":828},{"id":"m1-38","ch":1,"cat":"gun","zh":"Donnie 的 .38 左輪","en":"Donnie's H&L .38","what":"任務限定手槍","where":"Donnie 的拖車，車子後車廂","when":"唐尼不在了任務中","note":"打完架、毀車前開後車廂","x":596,"y":800},{"id":"m1-avi","ch":1,"cat":"collect","zh":"Donnie 的飛行員墨鏡","en":"Donnie's Aviators","what":"任務限定配件","where":"Donnie 拖車的廁所架上","when":"唐尼不在了任務中","note":"之後去衣櫃登記","x":640,"y":778},{"id":"m1-comshot","ch":1,"cat":"gun","zh":"拆箱 Comshot 12","en":"Unpacked Comshot 12","what":"獨特霰彈槍","where":"基蘭多西北岸民宅，樓上主臥浴室門後","when":"隨時（第1章起）","note":"廚房紙條有提示","x":380,"y":832},{"id":"m1-mule","ch":1,"cat":"gun","zh":"毒騾 KZ-59","en":"Drug Mule KZ-59","what":"獨特步槍","where":"Riquezas Keys 北岸外海沉船下","when":"隨時（第1章起）","note":"需要潛水；水面有漂浮毒品包","x":545,"y":806},{"id":"m1-huntsman","ch":1,"cat":"gun","zh":"殘酷獵人 SM-69","en":"Cruel Huntsman's SM-69","what":"獨特狙擊槍","where":"草河沼澤 Pelican Valley 獵人小屋木棧道","when":"隨時","note":"旁邊有鱷魚屍體","x":420,"y":610},{"id":"m1-akulus","ch":1,"cat":"gun","zh":"沼澤誘餌 Akulus","en":"Swamp Bait Akulus","what":"獨特左輪","where":"哈姆雷特（Hamlet）西南沼澤水邊小屋","when":"隨時","note":"","x":505,"y":618},{"id":"m1-convict","ch":1,"cat":"gun","zh":"囚犯 Kalinga .50","en":"Convict Kalinga .50","what":"獨特手槍","where":"州立監獄附近坍塌的隧道","when":"隨時","note":"","x":382,"y":548},{"id":"m1-crab","ch":1,"cat":"gun","zh":"螃蟹屋 VF5","en":"Crabshack VF5","what":"獨特衝鋒槍","where":"Pelican Valley 研究站船屋","when":"隨時","note":"先拉電閘；研究站保險箱 0072 有現金和紙條，船屋門密碼 0212","x":455,"y":664},{"id":"m1-tomas","ch":1,"cat":"collect","zh":"Tomas 項鍊","en":"Tomas necklace","what":"項鍊（$475）","where":"基蘭多西南 The Siren's Chest","when":"風水之後、回家之前","note":"過了回家就買不到","x":392,"y":876},{"id":"m1-cigar","ch":1,"cat":"collect","zh":"Macizo 雪茄","en":"Macizo cigars","what":"專注加成道具","where":"修水管後 Mandy 丟在地上的盒子","when":"修水管結束後","note":"觀光陷阱前要撿","x":342,"y":852},{"id":"m1-sun","ch":1,"cat":"collect","zh":"Lucia 的太陽眼鏡","en":"Lucia's sunglasses","what":"設計師墨鏡","where":"放風日遊艇中層樓梯旁的情侶","when":"放風日任務中","note":"跟情侶說話就給","x":560,"y":862},{"id":"m1-andy","ch":1,"cat":"collect","zh":"Andy 的「Don't Trip」外套","en":"Andy's jacket","what":"外套","where":"甜蜜的家任務中","when":"甜蜜的家任務中","note":"打給 Lucia 來接，走到車前別被發現","x":470,"y":884},{"id":"m1-rusty","ch":1,"cat":"collect","zh":"Rusty Anchor T 恤與帽子","en":"Rusty Anchor T-Shirt and Cap","what":"衣服","where":"Rusty Anchor 酒吧","when":"沼澤之亂期間","note":"做完「敲鐘！」才開賣","x":432,"y":892},{"id":"m2-home","ch":2,"cat":"safe","zh":"星光汽車旅館","en":"Starlet Motel","what":"第2章安全屋：換裝、休息","where":"蓋爾霍恩港（Port Gellhorn），Kelly 郡","when":"第2章開場搬進來｜不用花錢，劇情給的","note":"退房後就回不去；Vicki 的舞也會錯過","x":150,"y":236},{"id":"m2-gate","ch":2,"cat":"ponr","zh":"退房","en":"Checking Out","what":"第2章不可逆點","where":"星光汽車旅館櫃檯","when":"BuckMe 活存滿 $15,000","note":"退房前另存一格","x":196,"y":262},{"id":"m2-delights","ch":2,"cat":"main","zh":"Delights（看 Vicki 跳舞）","en":"Vicki's dance at Delights","what":"限時事件","where":"蓋爾霍恩港 Delights","when":"姊妹出遊結束後立刻","note":"晚了就沒了","x":118,"y":196},{"id":"m2-cpd","ch":2,"cat":"gun","zh":"CPD Moreland 850","en":"CPD Moreland 850","what":"任務限定霰彈槍","where":"Capri 警察任務，警車後車廂右側","when":"咖啡時間之後","note":"拿回裝備時一起拿","x":765,"y":599},{"id":"m2-nightmare","ch":2,"cat":"gun","zh":"夢魘 KZ-59","en":"Nightmare KZ-59","what":"獨特步槍","where":"Rodgers Ranch 靶場","when":"隨時（第2章起）","note":"所有靶場拿金牌後花 $2,630 買","x":330,"y":146},{"id":"m2-buggy","ch":2,"cat":"car","zh":"'67 Dominator Buggy","en":"'67 Vapid Dominator Buggy","what":"越野車（終極版）","where":"泥巴俱樂部（Thrillbilly）","when":"第2章起","note":"Wyman 介紹後贏一場泥地賽","x":262,"y":196},{"id":"m3-home","ch":3,"cat":"safe","zh":"Bayside 公寓 201","en":"Bayside Apartments 201","what":"第3章安全屋（Boobie 借住）＋筆電謎題","where":"罪惡城 Bayside","when":"第3章「歡迎來到罪惡城」｜不用花錢，劇情給的","note":"劫案後下一章開場就搬走，筆電謎題要先解","x":787,"y":450},{"id":"m3-gate","ch":3,"cat":"ponr","zh":"卡特爾大劫案","en":"The Cartel Heist","what":"第3章不可逆點","where":"罪惡城（任務帶你去）","when":"第3章最後任務","note":"劫案前現金存銀行、另存一格","x":744,"y":484},{"id":"m3-monty","ch":3,"cat":"gun","zh":"Monty 的 1922","en":"Monty's 1922","what":"任務限定手槍","where":"Monty 的攝影室地上","when":"失落的環節任務中","note":"打昏 Monty 後回房間撿","x":813,"y":503},{"id":"m3-gil","ch":3,"cat":"gun","zh":"Gil 的 Kalinga .50","en":"Gil's Kalinga .50","what":"任務限定手槍＋$1,500","where":"Felipe 倉庫的練習保險箱","when":"安全詞任務中","note":"第一次就打開（先存檔）","x":704,"y":539},{"id":"m3-pete","ch":3,"cat":"gun","zh":"Pete 的 KZ-59","en":"Pete's KZ-59","what":"任務限定步槍","where":"Sundown 私人機場 3 號機庫後辦公室","when":"最後一哩：傳承任務中","note":"保險箱 3718，離開前拿","x":676,"y":446},{"id":"m3-type9","ch":3,"cat":"gun","zh":"陰謀論者 Type 9","en":"Conspiracist Type 9","what":"獨特衝鋒槍","where":"Balsero 拖車屋地板暗門下","when":"隨時","note":"靶場西南邊","x":745,"y":631},{"id":"m3-russo","ch":3,"cat":"gun","zh":"Russo 的 1922","en":"Russo's 1922","what":"獨特手槍","where":"鯊齒島（Sharktooth Island）地堡","when":"地堡謎題前半後","note":"門 010317，保險箱 2975","x":946,"y":196},{"id":"m3-coldwar","ch":3,"cat":"gun","zh":"冷戰 556","en":"Cold War 556","what":"獨特步槍","where":"Big Pine 西邊 Tola Bay 松林 → IAA 黑站","when":"地堡謎題後半","note":"樹上鍵盤 085355","x":282,"y":838},{"id":"m3-brain","ch":3,"cat":"gun","zh":"洗腦者 1922","en":"Brainwasher 1922","what":"獨特手槍","where":"IAA 黑站內電視旁","when":"完成 Project Rumba 後","note":"","x":214,"y":820},{"id":"m3-tank","ch":3,"cat":"car","zh":"坦克","en":"Tank (IAA Black Site)","what":"坦克＋永久專注提升","where":"IAA 黑站車庫","when":"地堡謎題完成後","note":"","x":240,"y":862},{"id":"m3-bunker","ch":3,"cat":"collect","zh":"總統地堡謎題（起點）","en":"President Russo's Bunkers","what":"多段謎題起點","where":"罪惡城市中心公園紀念牆旁大喊的男人","when":"隨時","note":"選「What really happened?」→「Russo?」","x":770,"y":560},{"id":"m3-growler","ch":3,"cat":"car","zh":"Vanessa 的 Growler","en":"Vanessa's Growler","what":"跑車＋免費車庫","where":"La Perle 的 Del Rio 大道車庫","when":"搬離公寓前","note":"密碼 92665 來自公寓筆電","x":835,"y":433},{"id":"m3-hustler","ch":3,"cat":"car","zh":"'32 Hustler 熱狗車","en":"Vapid '32 Hustler","what":"經典車＋現金、珠寶","where":"Halifax 支線結局","when":"劫案前","note":"第一次就給雕像，之後相信他","x":693,"y":605},{"id":"m3-cloner","ch":3,"cat":"car","zh":"複製鑰匙器＋蘭迪清單","en":"Key Cloner / Randy's Wish List","what":"偷車工具","where":"罪惡城蘭迪處","when":"幫蘭迪偷 Zorrusso 後","note":"之後很多好車要靠它","x":752,"y":410},{"id":"m3-hellfire","ch":3,"cat":"car","zh":"Gauntlet Hellfire","en":"Bravado Gauntlet Hellfire","what":"肌肉車","where":"哈姆雷特 Boone Speedway 東邊 M7 廢車場","when":"拿到複製鑰匙器後","note":"屬蘭迪清單","x":590,"y":560},{"id":"m3-infernus","ch":3,"cat":"car","zh":"'96 Infernus「金鏈」","en":"Pegassi Infernus Gold Rope","what":"超跑","where":"安布羅西亞（Ambrosia）一間開著的車庫","when":"拿到複製鑰匙器後","note":"有追蹤器","x":402,"y":242},{"id":"m3-emerus","ch":3,"cat":"car","zh":"Purple Drank Emerus","en":"Progen Purple Drank Emerus","what":"超跑","where":"Waxman 島 Chatfield 倉儲（Pay 'N' Spray 旁）","when":"隨時","note":"打倒守衛、按保全室按鈕開門","x":820,"y":467},{"id":"m3-thrax","ch":3,"cat":"car","zh":"豪宅 Thrax","en":"Truffade Thrax","what":"超跑","where":"Starfish Island 豪宅車庫","when":"蘭迪清單「Mansion Thrax」","note":"","x":858,"y":557},{"id":"m3-watch","ch":3,"cat":"collect","zh":"Crowex Octane 名錶","en":"Crowex Octane 'Bobby Ambrose'","what":"名錶","where":"來路不明任務，Halifax 交換","when":"來路不明任務中","note":"第一次就答應給雕像","x":800,"y":615},{"id":"m4-home","ch":4,"cat":"safe","zh":"Y Hotel 701 號房","en":"Y Hotel, Room 701","what":"第4章安全屋：7 樓套房（Valentina 安排）","where":"罪惡城海洋灘（Ocean Beach）","when":"第4章開場｜不用花錢，劇情給的","note":"開場吧台的 Eddie 要回應；日落後就離開這裡","x":879,"y":586},{"id":"m4-gate","ch":4,"cat":"ponr","zh":"日落","en":"Sunset","what":"第4章不可逆點","where":"Y Hotel 櫃檯紙條","when":"拿下 VCIA 之後","note":"撿紙條前另存一格","x":878,"y":632},{"id":"m4-k17","ch":4,"cat":"gun","zh":"DWNPLY 的 K17","en":"DWNPLY's K17","what":"任務限定手槍","where":"夜店休息室","when":"頭牌演出任務中","note":"處理完後選「留在夜店」","x":860,"y":494},{"id":"m4-lmg","ch":4,"cat":"gun","zh":"Francisco 的 LMG 6","en":"Francisco's LMG 6","what":"任務限定機槍","where":"Francisco 倒下的地方","when":"拿下 VCIA 任務中","note":"只有幾秒能撿","x":772,"y":522},{"id":"m4-impaler","ch":4,"cat":"car","zh":"Felipe 的 '80 Impaler","en":"Felipe's Declasse '80 Impaler","what":"經典車","where":"「Felipe 的禮物」目標地點","when":"權力遊戲之前","note":"劫案沒完美撤離才有；選放過 Felipe","x":713,"y":574},{"id":"m4-nola","ch":4,"cat":"collect","zh":"Nola 免費服裝","en":"Nola Relaxed / Refined Attire","what":"服裝（二選一）","where":"盯好它任務中","when":"盯好它任務中","note":"太慢會被代選","x":827,"y":537},{"id":"m4-kordell","ch":4,"cat":"main","zh":"Ajax 健身房 Kordell 區","en":"Kordell's gym area","what":"健身房活動","where":"罪惡城 Ajax 健身房","when":"拿下 VCIA 之前","note":"拿下 VCIA 一開始就關閉","x":806,"y":651},{"id":"m5-gate","ch":5,"cat":"ponr","zh":"去見 Abe","en":"Meet Abe","what":"最終章不可逆點","where":"罪惡城（地圖目標）","when":"野蠻榮耀行動之後","note":"付清帳單、另存一格","x":781,"y":486},{"id":"m5-abe","ch":5,"cat":"main","zh":"付 Abe 的帳單","en":"Abe's bill","what":"結局前要付 $150,000","where":"手機 BuckMe 轉帳","when":"去見 Abe 之前","note":"","x":735,"y":520},{"id":"m5-ganado","ch":5,"cat":"car","zh":"Jason 的 '70 Ganado","en":"Jason's '70 Ganado","what":"經典車＋Brian 的 1922","where":"哈姆雷特東區 Big Shots 槍店旁 Brian 車庫","when":"破關後","note":"還會拿到 McClane 車庫","x":556,"y":532},{"id":"m5-cheetah","ch":5,"cat":"car","zh":"'95 Grotti Cheetah","en":"'95 Grotti Cheetah","what":"超跑（終極版）","where":"罪惡城 Pegassi Residences 地下車庫","when":"最終章","note":"","x":843,"y":397},{"id":"m5-safe","ch":5,"cat":"safe","zh":"Pegassi Residences","en":"Pegassi Residences","what":"最終章安全屋＋地下車庫（可停 3 台）","where":"罪惡城 Pegassi Residences","when":"最終章「野蠻榮耀行動」後｜不用花錢，劇情給的","note":"同棟地下車庫還有 Cheetah 跑車","x":815,"y":380},{"id":"s2-stash","ch":2,"cat":"stash","zh":"蓋爾霍恩港藏匿屋","en":"Stash House","what":"幫派藏匿屋：保險箱現金＋地板通風口 $1,000","where":"蓋爾霍恩港北邊住宅區，Wasteland Off-Road 改裝店西北","when":"姊妹出遊後 Vicki 給線索；後門進去，用螺絲起子撬保險箱、射開通風口","note":"幫派在家時廚房有 556 步槍；被抓或死掉，身上的錢會沒","x":160,"y":160},{"id":"s2-brooks","ch":2,"cat":"stash","zh":"Brooks 造船廠","en":"Brooks Boatworks","what":"幫派據點保險箱：現金＋Clunker 556 步槍","where":"蓋爾霍恩港西北，靠海","when":"保險箱密碼 6823；主倉庫東邊那棟的牆上地圖有密碼","note":"牆上地圖同時寫了保齡球館、汽車旅館的密碼，先來這裡","x":92,"y":170},{"id":"s2-kingpin","ch":2,"cat":"stash","zh":"Kingpin 保齡球館","en":"Kingpin Bowling","what":"辦公室保險箱：現金","where":"蓋爾霍恩港","when":"密碼 0300（開頭的 0 要輸入）；線索在 Brooks 造船廠牆上地圖","note":"館內找不到密碼，先去 Brooks 造船廠","x":184,"y":216},{"id":"s2-cascara","ch":2,"cat":"stash","zh":"La Cascara 汽車旅館","en":"La Cascara Motel","what":"頂樓房間保險箱：現金＋VF5C 衝鋒槍","where":"蓋爾霍恩港一帶，幫派地盤","when":"密碼 6969；寫在 Brooks 造船廠牆上地圖","note":"幫派會開火，進去前補滿血和彈藥","x":168,"y":288},{"id":"s3-junk","ch":3,"cat":"stash","zh":"Nova Auto 廢車場","en":"Nova Auto Junkyard","what":"保險箱：現金＋KZ-59 步槍","where":"哈姆雷特（Hamlet）","when":"密碼 7777，就漆在保險箱後面的牆上","note":"能自由行動就能去，沒有章節限制的說法","x":540,"y":494},{"id":"s3-janjak","ch":3,"cat":"stash","zh":"Janjak 修車廠","en":"Janjak's Garage","what":"辦公室保險箱：現金＋KZ-59 步槍","where":"罪惡城 La Perle","when":"密碼 4444；對面房間冰箱上的便條","note":"門口那台粉紅 Tulip 也能開走","x":808,"y":418},{"id":"s3-guardia","ch":3,"cat":"stash","zh":"Casa Guardia","en":"Casa Guardia","what":"保險箱：現金＋FRA 步槍＋Crowex 名錶","where":"罪惡城小古巴（Little Cuba）","when":"密碼 1965；屋內有線索","note":"幫派據點，敵人多，先存檔","x":714,"y":636},{"id":"s3-saber","ch":3,"cat":"stash","zh":"Saber 船運貨場","en":"Saber Shipping Yard","what":"後方辦公室保險箱：現金＋ES18 手槍","where":"罪惡城小古巴（Little Cuba）","when":"密碼 8046；線索在另一處 Saber 船運設施，直接輸入也行","note":"用炸藥炸開也可以，但會引來警察","x":726,"y":604},{"id":"s3-farm","ch":3,"cat":"stash","zh":"Farm Fix 製毒工廠","en":"Farm Fix Meth Lab","what":"二樓辦公室保險箱：現金＋霰彈槍","where":"Belville 北邊、安布羅西亞以東","when":"密碼 2121；一樓後面房間的便條紙","note":"走二樓貓道才到得了辦公室","x":650,"y":372},{"id":"s3-biker","ch":3,"cat":"stash","zh":"機車幫據點","en":"Biker Hideout","what":"保險箱：最多約 $10,000 現金","where":"罪惡城北邊 Belville","when":"密碼 1982；出口右邊黑旗上的成立年份","note":"離開前看一眼門邊黑旗就有密碼","x":708,"y":454},{"id":"m1-coquette","ch":1,"cat":"car","zh":"蛛網 Coquette","en":"Invetero Spiderweb Coquette","what":"跑車（沒有追蹤器）","where":"基蘭多東北 Dolphin Drive 派對屋樓下車庫","when":"隨時；想留下要第2章起找摩西登記","note":"車庫密碼 092319（屋內車子照片上的日期，6 碼都要輸）；第1章開走的車過觀光陷阱會沒","x":515,"y":850},{"id":"s1-watson","ch":1,"cat":"stash","zh":"沃森灣藏匿屋","en":"Watson Bay Safehouse","what":"黑蛾幫（La Polilla Negra）據點：保險箱現金＋VF-G1 消音步槍＋Kamacho 皮卡","where":"草河西南沃森灣（Watson Bay）鎮東北，隔水對著 Royal Bay 碼頭","when":"保險箱密碼 1819（螢幕旁筆電也看得到）","note":"第1章拿的現金和車過觀光陷阱會沒，槍會留著","x":312,"y":655},{"id":"s3-blackeagle","ch":3,"cat":"stash","zh":"黑鷹倉庫","en":"Black Eagle Warehouse","what":"倉庫辦公室保險箱：Kalinga .50 手槍；貨架後槍箱還有 M306 TMR 狙擊槍","where":"罪惡城西北邊 Balsero，Black Eagle 槍店隔壁（Griffin 靶場附近）","when":"辦公室門 789987，保險箱 031462","note":"要移開貨架／貨物才拿得到狙擊槍","x":670,"y":500},{"id":"m3-widow","ch":3,"cat":"car","zh":"黑寡婦 Emerus","en":"Progen Black Widow Emerus","what":"超跑（沒有追蹤器）","where":"Port Vice City 東側，兩艘貨輪之間的黃色貨櫃","when":"第3章起（要能切開貨櫃）","note":"登記約 $29,000；守衛先處理掉","x":845,"y":595}],"route":{"1":["m1-cigar","m1-tomas","m1-sun","m1-rusty","m1-avi","m1-38","m1-gate"],"2":["m2-home","m2-delights","m2-cpd","m2-gate"],"3":["m3-home","m3-watch","m3-cloner","m3-monty","m3-gil","m3-growler","m3-gate"],"4":["m4-home","m4-nola","m4-impaler","m4-k17","m4-kordell","m4-lmg","m4-gate"],"5":["m5-abe","m5-gate"]}}}</script>
+<script id="data" type="application/json">{"guide":{"chapters":[{"no":1,"label":"第1章","zh":"彷彿天堂","en":"Just Like Paradise","area":"基蘭多（Key Lento）","steps":[{"type":"main","zh":"序章","en":"Prologue","kind":"main","tip":"序章中不能存檔","no":"1","id":"s1-prologue"},{"type":"side","id":"c1-01","zh":"序章後開始手動存檔，留一格給觀光陷阱前","kind":"side","no":"1a"},{"type":"side","id":"c1-13","zh":"別在第1章花錢改車（車和改裝過觀光陷阱都會沒）","kind":"side","no":"1b"},{"type":"main","zh":"出海釣魚","en":"Gone Fishing","kind":"main","no":"2","id":"s1-gone-fishing"},{"type":"main","zh":"整裝上陣","en":"Gear Up","kind":"main","no":"3","id":"s1-gear-up"},{"type":"main","zh":"小擦傷而已","en":"Just A Scratch","kind":"main","no":"4","id":"s1-just-a-scratch"},{"type":"main","zh":"實驗室費用","en":"Lab Fees","kind":"main","no":"5","id":"s1-lab-fees"},{"type":"main","zh":"不速關注","en":"Unwanted Attention","kind":"main","where":"哈姆雷特（Hamlet）","loose":true,"no":"6","id":"s1-unwanted-attention"},{"type":"main","zh":"修水管","en":"Pipework","kind":"main","tip":"結束後 Mandy 會丟下雪茄盒","loose":true,"no":"7","id":"s1-pipework"},{"type":"side","id":"c1-02","zh":"撿 Mandy 丟的 Macizo 雪茄盒","kind":"side","mk":["m1-cigar"],"no":"7a"},{"type":"side","id":"c1-03","zh":"Shirley 的蘭姆酒（Get Shirley's Rum）：順手拿酒行鸚鵡旁發電機邊通風口的現金","kind":"side","no":"7b"},{"type":"side","id":"c1-04","zh":"偷代步車（Steal the Scooter）：約一天後出現","kind":"side","no":"7c"},{"type":"main","zh":"嘿，阿諾！","en":"Hey Arnold!","kind":"main","tip":"放過 Arnold，犯罪檔案較乾淨","no":"8","id":"s1-hey-arnold"},{"type":"main","zh":"海島夢","en":"Island Dreams","kind":"main","no":"9","id":"s1-island-dreams"},{"type":"main","zh":"風水","en":"Feng Shui","kind":"main","unlock":"可以買 Tomas 項鍊（回家前）","no":"10","id":"s1-feng-shui"},{"type":"side","id":"c1-05","zh":"到 The Siren's Chest 花 $475 買 Tomas 項鍊","kind":"side","mk":["m1-tomas"],"no":"10a"},{"type":"side","id":"c1-06","zh":"回家前：買雜貨、花、理髮、修房子","kind":"side","no":"10b"},{"type":"main","zh":"回家","en":"Coming Home","kind":"main","no":"11","id":"s1-coming-home"},{"type":"main","zh":"BuckMe 銀行","en":"Buck Me","kind":"main","unlock":"BuckMe 活存和家庭儲蓄","loose":true,"no":"12","id":"s1-buck-me"},{"type":"side","id":"c1-07","zh":"找回失落的毒品（Find the Lost Drugs），沼澤之亂前賣給 Donnie","kind":"side","tip":"出現時間各攻略說法不一","no":"12a"},{"type":"main","zh":"幫唐尼收拾殘局","en":"Clean Up After Donnie","kind":"main","loose":true,"no":"13","id":"s1-clean-up-after-donnie"},{"type":"main","zh":"回到地面","en":"Down to Earth","kind":"main","no":"14","id":"s1-down-to-earth"},{"type":"side","id":"c1-11","zh":"隔天早上陪 Lucia 去陽台冥想","kind":"side","no":"14a"},{"type":"main","zh":"晴空萬里","en":"Clear Skies","kind":"main","no":"15","id":"s1-clear-skies"},{"type":"main","zh":"放風日","en":"Day Release","kind":"main","no":"16","id":"s1-day-release"},{"type":"side","id":"c1-08","zh":"任務中：遊艇中層樓梯旁的情侶給 Lucia 太陽眼鏡","kind":"side","mk":["m1-sun"],"no":"16a"},{"type":"main","zh":"沼澤之亂","en":"Swamped","kind":"main","no":"17","id":"s1-swamped"},{"type":"side","id":"c1-09","zh":"開頭回 Cal 簡訊做「敲鐘！」（Ring the Bell!）→ T 恤和帽子","kind":"side","mk":["m1-rusty"],"no":"17a"},{"type":"main","zh":"唐尼不在了","en":"Don Gone","kind":"main","no":"18","id":"s1-don-gone"},{"type":"side","id":"c1-10","zh":"任務中：拖車廁所拿飛行員墨鏡、後車廂拿 .38 左輪","kind":"side","mk":["m1-avi","m1-38"],"no":"18a"},{"type":"main","zh":"重新校準","en":"Recalibration","kind":"main","tip":"不可逆點前最後一關","no":"19","id":"s1-recalibration"},{"type":"side","id":"c1-12","zh":"清空 Jason 家信箱（交貨的錢在裡面）","kind":"side","no":"19a"},{"type":"side","id":"c1-16","zh":"家庭儲蓄存到 $5,000，其餘現金花在槍、衣服、刺青","kind":"side","no":"19b"},{"type":"side","id":"c1-17","zh":"另存一格，再去接 Mattia 的提議","kind":"side","no":"19c"},{"type":"main","zh":"觀光陷阱","en":"Tourist Trap","kind":"gate","mk":["m1-gate"],"no":"20","id":"s1-tourist-trap","gate":{"zh":"觀光陷阱","en":"Tourist Trap","trigger":"地圖上叫「接受 Mattia 的提議」，在重新校準之後出現","must":["Shirley 的兩件事","返家準備","毒品賣給 Donnie","清空信箱","錢存進家庭儲蓄"],"lose":["身上現金和 BuckMe 活存","Jason 家、所有車輛與改裝","Shirley 支線和返家任務"],"keep":["家庭儲蓄（上限 $5,000）","獨特武器、衣服、刺青"],"chain":"一開始就連打三關直接進第2章，中間不能自由行動。"}},{"type":"main","zh":"甜蜜的家","en":"Home Sweet Home","kind":"auto","no":"21","id":"s1-home-sweet-home"},{"type":"side","id":"n1-andy","zh":"任務中：叫 Lucia 來接、走到車前別被發現 → Andy 外套","kind":"side","mk":["m1-andy"],"no":"21a"},{"type":"main","zh":"出院時刻","en":"Discharge Time","kind":"auto","tip":"直接進第2章","no":"22","id":"s1-discharge-time"}],"later":[{"id":"c1-15","text":"第1章的獨特武器（拿了會保留）"},{"id":"l1-dive","text":"搜尋潛水點（Search the Dive Sites）"},{"id":"l1-fish","text":"釣更大的魚（Catch a Bigger Fish）"},{"id":"l1-skunk","text":"尋找臭鼬猿（Search for the Skunk Ape），只在夜間"},{"id":"l1-flush","text":"最後一沖、Freddie、渡渡鳥崛起（任何章節都能做）"}],"gate":{"zh":"觀光陷阱","en":"Tourist Trap","trigger":"地圖上叫「接受 Mattia 的提議」，在重新校準之後出現","must":["Shirley 的兩件事","返家準備","毒品賣給 Donnie","清空信箱","錢存進家庭儲蓄"],"lose":["身上現金和 BuckMe 活存","Jason 家、所有車輛與改裝","Shirley 支線和返家任務"],"keep":["家庭儲蓄（上限 $5,000）","獨特武器、衣服、刺青"],"chain":"一開始就連打三關直接進第2章，中間不能自由行動。"}},{"no":2,"label":"第2章","zh":"失樂園","en":"Paradise Lost","area":"蓋爾霍恩港（Port Gellhorn）","steps":[{"type":"main","zh":"袋子裡是什麼？","en":"What's in the Bag?","kind":"main","where":"蓋爾霍恩港（Port Gellhorn）","no":"1","id":"s2-what-s-in-the-bag"},{"type":"main","zh":"追救護車","en":"Ambulance Chaser","kind":"main","tip":"可錯過，沒什麼獎勵","loose":true,"no":"2","id":"s2-ambulance-chaser"},{"type":"main","zh":"剛搬進來","en":"Just Moved In","kind":"main","no":"3","id":"s2-just-moved-in"},{"type":"main","zh":"姊妹出遊","en":"Girls' Trip","kind":"main","no":"4","id":"s2-girls-trip"},{"type":"side","id":"c2-01","zh":"結束後立刻去 Delights 看 Vicki 跳舞","kind":"side","mk":["m2-delights"],"no":"4a"},{"type":"side","id":"n2-stash","zh":"Vicki 給的線索：蓋爾霍恩港藏匿屋（後門進、撬保險箱）","kind":"side","mk":["s2-stash"],"no":"4b"},{"type":"main","zh":"摩西","en":"Moses","kind":"main","unlock":"找摩西登記車輛","no":"5","id":"s2-moses"},{"type":"side","id":"c2-06","zh":"第一次登記免費，留給最想要、沒追蹤器的車","kind":"side","no":"5a"},{"type":"main","zh":"日常座駕","en":"Daily Driver","kind":"main","unlock":"可以買車庫","no":"6","id":"s2-daily-driver"},{"type":"main","zh":"灌籃","en":"Slam Dunk","kind":"main","no":"7","id":"s2-slam-dunk"},{"type":"main","zh":"早餐跑腿","en":"Breakfast Run","kind":"main","unlock":"自由切換 Jason／Lucia；可去扣押場取回 Lucia 的車","no":"8","id":"s2-breakfast-run"},{"type":"main","zh":"咖啡時間","en":"Coffee Break","kind":"main","unlock":"「Capri 警察」任務","no":"9","id":"s2-coffee-break"},{"type":"side","id":"c2-02","zh":"Capri 警察（Capri Cops）：拿警車後車廂的 CPD Moreland 850","kind":"side","mk":["m2-cpd"],"no":"9a"},{"type":"main","zh":"午後歡愉","en":"Afternoon Delight","kind":"main","no":"10","id":"s2-afternoon-delight"},{"type":"side","id":"c2-03","zh":"向 Linda 分期付房租的話，先還清拿回 Tomas 項鍊","kind":"side","no":"10a"},{"type":"side","id":"c2-05","zh":"BuckMe 活存存到 $15,000，退房前另存一格","kind":"side","no":"10b"},{"type":"main","zh":"退房","en":"Checking Out","kind":"gate","mk":["m2-gate"],"no":"11","id":"s2-checking-out","gate":{"zh":"退房","en":"Checking Out","trigger":"BuckMe 活存存到 $15,000 後出現（現金和家庭儲蓄不算）","must":["看 Vicki 跳舞","拿 CPD Moreland 850","贖回 Tomas 項鍊","另存一格"],"lose":["星光汽車旅館這個家","Vicki 的舞"],"keep":["錢會保留","被扣的車留在蓋爾霍恩港"],"chain":""}}],"later":[{"id":"c2-04","text":"查看麥基崔克農場（Check Out McKittrick Farm）：別讓 Kyle 死或飛機毀"},{"id":"l2-tour","text":"蓋爾霍恩失蹤遊客（Gellhorn's Missing Tourists）"},{"id":"l2-moses","text":"幫摩西偷車（Steal Vehicles for Moses）"},{"id":"l2-vet","text":"老兵獵殺（Veteran Hunted）"},{"id":"l2-mud","text":"泥巴俱樂部（Thrillbillies）"},{"id":"l2-impound","text":"取回被扣押的車（Impounded Vehicle）"}],"laterHint":"也有人說農場、失蹤遊客、摩西這三條進第3章就斷，保險起見退房前做完。","gate":{"zh":"退房","en":"Checking Out","trigger":"BuckMe 活存存到 $15,000 後出現（現金和家庭儲蓄不算）","must":["看 Vicki 跳舞","拿 CPD Moreland 850","贖回 Tomas 項鍊","另存一格"],"lose":["星光汽車旅館這個家","Vicki 的舞"],"keep":["錢會保留","被扣的車留在蓋爾霍恩港"],"chain":""}},{"no":3,"label":"第3章","zh":"胸臀與毒錢","en":"Tits Ass Drug Money","area":"罪惡城（Vice City）","orderHint":"這章中段很多任務會同時出現，標「可換順序」的看手機哪個先亮就先做。","steps":[{"type":"main","zh":"歡迎來到罪惡城","en":"Welcome to Vice City","kind":"main","where":"罪惡城 Bayside","unlock":"Bayside 公寓＋筆電謎題","mk":["m3-home"],"no":"1","id":"s3-welcome-to-vice-city"},{"type":"side","id":"c3-01","zh":"Bayside 公寓筆電謎題：答案 Muffins／女王／15，密碼 92665 → Del Rio 大道車庫拿 Vanessa 的 Growler","kind":"side","tip":"也有人說第二題答案是國王","mk":["m3-growler"],"no":"1a"},{"type":"side","id":"c3-06","zh":"和 Yago 比賽（Race Against Yago）：沙漏一出現就去","kind":"side","tip":"出現時間看支線進度，不固定","no":"1b"},{"type":"main","zh":"莊家選擇","en":"Dealer's Choice","kind":"main","no":"2","id":"s3-dealer-s-choice"},{"type":"main","zh":"認識海德一家","en":"Meet the Heders","kind":"main","loose":true,"no":"3","id":"s3-meet-the-heders"},{"type":"main","zh":"來路不明","en":"Dubious Provenance","kind":"main","tip":"第一次就答應把雕像給 Halifax","loose":true,"no":"4","id":"s3-dubious-provenance"},{"type":"side","id":"c3-02","zh":"第一次就答應給雕像 → Crowex Octane 名錶","kind":"side","mk":["m3-watch"],"no":"4a"},{"type":"side","id":"n3-halifax","zh":"之後持續打給 Halifax（Find Halifax）並相信他 → Hustler 熱狗車","kind":"side","mk":["m3-hustler"],"no":"4b"},{"type":"main","zh":"媽咪最懂","en":"Mami Knows Best","kind":"main","loose":true,"no":"5","id":"s3-mami-knows-best"},{"type":"main","zh":"南雷奧尼達房地產","en":"South Leonida Real Estate","kind":"main","loose":true,"no":"6","id":"s3-south-leonida-real-estate"},{"type":"main","zh":"泰隆","en":"Tyrone","kind":"main","loose":true,"no":"7","id":"s3-tyrone"},{"type":"main","zh":"小貓咪過來","en":"Here, Kitty Kitty","kind":"main","loose":true,"no":"8","id":"s3-here-kitty-kitty"},{"type":"main","zh":"汽車服務","en":"Car Services","kind":"main","loose":true,"no":"9","id":"s3-car-services"},{"type":"main","zh":"頭條演出","en":"Top Billing","kind":"main","loose":true,"no":"10","id":"s3-top-billing"},{"type":"main","zh":"布比時間","en":"Boobie Time","kind":"main","loose":true,"no":"11","id":"s3-boobie-time"},{"type":"main","zh":"第一印象","en":"First Impressions","kind":"main","loose":true,"no":"12","id":"s3-first-impressions"},{"type":"main","zh":"被逮個正著","en":"Caught Slipping","kind":"main","loose":true,"no":"13","id":"s3-caught-slipping"},{"type":"main","zh":"跨城車流","en":"Crosstown Traffic","kind":"main","loose":true,"no":"14","id":"s3-crosstown-traffic"},{"type":"main","zh":"信用查核","en":"Credit Check","kind":"main","loose":true,"no":"15","id":"s3-credit-check"},{"type":"main","zh":"幫蘭迪偷 Zorrusso","en":"Steal the Zorruso for Randy","kind":"main","unlock":"複製鑰匙器、蘭迪願望清單","loose":true,"mk":["m3-cloner"],"no":"16","id":"s3-steal-the-zorruso-for-randy"},{"type":"main","zh":"無國界國家銀行","en":"Sinfrontera National Bank","kind":"main","loose":true,"no":"17","id":"s3-sinfrontera-national-bank"},{"type":"main","zh":"保全專家","en":"Security Expert","kind":"main","loose":true,"no":"18","id":"s3-security-expert"},{"type":"main","zh":"生死與共","en":"Ride or Die","kind":"main","loose":true,"no":"19","id":"s3-ride-or-die"},{"type":"main","zh":"公司財產","en":"Company Property","kind":"main","tip":"三個炸藥保持完好，報酬較高","loose":true,"no":"20","id":"s3-company-property"},{"type":"main","zh":"失落的環節","en":"The Missing Link","kind":"main","loose":true,"no":"21","id":"s3-the-missing-link"},{"type":"side","id":"c3-03","zh":"離開前回攝影室撿 Monty 的 1922 手槍","kind":"side","mk":["m3-monty"],"no":"21a"},{"type":"main","zh":"安全詞","en":"Safe Word","kind":"main","loose":true,"no":"22","id":"s3-safe-word"},{"type":"side","id":"c3-04","zh":"先存檔，練習保險箱一次打開 → Kalinga .50＋$1,500","kind":"side","mk":["m3-gil"],"no":"22a"},{"type":"main","zh":"蝨子","en":"Cooties","kind":"main","loose":true,"no":"23","id":"s3-cooties"},{"type":"main","zh":"磚塊堆滿","en":"Bricked Up","kind":"main","loose":true,"no":"24","id":"s3-bricked-up"},{"type":"main","zh":"隱藏費用","en":"Hidden Charges","kind":"main","loose":true,"no":"25","id":"s3-hidden-charges"},{"type":"side","id":"c3-05","zh":"最後一哩：傳承（The Last Mile）：3 號機庫保險箱 3718 → Pete 的 KZ-59","kind":"side","tip":"有人說這條第4章才出現","mk":["m3-pete"],"no":"25a"},{"type":"side","id":"c3-07","zh":"劫案前把現金存進銀行、另存一格","kind":"side","no":"25b"},{"type":"main","zh":"卡特爾大劫案","en":"The Cartel Heist","kind":"gate","tip":"下一章開頭會搬離公寓","mk":["m3-gate"],"no":"26","id":"s3-the-cartel-heist","gate":{"zh":"卡特爾大劫案","en":"The Cartel Heist","trigger":"第3章最後任務；下一章第一關就搬離 Bayside 公寓","must":["筆電謎題拿 Growler","Halifax 和 Yago 限時支線","現金存銀行","另存一格"],"lose":["Bayside 公寓和筆電謎題","Halifax、Yago 限時支線"],"keep":["錢與已擁有的物品"],"chain":""}}],"later":[{"id":"l3-randy","text":"蘭迪願望清單（Randy's Wish List）：用複製鑰匙器偷指定車"},{"id":"l3-bunker","text":"總統地堡謎題（President Russo's Bunkers）"},{"id":"l3-yas","text":"Yasmani 搶劫工作（Yasmani's Jobs）"},{"id":"l3-kitty","text":"剷除貓砂實驗室（Take Out Kitty Litter）"},{"id":"l3-andy","text":"Cellerica 直銷（Climbing the Cellerichain）"},{"id":"l3-stunt","text":"無名特技人（The Unknown Stuntman）"}],"gate":{"zh":"卡特爾大劫案","en":"The Cartel Heist","trigger":"第3章最後任務；下一章第一關就搬離 Bayside 公寓","must":["筆電謎題拿 Growler","Halifax 和 Yago 限時支線","現金存銀行","另存一格"],"lose":["Bayside 公寓和筆電謎題","Halifax、Yago 限時支線"],"keep":["錢與已擁有的物品"],"chain":""}},{"no":4,"label":"第4章","zh":"罪惡城，寶貝","en":"Vice City, Baby","area":"海洋灘（Ocean Beach）","steps":[{"type":"main","zh":"海洋灘","en":"Ocean Beach","kind":"main","where":"海洋灘 Y Hotel","tip":"吧台的 Eddie 邀請要回應","mk":["m4-home"],"no":"1","id":"s4-ocean-beach"},{"type":"side","id":"c4-01","zh":"開場吧台的 Eddie 邀請要回應 → 參加 Eddie 的派對","kind":"side","no":"1a"},{"type":"main","zh":"另一段人生","en":"Another Life","kind":"main","no":"2","id":"s4-another-life"},{"type":"main","zh":"公司車","en":"Company Cars","kind":"main","no":"3","id":"s4-company-cars"},{"type":"main","zh":"請律師","en":"Lawyer Up","kind":"main","no":"4","id":"s4-lawyer-up"},{"type":"main","zh":"狂歡派對","en":"Party Hard","kind":"main","unlock":"可能收到「壞司機！」簡訊","no":"5","id":"s4-party-hard"},{"type":"side","id":"c4-03","zh":"壞司機！（Bad Driver!）：權力遊戲前做完，放過 Felipe → '80 Impaler","kind":"side","mk":["m4-impaler"],"no":"5a"},{"type":"main","zh":"重活","en":"Heavy Lifting","kind":"main","no":"6","id":"s4-heavy-lifting"},{"type":"main","zh":"拍照／槍擊","en":"Photo/Shoot","kind":"main","no":"7","id":"s4-photo-shoot"},{"type":"main","zh":"增肌","en":"Making Gainz","kind":"main","tip":"到拿下 VCIA 前兩人不能一起出門","no":"8","id":"s4-making-gainz"},{"type":"main","zh":"盯好它","en":"Watch It","kind":"main","no":"9","id":"s4-watch-it"},{"type":"side","id":"c4-02","zh":"任務中：快點挑一套 Nola 服裝（二選一）","kind":"side","mk":["m4-nola"],"no":"9a"},{"type":"main","zh":"現金注射","en":"Cash Injections","kind":"main","no":"10","id":"s4-cash-injections"},{"type":"main","zh":"業餘時段","en":"Amateur Hour","kind":"main","no":"11","id":"s4-amateur-hour"},{"type":"main","zh":"髒活","en":"Dirty Work","kind":"main","no":"12","id":"s4-dirty-work"},{"type":"main","zh":"行李過多","en":"Too Much Baggage","kind":"main","no":"13","id":"s4-too-much-baggage"},{"type":"main","zh":"保母歷險記","en":"Adventures in Babysitting","kind":"main","no":"14","id":"s4-adventures-in-babysitting"},{"type":"main","zh":"新證據","en":"Fresh Evidence","kind":"main","no":"15","id":"s4-fresh-evidence"},{"type":"main","zh":"權力遊戲","en":"Power Play","kind":"main","tip":"開始前做完「壞司機！」","no":"16","id":"s4-power-play"},{"type":"main","zh":"兒戲","en":"Child's Play","kind":"main","no":"17","id":"s4-child-s-play"},{"type":"side","id":"c4-05","zh":"切 Lucia 接 Shayna（This Is a Free Call From…），限時","kind":"side","no":"17a"},{"type":"main","zh":"頭牌演出","en":"Headliners","kind":"main","no":"18","id":"s4-headliners"},{"type":"side","id":"c4-04","zh":"任務中選「留在夜店」→ DWNPLY 的 K17","kind":"side","mk":["m4-k17"],"no":"18a"},{"type":"main","zh":"嚴密監視","en":"Close Surveillance","kind":"main","no":"19","id":"s4-close-surveillance"},{"type":"main","zh":"送貨方式","en":"Delivery Method","kind":"main","no":"20","id":"s4-delivery-method"},{"type":"main","zh":"團隊建立","en":"Team Building","kind":"main","no":"21","id":"s4-team-building"},{"type":"main","zh":"全包外燴","en":"Fully Catered","kind":"main","no":"22","id":"s4-fully-catered"},{"type":"side","id":"c4-06","zh":"拿下 VCIA 前：Ajax 健身房 Kordell 區想做的做完","kind":"side","mk":["m4-kordell"],"no":"22a"},{"type":"main","zh":"拿下 VCIA","en":"VCIA Takedown","kind":"main","no":"23","id":"s4-vcia-takedown"},{"type":"side","id":"c4-07","zh":"打完 Francisco 幾秒內撿 LMG 6","kind":"side","mk":["m4-lmg"],"no":"23a"},{"type":"side","id":"c4-08","zh":"撿起櫃檯紙條前另存一格","kind":"side","no":"23b"},{"type":"main","zh":"日落","en":"Sunset","kind":"gate","mk":["m4-gate"],"no":"24","id":"s4-sunset","gate":{"zh":"日落","en":"Sunset","trigger":"地圖上叫「到櫃檯一趟」，撿起飯店櫃檯紙條就開始","must":["壞司機！","接 Shayna","Kordell 健身區","另存一格"],"lose":["第4章據點","第4章所有限時支線","自由行動（最終章中段才恢復）"],"keep":["錢與已擁有的物品"],"chain":""}},{"type":"main","zh":"（劇透隱藏）","en":"","kind":"hidden","id":"s4-hidden","no":"25"}],"later":[{"id":"l4-pete","text":"Pilot Pete 送貨（Pete's Deliveries）"},{"id":"l4-randy","text":"繼續蘭迪願望清單、地堡謎題"}],"gate":{"zh":"日落","en":"Sunset","trigger":"地圖上叫「到櫃檯一趟」，撿起飯店櫃檯紙條就開始","must":["壞司機！","接 Shayna","Kordell 健身區","另存一格"],"lose":["第4章據點","第4章所有限時支線","自由行動（最終章中段才恢復）"],"keep":["錢與已擁有的物品"],"chain":""}},{"no":5,"label":"最終章","zh":"媽，我站上世界頂端了","en":"Top of the World, Ma","area":"罪惡城與全雷奧尼達","steps":[{"type":"main","zh":"一鳥在手","en":"Bird in the Hand","kind":"main","no":"1","id":"s5-bird-in-the-hand"},{"type":"main","zh":"放肆","en":"Taking Liberties","kind":"main","no":"2","id":"s5-taking-liberties"},{"type":"main","zh":"罪惡城寶貝","en":"VC Baby","kind":"main","no":"3","id":"s5-vc-baby"},{"type":"main","zh":"打包剩菜","en":"Doggie Bag","kind":"main","no":"4","id":"s5-doggie-bag"},{"type":"main","zh":"野蠻榮耀行動","en":"Operation Savage Glory","kind":"main","unlock":"恢復自由行動；Pegassi Residences 安全屋","mk":["m5-safe"],"no":"5","id":"s5-operation-savage-glory"},{"type":"side","id":"c5-01","zh":"經 BuckMe 付清 Abe 的 $150,000 帳單","kind":"side","mk":["m5-abe"],"no":"5a"},{"type":"side","id":"c5-02","zh":"關係等級、兩人犯罪檔案、家庭儲蓄調到想要的狀態（最好結局要儲蓄 $2,000,000）","kind":"side","no":"5b"},{"type":"side","id":"c5-03","zh":"接「去見 Abe」前另存一格","kind":"side","no":"5c"},{"type":"main","zh":"保護性拘留","en":"Protective Custody","kind":"gate","tip":"地圖上叫「去見 Abe」，可以先說不","mk":["m5-gate"],"no":"6","id":"s5-protective-custody","gate":{"zh":"去見 Abe","en":"Meet Abe","trigger":"接受後一路打到結局；結局看關係、犯罪檔案、家庭儲蓄","must":["付清 Abe 帳單","調好關係和儲蓄","另存一格"],"lose":["關係等級從此凍結"],"keep":["破關後可重打結局"],"chain":""}},{"type":"main","zh":"結局（劇透隱藏）","en":"","kind":"hidden","id":"s5-ending","no":"7"}],"later":[{"id":"l5-brian","text":"破關後：Hamlet 的 Brian 車庫拿 Ganado＋Brian 的 1922"},{"id":"l5-redo","text":"破關後回到「去見 Abe」前，可重打結局、繼續收集"}],"gate":{"zh":"去見 Abe","en":"Meet Abe","trigger":"接受後一路打到結局；結局看關係、犯罪檔案、家庭儲蓄","must":["付清 Abe 帳單","調好關係和儲蓄","另存一格"],"lose":["關係等級從此凍結"],"keep":["破關後可重打結局"],"chain":""}}],"markers":[{"id":"m1-home","ch":1,"cat":"safe","zh":"Jason 的家","en":"Jason's House","what":"第1章安全屋：衣櫃換裝、睡到隔天、冰箱補給","where":"基蘭多（Key Lento）中段","when":"第1章一開始就有｜不用花錢，劇情給的","note":"觀光陷阱後就失去這個家，車和改裝也一起沒","x":432,"y":846},{"id":"m1-gate","ch":1,"cat":"ponr","zh":"觀光陷阱","en":"Tourist Trap","what":"第1章不可逆點","where":"基蘭多（Key Lento）碼頭","when":"重新校準之後","note":"先做完紅色清單、另存一格","x":486,"y":828},{"id":"m1-38","ch":1,"cat":"gun","zh":"Donnie 的 .38 左輪","en":"Donnie's H&L .38","what":"任務限定手槍","where":"Donnie 的拖車，車子後車廂","when":"唐尼不在了任務中","note":"打完架、毀車前開後車廂","x":596,"y":800},{"id":"m1-avi","ch":1,"cat":"collect","zh":"Donnie 的飛行員墨鏡","en":"Donnie's Aviators","what":"任務限定配件","where":"Donnie 拖車的廁所架上","when":"唐尼不在了任務中","note":"之後去衣櫃登記","x":640,"y":778},{"id":"m1-comshot","ch":1,"cat":"gun","zh":"拆箱 Comshot 12","en":"Unpacked Comshot 12","what":"獨特霰彈槍","where":"基蘭多西北岸民宅，樓上主臥浴室門後","when":"隨時（第1章起）","note":"廚房紙條有提示","x":380,"y":832},{"id":"m1-mule","ch":1,"cat":"gun","zh":"毒騾 KZ-59","en":"Drug Mule KZ-59","what":"獨特步槍","where":"Riquezas Keys 北岸外海沉船下","when":"隨時（第1章起）","note":"需要潛水；水面有漂浮毒品包","x":545,"y":806},{"id":"m1-huntsman","ch":1,"cat":"gun","zh":"殘酷獵人 SM-69","en":"Cruel Huntsman's SM-69","what":"獨特狙擊槍","where":"草河沼澤 Pelican Valley 獵人小屋木棧道","when":"隨時","note":"旁邊有鱷魚屍體","x":420,"y":610},{"id":"m1-akulus","ch":1,"cat":"gun","zh":"沼澤誘餌 Akulus","en":"Swamp Bait Akulus","what":"獨特左輪","where":"哈姆雷特（Hamlet）西南沼澤水邊小屋","when":"隨時","note":"","x":505,"y":618},{"id":"m1-convict","ch":1,"cat":"gun","zh":"囚犯 Kalinga .50","en":"Convict Kalinga .50","what":"獨特手槍","where":"州立監獄附近坍塌的隧道","when":"隨時","note":"","x":382,"y":548},{"id":"m1-crab","ch":1,"cat":"gun","zh":"螃蟹屋 VF5","en":"Crabshack VF5","what":"獨特衝鋒槍","where":"Pelican Valley 研究站船屋","when":"隨時","note":"先拉電閘；研究站保險箱 0072 有現金和紙條，船屋門密碼 0212","x":455,"y":664},{"id":"m1-tomas","ch":1,"cat":"collect","zh":"Tomas 項鍊","en":"Tomas necklace","what":"項鍊（$475）","where":"基蘭多西南 The Siren's Chest","when":"風水之後、回家之前","note":"過了回家就買不到","x":392,"y":876},{"id":"m1-cigar","ch":1,"cat":"collect","zh":"Macizo 雪茄","en":"Macizo cigars","what":"專注加成道具","where":"修水管後 Mandy 丟在地上的盒子","when":"修水管結束後","note":"觀光陷阱前要撿","x":342,"y":852},{"id":"m1-sun","ch":1,"cat":"collect","zh":"Lucia 的太陽眼鏡","en":"Lucia's sunglasses","what":"設計師墨鏡","where":"放風日遊艇中層樓梯旁的情侶","when":"放風日任務中","note":"跟情侶說話就給","x":560,"y":862},{"id":"m1-andy","ch":1,"cat":"collect","zh":"Andy 的「Don't Trip」外套","en":"Andy's jacket","what":"外套","where":"甜蜜的家任務中","when":"甜蜜的家任務中","note":"打給 Lucia 來接，走到車前別被發現","x":470,"y":884},{"id":"m1-rusty","ch":1,"cat":"collect","zh":"Rusty Anchor T 恤與帽子","en":"Rusty Anchor T-Shirt and Cap","what":"衣服","where":"Rusty Anchor 酒吧","when":"沼澤之亂期間","note":"做完「敲鐘！」才開賣","x":432,"y":892},{"id":"m2-home","ch":2,"cat":"safe","zh":"星光汽車旅館","en":"Starlet Motel","what":"第2章安全屋：換裝、休息","where":"蓋爾霍恩港（Port Gellhorn），Kelly 郡","when":"第2章開場搬進來｜不用花錢，劇情給的","note":"退房後就回不去；Vicki 的舞也會錯過","x":150,"y":236},{"id":"m2-gate","ch":2,"cat":"ponr","zh":"退房","en":"Checking Out","what":"第2章不可逆點","where":"星光汽車旅館櫃檯","when":"BuckMe 活存滿 $15,000","note":"退房前另存一格","x":196,"y":262},{"id":"m2-delights","ch":2,"cat":"main","zh":"Delights（看 Vicki 跳舞）","en":"Vicki's dance at Delights","what":"限時事件","where":"蓋爾霍恩港 Delights","when":"姊妹出遊結束後立刻","note":"晚了就沒了","x":118,"y":196},{"id":"m2-cpd","ch":2,"cat":"gun","zh":"CPD Moreland 850","en":"CPD Moreland 850","what":"任務限定霰彈槍","where":"Capri 警察任務，警車後車廂右側","when":"咖啡時間之後","note":"拿回裝備時一起拿","x":765,"y":599},{"id":"m2-nightmare","ch":2,"cat":"gun","zh":"夢魘 KZ-59","en":"Nightmare KZ-59","what":"獨特步槍","where":"Rodgers Ranch 靶場","when":"隨時（第2章起）","note":"所有靶場拿金牌後花 $2,630 買","x":330,"y":146},{"id":"m2-buggy","ch":2,"cat":"car","zh":"'67 Dominator Buggy","en":"'67 Vapid Dominator Buggy","what":"越野車（終極版）","where":"泥巴俱樂部（Thrillbilly）","when":"第2章起","note":"Wyman 介紹後贏一場泥地賽","x":262,"y":196},{"id":"m3-home","ch":3,"cat":"safe","zh":"Bayside 公寓 201","en":"Bayside Apartments 201","what":"第3章安全屋（Boobie 借住）＋筆電謎題","where":"罪惡城 Bayside","when":"第3章「歡迎來到罪惡城」｜不用花錢，劇情給的","note":"劫案後下一章開場就搬走，筆電謎題要先解","x":787,"y":450},{"id":"m3-gate","ch":3,"cat":"ponr","zh":"卡特爾大劫案","en":"The Cartel Heist","what":"第3章不可逆點","where":"罪惡城（任務帶你去）","when":"第3章最後任務","note":"劫案前現金存銀行、另存一格","x":744,"y":484},{"id":"m3-monty","ch":3,"cat":"gun","zh":"Monty 的 1922","en":"Monty's 1922","what":"任務限定手槍","where":"Monty 的攝影室地上","when":"失落的環節任務中","note":"打昏 Monty 後回房間撿","x":813,"y":503},{"id":"m3-gil","ch":3,"cat":"gun","zh":"Gil 的 Kalinga .50","en":"Gil's Kalinga .50","what":"任務限定手槍＋$1,500","where":"Felipe 倉庫的練習保險箱","when":"安全詞任務中","note":"第一次就打開（先存檔）","x":704,"y":539},{"id":"m3-pete","ch":3,"cat":"gun","zh":"Pete 的 KZ-59","en":"Pete's KZ-59","what":"任務限定步槍","where":"Sundown 私人機場 3 號機庫後辦公室","when":"最後一哩：傳承任務中","note":"保險箱 3718，離開前拿","x":676,"y":446},{"id":"m3-type9","ch":3,"cat":"gun","zh":"陰謀論者 Type 9","en":"Conspiracist Type 9","what":"獨特衝鋒槍","where":"Balsero 拖車屋地板暗門下","when":"隨時","note":"靶場西南邊","x":745,"y":631},{"id":"m3-russo","ch":3,"cat":"gun","zh":"Russo 的 1922","en":"Russo's 1922","what":"獨特手槍","where":"鯊齒島（Sharktooth Island）地堡","when":"地堡謎題前半後","note":"門 010317，保險箱 2975","x":946,"y":196},{"id":"m3-coldwar","ch":3,"cat":"gun","zh":"冷戰 556","en":"Cold War 556","what":"獨特步槍","where":"Big Pine 西邊 Tola Bay 松林 → IAA 黑站","when":"地堡謎題後半","note":"樹上鍵盤 085355","x":282,"y":838},{"id":"m3-brain","ch":3,"cat":"gun","zh":"洗腦者 1922","en":"Brainwasher 1922","what":"獨特手槍","where":"IAA 黑站內電視旁","when":"完成 Project Rumba 後","note":"","x":214,"y":820},{"id":"m3-tank","ch":3,"cat":"car","zh":"坦克","en":"Tank (IAA Black Site)","what":"坦克＋永久專注提升","where":"IAA 黑站車庫","when":"地堡謎題完成後","note":"","x":240,"y":862},{"id":"m3-bunker","ch":3,"cat":"collect","zh":"總統地堡謎題（起點）","en":"President Russo's Bunkers","what":"多段謎題起點","where":"罪惡城市中心公園紀念牆旁大喊的男人","when":"隨時","note":"選「What really happened?」→「Russo?」","x":770,"y":560},{"id":"m3-growler","ch":3,"cat":"car","zh":"Vanessa 的 Growler","en":"Vanessa's Growler","what":"跑車＋免費車庫","where":"La Perle 的 Del Rio 大道車庫","when":"搬離公寓前","note":"密碼 92665 來自公寓筆電","x":835,"y":433},{"id":"m3-hustler","ch":3,"cat":"car","zh":"'32 Hustler 熱狗車","en":"Vapid '32 Hustler","what":"經典車＋現金、珠寶","where":"Halifax 支線結局","when":"劫案前","note":"第一次就給雕像，之後相信他","x":693,"y":605},{"id":"m3-cloner","ch":3,"cat":"car","zh":"複製鑰匙器＋蘭迪清單","en":"Key Cloner / Randy's Wish List","what":"偷車工具","where":"罪惡城蘭迪處","when":"幫蘭迪偷 Zorrusso 後","note":"之後很多好車要靠它","x":752,"y":410},{"id":"m3-hellfire","ch":3,"cat":"car","zh":"Gauntlet Hellfire","en":"Bravado Gauntlet Hellfire","what":"肌肉車","where":"哈姆雷特 Boone Speedway 東邊 M7 廢車場","when":"拿到複製鑰匙器後","note":"屬蘭迪清單","x":590,"y":560},{"id":"m3-infernus","ch":3,"cat":"car","zh":"'96 Infernus「金鏈」","en":"Pegassi Infernus Gold Rope","what":"超跑","where":"安布羅西亞（Ambrosia）一間開著的車庫","when":"拿到複製鑰匙器後","note":"有追蹤器","x":402,"y":242},{"id":"m3-emerus","ch":3,"cat":"car","zh":"Purple Drank Emerus","en":"Progen Purple Drank Emerus","what":"超跑","where":"Waxman 島 Chatfield 倉儲（Pay 'N' Spray 旁）","when":"隨時","note":"打倒守衛、按保全室按鈕開門","x":820,"y":467},{"id":"m3-thrax","ch":3,"cat":"car","zh":"豪宅 Thrax","en":"Truffade Thrax","what":"超跑","where":"Starfish Island 豪宅車庫","when":"蘭迪清單「Mansion Thrax」","note":"","x":858,"y":557},{"id":"m3-watch","ch":3,"cat":"collect","zh":"Crowex Octane 名錶","en":"Crowex Octane 'Bobby Ambrose'","what":"名錶","where":"來路不明任務，Halifax 交換","when":"來路不明任務中","note":"第一次就答應給雕像","x":800,"y":615},{"id":"m4-home","ch":4,"cat":"safe","zh":"Y Hotel 701 號房","en":"Y Hotel, Room 701","what":"第4章安全屋：7 樓套房（Valentina 安排）","where":"罪惡城海洋灘（Ocean Beach）","when":"第4章開場｜不用花錢，劇情給的","note":"開場吧台的 Eddie 要回應；日落後就離開這裡","x":879,"y":586},{"id":"m4-gate","ch":4,"cat":"ponr","zh":"日落","en":"Sunset","what":"第4章不可逆點","where":"Y Hotel 櫃檯紙條","when":"拿下 VCIA 之後","note":"撿紙條前另存一格","x":878,"y":632},{"id":"m4-k17","ch":4,"cat":"gun","zh":"DWNPLY 的 K17","en":"DWNPLY's K17","what":"任務限定手槍","where":"夜店休息室","when":"頭牌演出任務中","note":"處理完後選「留在夜店」","x":860,"y":494},{"id":"m4-lmg","ch":4,"cat":"gun","zh":"Francisco 的 LMG 6","en":"Francisco's LMG 6","what":"任務限定機槍","where":"Francisco 倒下的地方","when":"拿下 VCIA 任務中","note":"只有幾秒能撿","x":772,"y":522},{"id":"m4-impaler","ch":4,"cat":"car","zh":"Felipe 的 '80 Impaler","en":"Felipe's Declasse '80 Impaler","what":"經典車","where":"「Felipe 的禮物」目標地點","when":"權力遊戲之前","note":"劫案沒完美撤離才有；選放過 Felipe","x":713,"y":574},{"id":"m4-nola","ch":4,"cat":"collect","zh":"Nola 免費服裝","en":"Nola Relaxed / Refined Attire","what":"服裝（二選一）","where":"盯好它任務中","when":"盯好它任務中","note":"太慢會被代選","x":827,"y":537},{"id":"m4-kordell","ch":4,"cat":"main","zh":"Ajax 健身房 Kordell 區","en":"Kordell's gym area","what":"健身房活動","where":"罪惡城 Ajax 健身房","when":"拿下 VCIA 之前","note":"拿下 VCIA 一開始就關閉","x":806,"y":651},{"id":"m5-gate","ch":5,"cat":"ponr","zh":"去見 Abe","en":"Meet Abe","what":"最終章不可逆點","where":"罪惡城（地圖目標）","when":"野蠻榮耀行動之後","note":"付清帳單、另存一格","x":781,"y":486},{"id":"m5-abe","ch":5,"cat":"main","zh":"付 Abe 的帳單","en":"Abe's bill","what":"結局前要付 $150,000","where":"手機 BuckMe 轉帳","when":"去見 Abe 之前","note":"","x":735,"y":520},{"id":"m5-ganado","ch":5,"cat":"car","zh":"Jason 的 '70 Ganado","en":"Jason's '70 Ganado","what":"經典車＋Brian 的 1922","where":"哈姆雷特東區 Big Shots 槍店旁 Brian 車庫","when":"破關後","note":"還會拿到 McClane 車庫","x":556,"y":532},{"id":"m5-cheetah","ch":5,"cat":"car","zh":"'95 Grotti Cheetah","en":"'95 Grotti Cheetah","what":"超跑（終極版）","where":"罪惡城 Pegassi Residences 地下車庫","when":"最終章","note":"","x":843,"y":397},{"id":"m5-safe","ch":5,"cat":"safe","zh":"Pegassi Residences","en":"Pegassi Residences","what":"最終章安全屋＋地下車庫（可停 3 台）","where":"罪惡城 Pegassi Residences","when":"最終章「野蠻榮耀行動」後｜不用花錢，劇情給的","note":"同棟地下車庫還有 Cheetah 跑車","x":815,"y":380},{"id":"s2-stash","ch":2,"cat":"stash","zh":"蓋爾霍恩港藏匿屋","en":"Stash House","what":"幫派藏匿屋：保險箱現金＋地板通風口 $1,000","where":"蓋爾霍恩港北邊住宅區，Wasteland Off-Road 改裝店西北","when":"姊妹出遊後 Vicki 給線索；後門進去，用螺絲起子撬保險箱、射開通風口","note":"幫派在家時廚房有 556 步槍；被抓或死掉，身上的錢會沒","x":160,"y":160},{"id":"s2-brooks","ch":2,"cat":"stash","zh":"Brooks 造船廠","en":"Brooks Boatworks","what":"幫派據點保險箱：現金＋Clunker 556 步槍","where":"蓋爾霍恩港西北，靠海","when":"保險箱密碼 6823；主倉庫東邊那棟的牆上地圖有密碼","note":"牆上地圖同時寫了保齡球館、汽車旅館的密碼，先來這裡","x":92,"y":170},{"id":"s2-kingpin","ch":2,"cat":"stash","zh":"Kingpin 保齡球館","en":"Kingpin Bowling","what":"辦公室保險箱：現金","where":"蓋爾霍恩港","when":"密碼 0300（開頭的 0 要輸入）；線索在 Brooks 造船廠牆上地圖","note":"館內找不到密碼，先去 Brooks 造船廠","x":184,"y":216},{"id":"s2-cascara","ch":2,"cat":"stash","zh":"La Cascara 汽車旅館","en":"La Cascara Motel","what":"頂樓房間保險箱：現金＋VF5C 衝鋒槍","where":"蓋爾霍恩港一帶，幫派地盤","when":"密碼 6969；寫在 Brooks 造船廠牆上地圖","note":"幫派會開火，進去前補滿血和彈藥","x":168,"y":288},{"id":"s3-junk","ch":3,"cat":"stash","zh":"Nova Auto 廢車場","en":"Nova Auto Junkyard","what":"保險箱：現金＋KZ-59 步槍","where":"哈姆雷特（Hamlet）","when":"密碼 7777，就漆在保險箱後面的牆上","note":"能自由行動就能去，沒有章節限制的說法","x":540,"y":494},{"id":"s3-janjak","ch":3,"cat":"stash","zh":"Janjak 修車廠","en":"Janjak's Garage","what":"辦公室保險箱：現金＋KZ-59 步槍","where":"罪惡城 La Perle","when":"密碼 4444；對面房間冰箱上的便條","note":"門口那台粉紅 Tulip 也能開走","x":808,"y":418},{"id":"s3-guardia","ch":3,"cat":"stash","zh":"Casa Guardia","en":"Casa Guardia","what":"保險箱：現金＋FRA 步槍＋Crowex 名錶","where":"罪惡城小古巴（Little Cuba）","when":"密碼 1965；屋內有線索","note":"幫派據點，敵人多，先存檔","x":714,"y":636},{"id":"s3-saber","ch":3,"cat":"stash","zh":"Saber 船運貨場","en":"Saber Shipping Yard","what":"後方辦公室保險箱：現金＋ES18 手槍","where":"罪惡城小古巴（Little Cuba）","when":"密碼 8046；線索在另一處 Saber 船運設施，直接輸入也行","note":"用炸藥炸開也可以，但會引來警察","x":726,"y":604},{"id":"s3-farm","ch":3,"cat":"stash","zh":"Farm Fix 製毒工廠","en":"Farm Fix Meth Lab","what":"二樓辦公室保險箱：現金＋霰彈槍","where":"Belville 北邊、安布羅西亞以東","when":"密碼 2121；一樓後面房間的便條紙","note":"走二樓貓道才到得了辦公室","x":650,"y":372},{"id":"s3-biker","ch":3,"cat":"stash","zh":"機車幫據點","en":"Biker Hideout","what":"保險箱：最多約 $10,000 現金","where":"罪惡城北邊 Belville","when":"密碼 1982；出口右邊黑旗上的成立年份","note":"離開前看一眼門邊黑旗就有密碼","x":708,"y":454},{"id":"m1-coquette","ch":1,"cat":"car","zh":"蛛網 Coquette","en":"Invetero Spiderweb Coquette","what":"跑車（沒有追蹤器）","where":"基蘭多東北 Dolphin Drive 派對屋樓下車庫","when":"隨時；想留下要第2章起找摩西登記","note":"車庫密碼 092319（屋內車子照片上的日期，6 碼都要輸）；第1章開走的車過觀光陷阱會沒","x":515,"y":850},{"id":"s1-watson","ch":1,"cat":"stash","zh":"沃森灣藏匿屋","en":"Watson Bay Safehouse","what":"黑蛾幫（La Polilla Negra）據點：保險箱現金＋VF-G1 消音步槍＋Kamacho 皮卡","where":"草河西南沃森灣（Watson Bay）鎮東北，隔水對著 Royal Bay 碼頭","when":"保險箱密碼 1819（螢幕旁筆電也看得到）","note":"第1章拿的現金和車過觀光陷阱會沒，槍會留著","x":312,"y":655},{"id":"s3-blackeagle","ch":3,"cat":"stash","zh":"黑鷹倉庫","en":"Black Eagle Warehouse","what":"倉庫辦公室保險箱：Kalinga .50 手槍；貨架後槍箱還有 M306 TMR 狙擊槍","where":"罪惡城西北邊 Balsero，Black Eagle 槍店隔壁（Griffin 靶場附近）","when":"辦公室門 789987，保險箱 031462","note":"要移開貨架／貨物才拿得到狙擊槍","x":670,"y":500},{"id":"m3-widow","ch":3,"cat":"car","zh":"黑寡婦 Emerus","en":"Progen Black Widow Emerus","what":"超跑（沒有追蹤器）","where":"Port Vice City 東側，兩艘貨輪之間的黃色貨櫃","when":"第3章起（要能切開貨櫃）","note":"登記約 $29,000；守衛先處理掉","x":845,"y":595}]}}</script>
 <script>
 (function () {
   'use strict';
@@ -492,7 +566,17 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
   var HIDE_CATS = ['safe', 'stash'];
   var PRIORITY = { ponr: 0, main: 1, safe: 2, stash: 3, gun: 4, car: 5, collect: 6 };
   var WHEN_DT = { safe: '哪一章解鎖', stash: '怎麼拿到' };
-  var ROUTE = G.route || {};
+  // 步驟索引：步驟 id → 步驟、章節；步驟與地圖標記互相連動（勾一個另一個也勾）
+  var STEP = {}, STEP_CH = {}, LINK = {}, MK_STEP = {};
+  CH.forEach(function (c) {
+    c.steps.forEach(function (st, i) {
+      STEP[st.id] = st; STEP_CH[st.id] = c.no; st.idx = i;
+      LINK[st.id] = (st.mk || []).slice();
+      (st.mk || []).forEach(function (mid) { MK_STEP[mid] = st; LINK[mid] = [st.id]; });
+    });
+  });
+  var RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function isNarrow() { return !!(window.matchMedia && window.matchMedia('(max-width: 980px)').matches); }
   function isHide(m) { return HIDE_CATS.indexOf(m.cat) !== -1; }
   function chapter(no) { for (var i = 0; i < CH.length; i++) if (CH[i].no === no) return CH[i]; return CH[0]; }
   function chLabel(no) { return chapter(no).label; }
@@ -503,16 +587,27 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
     all: false,
     hide: store.get('hide', true) !== false,
     cats: { main: true, ponr: true, gun: true, car: true, collect: true, safe: true, stash: true },
-    open: null
+    open: null,
+    sel: null
   };
   var checks = store.get('checks', {});
   if (!checks || typeof checks !== 'object' || Array.isArray(checks)) checks = {};
   var ALL_IDS = [];
-  CH.forEach(function (c) { c.now.concat(c.later).forEach(function (t) { ALL_IDS.push(t.id); }); });
+  CH.forEach(function (c) { c.steps.concat(c.later).forEach(function (t) { ALL_IDS.push(t.id); }); });
   MK.forEach(function (m) { ALL_IDS.push(m.id); });
   function saveChecks() { store.set('checks', checks); }
+  function linkedIds(id) {
+    var out = [id];
+    for (var i = 0; i < out.length; i++) (LINK[out[i]] || []).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); });
+    return out;
+  }
+  // 舊進度碼只勾了清單或只勾了標記：讀進來時補成一致
+  function syncLinks() {
+    Object.keys(LINK).forEach(function (id) { if (checks[id]) linkedIds(id).forEach(function (x) { checks[x] = true; }); });
+  }
+  syncLinks();
   function setCheck(id, on) {
-    if (on) checks[id] = true; else delete checks[id];
+    linkedIds(id).forEach(function (x) { if (on) checks[x] = true; else delete checks[x]; });
     saveChecks(); refreshProgress();
     if (on) CH.forEach(function (c) {
       var ids = chIds(c);
@@ -530,7 +625,7 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
   function hidePassed() { clearTimeout(passT); $('passed').hidden = true; }
   $('passedClose').addEventListener('click', hidePassed);
   function chIds(c) {
-    return c.now.concat(c.later).map(function (t) { return t.id; })
+    return c.steps.concat(c.later).map(function (t) { return t.id; })
       .concat(MK.filter(function (m) { return m.ch === c.no; }).map(function (m) { return m.id; }));
   }
 
@@ -549,17 +644,41 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
     });
   }
 
-  /* ---------- 不可逆紅色關卡 ---------- */
+  /* ---------- 步驟：下一步、目前選到哪 ---------- */
+  function gateStep(c) { for (var i = 0; i < c.steps.length; i++) if (c.steps[i].kind === 'gate') return c.steps[i]; return c.steps[c.steps.length - 1]; }
+  function nextStepOf(c) { for (var i = 0; i < c.steps.length; i++) if (!checks[c.steps[i].id]) return c.steps[i]; return null; }
+  function cursorIdx() {
+    var c = chapter(state.ch), st = state.sel && STEP[state.sel];
+    if (st && STEP_CH[st.id] === state.ch) return st.idx;
+    var n = nextStepOf(c);
+    return n ? n.idx : c.steps.length - 1;
+  }
+  function stepTitle(st) { return '第 ' + st.no + ' 步：' + st.zh; }
+  var KIND_ZH = { main: '主線', side: '趁早做', gate: '不可逆', auto: '自動連續', hidden: '自動連續' };
+
+  /* 頁首「目前：第 X 章 第 N 步／共 M 步」 */
+  function renderCur() {
+    var c = chapter(state.ch), n = nextStepOf(c), M = c.steps.length, b = $('curStep');
+    clear(b);
+    var main = n ? c.label + ' 第 ' + n.no + ' 步／共 ' + M + ' 步' : c.label + ' 全部完成／共 ' + M + ' 步';
+    b.appendChild(h('b', { text: '目前：' }));
+    b.appendChild(h('span', { 'class': 'cn', text: main }));
+    b.appendChild(h('span', { 'class': 'cs', text: n ? n.zh : '' }));
+    b.appendChild(h('span', { 'class': 'go', 'aria-hidden': 'true', text: '›' }));
+    b.setAttribute('aria-label', '目前：' + main + (n ? '，' + n.zh : '') + '。點一下跳到這一步');
+    b.setAttribute('data-step', n ? n.id : c.steps[M - 1].id);
+  }
+  $('curStep').addEventListener('click', function () { goStep($('curStep').getAttribute('data-step'), { from: 'header' }); });
+
+  /* ---------- 頁首不可逆提醒：指到清單裡的那一步 ---------- */
   function renderGate() {
-    var c = chapter(state.ch), g = c.gate, box = $('gate');
+    var c = chapter(state.ch), g = c.gate, gs = gateStep(c), box = $('gate');
     clear(box);
     var body = h('div', null, [
-      h('p', { 'class': 'gate-kicker', text: '不可逆點｜' + c.label }),
+      h('p', { 'class': 'gate-kicker', text: '不可逆點｜' + c.label + ' 第 ' + gs.no + ' 步' }),
       h('h2', { text: nameOf(g.zh, g.en) }),
       h('p', { 'class': 'must' }, ['過了這裡就回不去，請先完成：', h('em', { text: g.must.join('、') })]),
-      h('p', { 'class': 'sub' }, [h('b', { text: '會失去：' }), g.lose.join('、')]),
-      h('p', { 'class': 'sub' }, [h('b', { text: '會保留：' }), g.keep.join('、')]),
-      h('p', { 'class': 'sub' }, [h('b', { text: '什麼時候出現：' }), g.trigger + (g.chain ? '。' + g.chain : '')])
+      h('button', { type: 'button', 'class': 'gojump', text: '看清單第 ' + gs.no + ' 步（紅色關卡）›', onclick: function () { goStep(gs.id, { from: 'gate' }); } })
     ]);
     box.appendChild(h('div', { 'class': 'gate-ic', 'aria-hidden': 'true', text: '!' }));
     box.appendChild(body);
@@ -642,25 +761,57 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
     title.appendChild(h('span', { 'class': 'g', text: c.label + '　' }));
     title.appendChild(document.createTextNode(nameOf(c.zh, c.en)));
     $('chArea').textContent = '主要地點：' + c.area;
-    var ol = $('mainSteps');
-    clear(ol);
-    ol.className = 'steps' + (c.main.length > 12 ? ' long' : '');
-    c.main.forEach(function (st) {
-      var li = h('li', { 'class': st.kind === 'gate' ? 'gate-step' : '' });
-      var nm = h('span', { 'class': 'nm', text: nameOf(st.zh, st.en) });
-      var wrap = h('span', null, [nm]);
-      if (st.kind === 'gate') wrap.appendChild(h('span', { 'class': 'tag red', text: '不可逆' }));
-      if (st.kind === 'auto' || st.kind === 'hidden') wrap.appendChild(h('span', { 'class': 'tag gray', text: '自動連續' }));
-      if (st.tip && st.kind !== 'auto' && st.kind !== 'hidden') wrap.appendChild(h('span', { 'class': 'tip', text: st.tip }));
-      else if (st.tip && st.kind === 'auto') wrap.appendChild(h('span', { 'class': 'tip', text: st.tip.replace(/^自動連續[；，]?/, '') }));
-      li.appendChild(wrap);
-      ol.appendChild(li);
-    });
-    var now = $('nowList'); clear(now); c.now.forEach(function (t) { now.appendChild(checkItem(t)); });
+    renderSteps();
     var later = $('laterList'); clear(later); c.later.forEach(function (t) { later.appendChild(checkItem(t)); });
     var lh = $('laterHint');
     lh.hidden = !c.laterHint;
     lh.textContent = c.laterHint ? '↳ ' + c.laterHint : '';
+  }
+
+  function renderSteps() {
+    var c = chapter(state.ch), ol = $('stepList'), nx = nextStepOf(c);
+    clear(ol);
+    $('orderHint').hidden = !c.orderHint;
+    $('orderHint').textContent = c.orderHint ? '↳ ' + c.orderHint : '';
+    c.steps.forEach(function (st) {
+      var done = !!checks[st.id];
+      var li = h('li', { 'class': 'step ' + st.kind + (st.kind === 'gate' ? ' gate-step' : '') + (done ? ' done' : '') +
+        (nx && nx.id === st.id ? ' next' : '') + (state.sel === st.id ? ' sel' : ''), 'data-step': st.id, 'data-no': st.no });
+      var body = h('span', { 'class': 'sbody' }, [h('span', { 'class': 'nm', text: st.zh })]);
+      if (st.en) body.appendChild(h('span', { 'class': 'en', text: st.en }));
+      if (st.kind === 'gate') body.appendChild(h('span', { 'class': 'tag red', text: '不可逆' }));
+      if (st.kind === 'auto' || st.kind === 'hidden') body.appendChild(h('span', { 'class': 'tag gray', text: '自動連續' }));
+      if (nx && nx.id === st.id) body.appendChild(h('span', { 'class': 'tag cyan', text: '下一步' }));
+      if (st.loose) body.appendChild(h('span', { 'class': 'tag loose', text: '可換順序' }));
+      if (st.mk) body.appendChild(h('span', { 'class': 'tag gray', text: '地圖' }));
+      if (st.where) body.appendChild(h('span', { 'class': 'meta' }, [h('b', { text: '在哪裡　' }), st.where]));
+      if (st.unlock) body.appendChild(h('span', { 'class': 'meta' }, [h('b', { text: '做完解鎖　' }), st.unlock]));
+      if (st.tip) body.appendChild(h('span', { 'class': 'tip', text: '↳ ' + st.tip }));
+      if (st.kind === 'gate') {
+        var g = st.gate;
+        body.appendChild(h('span', { 'class': 'must' }, ['過了這裡就回不去，請先完成：', h('em', { text: g.must.join('、') })]));
+        body.appendChild(h('span', { 'class': 'gsub' }, [h('b', { text: '會失去：' }), g.lose.join('、')]));
+        body.appendChild(h('span', { 'class': 'gsub' }, [h('b', { text: '會保留：' }), g.keep.join('、')]));
+        body.appendChild(h('span', { 'class': 'gsub' }, [h('b', { text: '什麼時候出現：' }), g.trigger + (g.chain ? '。' + g.chain : '')]));
+      }
+      var btn = h('button', { type: 'button', 'class': 'sopen', 'aria-label': stepTitle(st) + (done ? '（已完成）' : '') + '。打開說明' + (st.mk ? '並在地圖上看' : '') },
+        [h('span', { 'class': 'sno', 'aria-hidden': 'true' }, [st.no, h('i', { text: '✓' })]), body]);
+      btn.addEventListener('click', function () { goStep(st.id, { from: 'list' }); });
+      var input = h('input', { type: 'checkbox', 'data-id': st.id, 'aria-label': '第 ' + st.no + ' 步做完了' });
+      input.checked = done;
+      input.addEventListener('change', function () {
+        setCheck(st.id, input.checked); rerenderAll();
+        var again = $('stepList').querySelector('input[data-id="' + st.id + '"]');
+        if (again) again.focus({ preventScroll: true });
+      });
+      li.appendChild(btn);
+      li.appendChild(h('label', { 'class': 'schk' }, [input]));
+      ol.appendChild(li);
+    });
+  }
+  function rerenderAll() {
+    renderSteps(); renderMarkers(); renderList(); renderCur(); renderStepbar();
+    if (!$('mapCard').hidden && openSt) $('mcDone').checked = !!checks[openSt.id];
   }
 
   /* ---------- 進度、匯出匯入 ---------- */
@@ -693,7 +844,7 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
     return new TextDecoder().decode(bytes);
   }
   function ioMsg(t, ok) { var m = $('ioMsg'); m.textContent = t; m.style.color = ok ? 'var(--green)' : '#ff8a8a'; }
-  function rerenderChecks() { renderCard(); renderMarkers(); renderList(); refreshProgress(); }
+  function rerenderChecks() { renderCard(); renderMarkers(); renderList(); refreshProgress(); renderCur(); renderStepbar(); }
   $('resetAll').addEventListener('click', function () {
     if (!window.confirm('確定要清除所有打勾嗎？這個動作無法復原。')) return;
     checks = {};
@@ -718,6 +869,7 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
     if (!window.confirm('匯入會覆蓋目前的打勾（共 ' + valid.length + ' 項），確定嗎？')) return;
     checks = {};
     valid.forEach(function (id) { checks[id] = true; });
+    syncLinks();
     saveChecks();
     rerenderChecks();
     ioMsg('匯入完成：' + valid.length + ' 項已勾選。', true);
@@ -762,9 +914,18 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
   function visibleMarkers() {
     return MK.filter(function (m) { return (state.all || m.ch === state.ch || (state.hide && isHide(m))) && state.cats[m.cat]; });
   }
-  function nextIds() {
-    if (state.all) return [];
-    return (ROUTE[String(state.ch)] || []).filter(function (id) { return !checks[id]; }).slice(0, 3);
+  // 本章步驟對到的標記（換章後別章標記不顯示號碼）
+  function stepOfMk(id) { var st = MK_STEP[id]; return st && STEP_CH[st.id] === state.ch ? st : null; }
+  function mkDone(m) { var st = MK_STEP[m.id]; return !!(checks[m.id] || (st && checks[st.id])); }
+  // 地圖上的「下一步」：本章第一個還沒勾、而且有地圖點的步驟
+  function nextMkId(okFn) {
+    var c = chapter(state.ch);
+    for (var i = 0; i < c.steps.length; i++) {
+      var st = c.steps[i];
+      if (checks[st.id] || !st.mk) continue;
+      for (var j = 0; j < st.mk.length; j++) if (!okFn || okFn(st.mk[j])) return st.mk[j];
+    }
+    return null;
   }
   function mkById(id) { for (var i = 0; i < MK.length; i++) if (MK[i].id === id) return MK[i]; return null; }
   function fitChapter() {
@@ -823,16 +984,31 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
       var xs = 0, ys = 0;
       gr.items.forEach(function (m) { xs += m.x; ys += m.y; });
       var cx = xs / gr.items.length, cy = ys / gr.items.length, top = gr.items[0];
-      var label = gr.items.length + ' 個地點：' + gr.items.map(function (m) { return m.zh; }).join('、') + '。點一下放大';
+      var stepIn = gr.items.map(function (m) { return stepOfMk(m.id); }).filter(Boolean).sort(function (a, b) { return a.idx - b.idx; });
+      var label = gr.items.length + ' 個地點：' + gr.items.map(function (m) { var st = stepOfMk(m.id); return (st ? '第 ' + st.no + ' 步 ' : '') + m.zh; }).join('、') + '。點一下放大';
       var g = s('g', { 'class': 'mkc', role: 'button', tabindex: 0, 'aria-label': label, 'data-cats': gr.items.map(function (m) { return m.cat; }).join(' '),
         'data-ids': gr.items.map(function (m) { return m.id; }).join(' '), transform: 'translate(' + cx + ' ' + cy + ') scale(' + k + ')' }, [
         s('circle', { 'class': 'hit', r: 26 }),
         s('circle', { 'class': 'body', r: 21, fill: '#140a22', stroke: CAT[top.cat].color, 'stroke-width': 4 }),
         s('circle', { r: 15, fill: 'none', stroke: CAT[top.cat].color, 'stroke-width': 1.5, opacity: 0.6 })
       ]);
-      var t = s('text', { 'text-anchor': 'middle', y: 6.5, fill: '#fff', 'font-size': 18, 'font-weight': 800 });
-      t.textContent = String(gr.items.length);
-      g.appendChild(t);
+      if (stepIn.length) {
+        // 有本章步驟：中間寫最前面的步驟號碼，角落小圓寫數量
+        g.querySelector('.body').setAttribute('stroke', stepIn[0].kind === 'gate' ? '#ff3b3b' : '#2ee6ff');
+        if (stepIn.every(function (st) { return checks[st.id]; })) g.querySelector('.body').setAttribute('fill', '#3a3346');
+        var tn = s('text', { 'class': 'num', 'text-anchor': 'middle', y: 5.5, 'font-size': stepIn[0].no.length > 2 ? 13 : 15 });
+        tn.textContent = stepIn[0].no;
+        g.appendChild(tn);
+        g.appendChild(s('circle', { cx: 17, cy: -17, r: 10, fill: '#140a22', stroke: '#fff', 'stroke-width': 2 }));
+        var tc = s('text', { 'text-anchor': 'middle', x: 17, y: -12.5, fill: '#fff', 'font-size': 12, 'font-weight': 800 });
+        tc.textContent = String(gr.items.length);
+        g.appendChild(tc);
+        g.setAttribute('data-steps', stepIn.map(function (st) { return st.no; }).join(' '));
+      } else {
+        var t = s('text', { 'text-anchor': 'middle', y: 6.5, fill: '#fff', 'font-size': 18, 'font-weight': 800 });
+        t.textContent = String(gr.items.length);
+        g.appendChild(t);
+      }
       var tt = s('title'); tt.textContent = label; g.appendChild(tt);
       var go = function () {
         var w0 = vb.w;
@@ -843,38 +1019,62 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
       mkLayer.appendChild(g);
     });
   }
+  // 本章步驟路線：照步驟順序把地圖點用虛線＋箭頭連起來；下一個要去的點打脈衝
   function renderRoute(groups, k) {
     var rt = $('rtLayer');
     clear(rt);
-    var pts = [];
-    nextIds().forEach(function (id) {
-      for (var i = 0; i < groups.length; i++) {
-        var gr = groups[i];
-        if (gr.items.some(function (m) { return m.id === id; })) {
-          var x = 0, y = 0;
-          gr.items.forEach(function (m) { x += m.x; y += m.y; });
-          x /= gr.items.length; y /= gr.items.length;
-          var last = pts[pts.length - 1];
-          if (!last || last.x !== x || last.y !== y) pts.push({ x: x, y: y, id: id });
-          return;
-        }
-      }
-    });
-    if (!pts.length) return;
-    if (pts.length > 1) {
-      rt.appendChild(s('path', { 'class': 'route', d: 'M' + pts.map(function (p) { return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L'),
-        'stroke-width': (3 * k).toFixed(2), 'stroke-dasharray': (8 * k).toFixed(1) + ' ' + (7 * k).toFixed(1) }));
+    var c = chapter(state.ch), pts = [], nextPt = null, nx = null;
+    function groupOf(id) {
+      for (var i = 0; i < groups.length; i++) if (groups[i].items.some(function (m) { return m.id === id; })) return groups[i];
+      return null;
     }
-    rt.appendChild(s('g', { 'class': 'next-pulse', 'data-id': pts[0].id, transform: 'translate(' + pts[0].x + ' ' + pts[0].y + ') scale(' + k + ')' },
-      [s('circle', { 'class': 'pulse', r: 24 })]));
+    nx = nextMkId(function (id) { return !!groupOf(id); });
+    c.steps.forEach(function (st) {
+      (st.mk || []).forEach(function (mid) {
+        var gr = groupOf(mid);
+        if (!gr) return;
+        var x = 0, y = 0;
+        gr.items.forEach(function (m) { x += m.x; y += m.y; });
+        var p = { x: x / gr.items.length, y: y / gr.items.length };
+        var last = pts[pts.length - 1];
+        if (!last || Math.abs(last.x - p.x) > 0.01 || Math.abs(last.y - p.y) > 0.01) pts.push(p);
+        if (mid === nx) nextPt = p;
+      });
+    });
+    if (pts.length > 1) {
+      var d = 'M' + pts.map(function (p) { return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L');
+      rt.appendChild(s('path', { 'class': 'route-shadow', d: d, 'stroke-width': (7 * k).toFixed(2) }));
+      rt.appendChild(s('path', { 'class': 'route', d: d, 'stroke-width': (3.2 * k).toFixed(2), 'stroke-dasharray': (9 * k).toFixed(1) + ' ' + (7 * k).toFixed(1) }));
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i], len = Math.hypot(b.x - a.x, b.y - a.y) / k;
+        if (len < 64) continue;   // 太短就不畫箭頭，免得蓋住圖示
+        var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        rt.appendChild(s('path', { 'class': 'rarrow', d: 'M-8 -7 L9 0 L-8 7 Z',
+          transform: 'translate(' + ((a.x + b.x) / 2).toFixed(1) + ' ' + ((a.y + b.y) / 2).toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(' + k + ')' }));
+      }
+    }
+    if (nextPt) rt.appendChild(s('g', { 'class': 'next-pulse', 'data-id': nx, transform: 'translate(' + nextPt.x + ' ' + nextPt.y + ') scale(' + k + ')' },
+      [s('circle', { 'class': 'pulse', r: 27 })]));
   }
-  function renderNext() {
-    var id = nextIds()[0], m = id && mkById(id), b = $('nextBtn');
-    b.hidden = !m;
-    if (m) $('nextTx').textContent = nameOf(m.zh, m.en) + '｜' + m.when;
-    b.onclick = m ? function () { focusMarker(m); openCard(m, b); } : null;
+  function renderStepbar() {
+    var c = chapter(state.ch), i = cursorIdx(), st = c.steps[i];
+    $('sbNo').textContent = '第 ' + st.no + ' 步';
+    $('sbTx').textContent = st.zh + (checks[st.id] ? '（已完成）' : '');
+    $('sbCur').setAttribute('aria-label', '目前選的步驟：' + stepTitle(st) + '，點一下打開');
+    $('sbPrev').disabled = i <= 0;
+    $('sbNext').disabled = i >= c.steps.length - 1;
   }
+  function moveStep(d, from, keep) {
+    var c = chapter(state.ch), i = cursorIdx() + d;
+    if (i < 0 || i >= c.steps.length) return;
+    goStep(c.steps[i].id, { from: from, keepFocus: keep });
+  }
+  $('sbPrev').addEventListener('click', function () { moveStep(-1, 'stepbar'); });
+  $('sbNext').addEventListener('click', function () { moveStep(1, 'stepbar'); });
+  $('sbCur').addEventListener('click', function () { goStep(chapter(state.ch).steps[cursorIdx()].id, { from: 'stepbar' }); });
   function markerNode(m, k) {
+    var st = stepOfMk(m.id);
+    if (st) return stepMarkerNode(m, st, k);
     var cls = 'mk' + (checks[m.id] ? ' done' : '') + (state.open === m.id ? ' sel' : '');
     var label = CAT[m.cat].zh + '：' + nameOf(m.zh, m.en);
     var g = s('g', { 'class': cls, role: 'button', tabindex: 0, 'aria-label': label, 'data-id': m.id, 'data-cat': m.cat,
@@ -886,6 +1086,29 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
     if (checks[m.id]) g.appendChild(s('path', { d: 'M8 10 l5 5 l9 -11', stroke: '#fff', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }));
     var tt = s('title'); tt.textContent = label; g.appendChild(tt);
     bindActivate(g, function () { openCard(m, g); });
+    return g;
+  }
+  // 本章步驟的標記：大圓圈裡直接寫步驟號碼（1、2、2a…），做完變灰＋打勾
+  function stepMarkerNode(m, st, k) {
+    var done = mkDone(m), kind = st.kind === 'gate' ? 'gate' : st.type === 'side' ? 'side' : 'main';
+    var fill = done ? '#3a3346' : kind === 'gate' ? '#d0122c' : kind === 'side' ? '#0c3440' : '#ffc83d';
+    var stroke = done ? '#8f86a0' : kind === 'gate' ? '#ffd400' : kind === 'side' ? '#2ee6ff' : '#fff';
+    var label = stepTitle(st) + '（' + CAT[m.cat].zh + '：' + m.zh + '）' + (done ? '，已完成' : '');
+    var g = s('g', { 'class': 'mk stepmk ' + kind + (done ? ' done' : '') + (state.open === m.id ? ' sel' : ''), role: 'button', tabindex: 0,
+      'aria-label': label, 'data-id': m.id, 'data-cat': m.cat, 'data-step': st.id, 'data-no': st.no,
+      transform: 'translate(' + m.x + ' ' + m.y + ') scale(' + k + ')' }, [s('circle', { 'class': 'hit', r: 26 })]);
+    if (state.open === m.id) g.appendChild(s('circle', { r: 27, fill: 'none', stroke: '#fff', 'stroke-width': 3 }));
+    g.appendChild(s('circle', { 'class': 'ring', r: 22, fill: fill, stroke: stroke, 'stroke-width': 3.5 }));
+    if (kind === 'gate' && !done) g.appendChild(s('circle', { r: 22, fill: 'none', stroke: '#111', 'stroke-width': 3.5, 'stroke-dasharray': '5 5' }));
+    var t = s('text', { 'class': 'num', 'text-anchor': 'middle', y: st.no.length > 2 ? 5 : 6, 'font-size': st.no.length > 2 ? 14 : 17 });
+    t.textContent = st.no;
+    g.appendChild(t);
+    if (done) {
+      g.appendChild(s('circle', { cx: 17, cy: -17, r: 9, fill: '#3ddc84', stroke: '#12061f', 'stroke-width': 2 }));
+      g.appendChild(s('path', { d: 'M12.5 -17 l3 3 l6 -7', stroke: '#03200f', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }));
+    }
+    var tt = s('title'); tt.textContent = label; g.appendChild(tt);
+    bindActivate(g, function () { goStep(st.id, { from: 'map' }); });
     return g;
   }
   var suppressClick = false;
@@ -967,27 +1190,32 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
   function renderList() {
     var ul = $('mkList'), vis = visibleMarkers();
     clear(ul);
-    renderNext();
-    var nx = nextIds()[0];
+    var nx = nextMkId();
     $('mkListH').textContent = (state.all ? '全部章節' : chLabel(state.ch)) + '的地點' + (state.hide && !state.all ? '＋藏匿點' : '') + '（' + vis.length + '）';
     if (!vis.length) { ul.appendChild(h('li', { 'class': 'empty', text: '目前沒有符合的地點，試試打開圖例分類。' })); return; }
     var sorted = vis.slice().sort(function (a, b) {
       var oa = state.all || a.ch === state.ch ? 0 : 1, ob = state.all || b.ch === state.ch ? 0 : 1;
-      return (oa - ob) || (a.ch - b.ch) || (PRIORITY[a.cat] - PRIORITY[b.cat]);
+      var sa = stepOfMk(a.id), sb = stepOfMk(b.id);
+      return (oa - ob) || (a.ch - b.ch) || ((sa ? sa.idx : 999) - (sb ? sb.idx : 999)) || (PRIORITY[a.cat] - PRIORITY[b.cat]);
     });
     sorted.forEach(function (m) {
-      var li = h('li', { 'class': 'mrow' + (checks[m.id] ? ' done' : ''), 'data-id': m.id, 'data-ch': m.ch, 'data-cat': m.cat });
+      var st = stepOfMk(m.id), done = mkDone(m);
+      var li = h('li', { 'class': 'mrow' + (done ? ' done' : ''), 'data-id': m.id, 'data-ch': m.ch, 'data-cat': m.cat });
       var tline = h('span', { 'class': 't' }, [nameOf(m.zh, m.en)]);
+      if (st) tline.appendChild(h('span', { 'class': 'chip', text: '第 ' + st.no + ' 步' }));
       if (m.id === nx) tline.appendChild(h('span', { 'class': 'chip nx', text: '下一步' }));
       if (state.all) tline.appendChild(h('span', { 'class': 'chip', text: chLabel(m.ch) }));
       else if (m.ch !== state.ch) tline.appendChild(h('span', { 'class': 'chip hd', text: chLabel(m.ch) }));
       var btn = h('button', { type: 'button', 'class': 'open', 'aria-label': '在地圖上看：' + CAT[m.cat].zh + ' ' + nameOf(m.zh, m.en) },
         [icon(m.cat, 36), h('span', null, [tline, h('span', { 'class': 'w', text: m.where })])]);
-      btn.addEventListener('click', function () { focusMarker(m); openCard(m, btn); });
+      btn.addEventListener('click', function () {
+        if (st) { goStep(st.id, { from: 'mklist' }); return; }
+        flyTo(m); openCard(m, btn);
+      });
       var input = h('input', { type: 'checkbox', 'aria-label': '已拿到：' + m.zh, 'data-id': m.id });
-      input.checked = !!checks[m.id];
+      input.checked = done;
       input.addEventListener('change', function () {
-        setCheck(m.id, input.checked); renderList(); renderMarkers();
+        setCheck(m.id, input.checked); rerenderAll();
         var again = $('mkList').querySelector('input[data-id="' + m.id + '"]');
         if (again) again.focus({ preventScroll: true });
       });
@@ -996,16 +1224,81 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
       ul.appendChild(li);
     });
   }
-  function focusMarker(m) {
-    var w = Math.min(vb.w, FULL.w / 3);
-    setVB({ x: m.x - w / 2, y: m.y - w * RATIO / 2, w: w });
+
+  /* ---------- 地圖飛到某點（平移＋縮放；減少動態時直接跳過去） ---------- */
+  var animId = null;
+  function animateVB(t) {
+    t = clampVB(t);
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+    if (RM) { setVB(t); return; }
+    var f = { x: vb.x, y: vb.y, w: vb.w }, t0 = performance.now(), D = 420;
+    function tick(now) {
+      var p = Math.min(1, (now - t0) / D), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      setVB({ x: f.x + (t.x - f.x) * e, y: f.y + (t.y - f.y) * e, w: f.w + (t.w - f.w) * e });
+      animId = p < 1 ? requestAnimationFrame(tick) : null;
+    }
+    animId = requestAnimationFrame(tick);
+  }
+  // 放大到足以把群島一帶的圖示分開（每 30 單位至少 54px）
+  function flyTo(m) {
+    var px = svg.getBoundingClientRect().width || 600;
+    var w = Math.max(FULL.w / MAXZ, Math.min(vb.w, FULL.w / 3, px / 1.8));
+    animateVB({ x: m.x - w / 2, y: m.y - w * RATIO / 2, w: w });
+  }
+
+  /* ---------- 跳到某一步：清單反白並捲過去、地圖飛過去、打開卡片 ---------- */
+  function scrollPageTo(el, gap) {
+    var tlh = $('timelineBar').offsetHeight || 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - tlh - (gap || 8);
+    window.scrollTo({ top: Math.max(0, y), behavior: RM ? 'auto' : 'smooth' });
+  }
+  function goStep(id, opts) {
+    opts = opts || {};
+    var st = STEP[id];
+    if (!st) return;
+    opts.prev = document.activeElement;
+    if (STEP_CH[id] !== state.ch) selectChapter(STEP_CH[id]);
+    state.sel = id;
+    renderSteps(); renderStepbar();
+    var ms = (st.mk || []).map(mkById).filter(Boolean), m = ms[0];
+    var narrow = isNarrow(), from = opts.from || 'list';
+    if (m && from !== 'map') flyTo(m);
+    openStepCard(st, opts);
+    var row = $('stepList').querySelector('[data-step="' + id + '"]');
+    if (!row) return;
+    if (narrow) {
+      // 手機：清單在自己的框裡捲，不把整頁拉走
+      var ol = $('stepList');
+      ol.scrollTo({ top: Math.max(0, row.offsetTop - 6), behavior: RM ? 'auto' : 'smooth' });
+      if (m && (from === 'list' || from === 'header' || from === 'gate' || from === 'stepbar' || from === 'card')) scrollPageTo($('stepBar'));
+      else if (!m && (from === 'header' || from === 'gate')) scrollPageTo($('blkSteps'));
+    } else {
+      // 桌機：地圖黏在右欄；把這一步捲到卡片上方看得到的位置
+      var tlh = $('timelineBar').offsetHeight || 0, r = row.getBoundingClientRect();
+      var cardTop = $('mapCard').getBoundingClientRect().top;
+      var limit = Math.min(window.innerHeight, cardTop) - 8;
+      if (r.top < tlh + 8 || Math.min(r.bottom, r.top + 120) > limit) scrollPageTo(row, 12);
+    }
   }
 
   /* ---------- 資訊卡（手機底部抽屜） ---------- */
-  var lastOpener = null, openM = null;
+  var lastOpener = null, openM = null, openSt = null;
+  function fillRows(rows) {
+    var dl = $('mcDl');
+    clear(dl);
+    rows.forEach(function (r) { dl.appendChild(h('dt', { text: r[0] })); dl.appendChild(h('dd', { text: r[1] })); });
+  }
+  function showCard(cls) {
+    var card = $('mapCard');
+    card.className = 'mapcard open' + (cls ? ' ' + cls : '');
+    $('mapBackdrop').hidden = false;
+    card.hidden = false;
+    card.scrollTop = 0;
+    renderMarkers();
+  }
   function openCard(m, opener) {
-    openM = m;
-    lastOpener = opener || null;
+    openM = m; openSt = null;
+    lastOpener = opener ? { el: opener, id: m.id } : null;
     state.open = m.id;
     $('mcIcon').setAttribute('href', '#ic-' + m.cat);
     $('mcTitle').textContent = m.zh;
@@ -1013,30 +1306,76 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
     var chips = $('mcChips'); clear(chips);
     chips.appendChild(h('span', { text: CAT[m.cat].zh, style: 'background:' + CAT[m.cat].color + ';color:#120616;font-weight:700' }));
     chips.appendChild(h('span', { text: chLabel(m.ch) }));
-    if (m.id === nextIds()[0]) chips.appendChild(h('span', { text: '下一步', style: 'background:#2ee6ff;color:#001b20;font-weight:700' }));
-    $('mcWhenDt').textContent = WHEN_DT[m.cat] || '什麼時候拿';
-    $('mcWhat').textContent = m.what || '—';
-    $('mcWhere').textContent = m.where || '—';
-    $('mcWhen').textContent = m.when || '—';
-    $('mcNote').textContent = m.note || '—';
-    $('mcDone').checked = !!checks[m.id];
-    $('mapBackdrop').hidden = false;
-    $('mapCard').hidden = false;
-    $('mapCard').classList.add('open');
-    renderMarkers();
+    if (m.id === nextMkId()) chips.appendChild(h('span', { text: '下一步', style: 'background:#2ee6ff;color:#001b20;font-weight:700' }));
+    fillRows([['是什麼', m.what || '—'], ['在哪', m.where || '—'], [WHEN_DT[m.cat] || '什麼時候拿', m.when || '—'], ['注意事項', m.note || '—']]);
+    $('mcDoneTx').textContent = '已經拿到／做完';
+    $('mcDone').checked = mkDone(m);
+    $('mcNav').hidden = true;
+    showCard('');
     $('mcClose').focus({ preventScroll: true });
   }
+  function openStepCard(st, opts) {
+    opts = opts || {};
+    var c = chapter(STEP_CH[st.id]), ms = (st.mk || []).map(mkById).filter(Boolean), m = ms[0];
+    var prevFocus = opts.prev || document.activeElement;
+    openSt = st; openM = null;
+    if (opts.from !== 'card') lastOpener = { el: prevFocus, step: st.id, from: opts.from };
+    state.open = m ? m.id : null;
+    $('mcIcon').setAttribute('href', '#ic-' + (st.kind === 'gate' ? 'ponr' : m ? m.cat : 'main'));
+    var t = $('mcTitle'); clear(t);
+    t.appendChild(h('span', { 'class': 'mc-step', text: st.no }));
+    t.appendChild(document.createTextNode(st.zh));
+    $('mcEn').textContent = st.en || '';
+    var chips = $('mcChips'); clear(chips);
+    var kc = st.kind === 'gate' ? '#ff3b3b' : st.type === 'side' ? '#2ee6ff' : '#ffc83d';
+    chips.appendChild(h('span', { text: KIND_ZH[st.kind] || '主線', style: 'background:' + kc + ';color:#120616;font-weight:700' }));
+    chips.appendChild(h('span', { text: c.label + ' 第 ' + st.no + ' 步／共 ' + c.steps.length + ' 步' }));
+    var nx = nextStepOf(c);
+    if (nx && nx.id === st.id) chips.appendChild(h('span', { text: '下一步', style: 'background:#2ee6ff;color:#001b20;font-weight:700' }));
+    var rows = [];
+    var where = st.where || ms.map(function (x) { return x.where; }).join('；');
+    if (where) rows.push(['在哪裡', where]);
+    if (st.unlock) rows.push(['做完會解鎖', st.unlock]);
+    if (ms.length) rows.push(['是什麼', ms.map(function (x) { return x.zh + '：' + x.what; }).join('；')]);
+    if (st.kind === 'gate') {
+      var g = st.gate;
+      rows.push(['過了這裡就回不去，請先完成', g.must.join('、')]);
+      rows.push(['會失去', g.lose.join('、')]);
+      rows.push(['會保留', g.keep.join('、')]);
+      rows.push(['什麼時候出現', g.trigger + (g.chain ? '。' + g.chain : '')]);
+    }
+    var notes = [st.tip].concat(ms.map(function (x) { return x.note; })).filter(Boolean);
+    if (notes.length) rows.push(['注意事項', notes.join('；')]);
+    if (st.loose) rows.push(['順序', '各攻略排法不一，可以和前後幾關換順序']);
+    if (!rows.length) rows.push(['怎麼做', st.kind === 'auto' || st.kind === 'hidden' ? '上一關結束後自動接著開始' : '跟著任務指示走即可']);
+    fillRows(rows);
+    $('mcDoneTx').textContent = '這一步做完了';
+    $('mcDone').checked = !!checks[st.id];
+    $('mcNav').hidden = false;
+    $('mcPrev').disabled = st.idx <= 0;
+    $('mcNext').disabled = st.idx >= c.steps.length - 1;
+    showCard('stepmode ' + (st.kind === 'gate' ? 'gate' : st.type === 'side' ? 'side' : ''));
+    var keep = opts.keepFocus && $(opts.keepFocus);
+    if (keep && !keep.disabled) keep.focus({ preventScroll: true });
+    else $('mcClose').focus({ preventScroll: true });
+  }
+  $('mcPrev').addEventListener('click', function () { moveStep(-1, 'card', 'mcPrev'); });
+  $('mcNext').addEventListener('click', function () { moveStep(1, 'card', 'mcNext'); });
   function closeCard() {
     if ($('mapCard').hidden) return;
     $('mapCard').hidden = true;
     $('mapCard').classList.remove('open');
     $('mapBackdrop').hidden = true;
-    state.open = null; openM = null;
+    state.open = null; openM = null; openSt = null;
     renderMarkers();
-    var target = lastOpener && document.body.contains(lastOpener) ? lastOpener : null;
-    if (!target && lastOpener && lastOpener.getAttribute) {
-      var id = lastOpener.getAttribute('data-id');
-      if (id) target = mkLayer.querySelector('[data-id="' + id + '"]');
+    var lo = lastOpener, target = null;
+    if (lo) {
+      if (lo.el && document.body.contains(lo.el) && lo.el !== document.body) target = lo.el;
+      else if (lo.from === 'map' || lo.id) {
+        var mid = lo.id || (STEP[lo.step] && STEP[lo.step].mk && STEP[lo.step].mk[0]);
+        if (mid) target = mkLayer.querySelector('[data-id="' + mid + '"]');
+      }
+      if (!target && lo.step) target = $('stepList').querySelector('[data-step="' + lo.step + '"] .sopen');
     }
     if (target && target.focus) target.focus({ preventScroll: true });
   }
@@ -1045,28 +1384,33 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !$('mapCard').hidden) { e.preventDefault(); closeCard(); }
     if (e.key === 'Tab' && !$('mapCard').hidden) {   // 焦點留在卡片內
-      var f = [$('mcClose'), $('mcDone')];
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[1].focus(); }
-      else if (!e.shiftKey && document.activeElement === f[1]) { e.preventDefault(); f[0].focus(); }
+      var f = [].slice.call($('mapCard').querySelectorAll('button, input')).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
   $('mcDone').addEventListener('change', function () {
-    if (!openM) return;
-    setCheck(openM.id, $('mcDone').checked);
-    renderList();
-    renderMarkers();
+    var on = $('mcDone').checked;
+    if (openSt) setCheck(openSt.id, on);
+    else if (openM) setCheck(openM.id, on);
+    else return;
+    rerenderAll();
   });
 
   /* ---------- 選章節：時間軸、關卡、章節卡、地圖、清單一起更新 ---------- */
   function selectChapter(no) {
     state.ch = no;
     state.all = false;
+    state.sel = null;
     store.set('ch', no);
     renderTimeline();
     renderGate();
     renderCard();
     syncScope();
     fitChapter();
+    renderCur();
+    renderStepbar();
   }
 
   function updateTlH() {
@@ -1082,6 +1426,8 @@ footer{border-top:1px solid var(--line2);padding:16px 0 30px;color:var(--muted);
   refreshProgress();
   syncScope();
   fitChapter();
+  renderCur();
+  renderStepbar();
   updateTlH();
   window.addEventListener('resize', updateTlH);
   // 時間軸把目前章節捲進可視範圍（只捲橫向，不動頁面）
