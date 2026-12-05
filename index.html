@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f1115">
+<title>GTA6 全中文懶人地圖</title>
+<style>
+:root{
+  --bg:#0f1115;--card:#1a1d24;--card2:#22262f;--line:#2e333d;
+  --text:#e8e9ed;--muted:#9aa0ab;
+  --pink:#ff4f9a;--cyan:#2ec4d6;--red:#ff3b3b;--amber:#ffb020;
+  --green:#3ddc84;--purple:#b18cff;--gray:#7c828d;
+  --nav-h:60px;--radius:12px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  font-size:17px;line-height:1.65;overflow-x:hidden;overflow-wrap:anywhere;
+}
+a{color:var(--cyan)}
+a:hover{color:#7fe3ef}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.small{font-size:14px}
+.muted{color:var(--muted)}
+.en{color:var(--muted);font-size:13px;display:block;line-height:1.4}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* ---------- buttons ---------- */
+.btn{
+  min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;color:var(--text);line-height:1.3;
+}
+.btn:hover{border-color:var(--cyan);color:var(--text)}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.btn.danger{background:transparent;border-color:var(--red);color:#ff8080}
+.btn[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#06262b;font-weight:700}
+
+/* ---------- header ---------- */
+header.top{padding:20px 0 8px}
+h1{font-size:28px;line-height:1.25;margin:0 0 4px}
+h1 .hl{color:var(--pink)}
+.updated{color:var(--muted);font-size:14px;margin:0 0 14px}
+.search{position:relative;margin:0 0 14px}
+.search input{
+  width:100%;min-height:48px;padding:10px 14px 10px 44px;border-radius:12px;
+  border:2px solid var(--line);background:var(--card);font-size:17px;
+}
+.search input:focus{border-color:var(--cyan);outline:none}
+.search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-sum{margin:-6px 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.banner{
+  background:linear-gradient(135deg,#4a0b12,#2a0a0e);border:3px solid var(--red);
+  border-radius:var(--radius);padding:16px;margin:0 0 16px;box-shadow:0 0 0 4px rgba(255,59,59,.15);
+}
+.banner h2{margin:0 0 6px;font-size:23px;color:#fff;line-height:1.35}
+.banner .trig{margin:0 0 10px;color:#ffd0d0}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.lose,.keep{background:rgba(0,0,0,.28);border-radius:10px;padding:10px 12px}
+.lose h3,.keep h3{margin:0 0 4px;font-size:17px}
+.lose h3{color:#ff8a8a}.keep h3{color:var(--green)}
+.lose ul,.keep ul{margin:0;padding-left:20px}
+.banner .chain{margin:10px 0 12px;font-weight:700;color:#ffe3e3}
+.banner .btn{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px}
+
+.facts{background:var(--card);border-radius:var(--radius);padding:12px 16px;margin:0 0 16px}
+.facts h2{font-size:18px;margin:0 0 6px}
+.facts ul{margin:0;padding-left:20px}
+.facts li{margin:6px 0}
+
+/* ---------- badges ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:3px;font-size:13px;line-height:1.2;
+  padding:3px 8px;border-radius:999px;border:1px solid;white-space:nowrap;vertical-align:middle;font-weight:600;
+}
+.st-ok{color:var(--green);border-color:var(--green);background:rgba(61,220,132,.1)}
+.st-guess{color:var(--amber);border:1px dashed var(--amber);background:rgba(255,176,32,.08)}
+.st-diff{color:var(--purple);border-color:var(--purple);background:rgba(177,140,255,.1)}
+.m-yes{color:#fff;background:var(--red);border-color:var(--red)}
+.m-part{color:#1b1300;background:var(--amber);border-color:var(--amber)}
+.m-no{color:var(--green);border-color:var(--green);background:rgba(61,220,132,.1)}
+.m-unk{color:var(--muted);border-color:var(--gray)}
+.srcs{display:inline;font-size:13px}
+.srcs a{color:var(--muted);text-decoration:underline dotted;margin-left:6px;white-space:normal}
+.srcs a:hover{color:var(--cyan)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+
+/* ---------- nav tabs ---------- */
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:8px;padding-bottom:8px}
+nav.tabs a{
+  min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border-radius:10px;text-decoration:none;color:var(--muted);font-size:15px;line-height:1.2;font-weight:600;padding:4px 2px;
+}
+nav.tabs a .tc{font-size:12px;font-weight:400}
+nav.tabs a[aria-current="page"]{background:var(--card2);color:#fff;box-shadow:inset 0 -3px 0 var(--pink)}
+main section{padding:18px 0 32px;scroll-margin-top:calc(var(--nav-h) + 8px)}
+h2.sec{font-size:24px;margin:0 0 12px}
+h2.sec small{font-size:14px;color:var(--muted);font-weight:400;margin-left:6px}
+
+/* ---------- roadmap ---------- */
+.roadmap{
+  display:flex;align-items:center;gap:8px;overflow-x:auto;padding:10px 4px 14px;margin:0 0 16px;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;max-width:100%;
+}
+.rm-ch{
+  flex:0 0 auto;scroll-snap-align:start;min-height:56px;min-width:104px;border-radius:12px;border:2px solid var(--cyan);
+  background:var(--card);padding:6px 12px;text-align:center;line-height:1.3;
+}
+.rm-ch b{display:block;color:var(--cyan)}
+.rm-ch span{font-size:14px}
+.rm-gap{flex:0 0 auto;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.rm-ponr{
+  max-width:190px;background:rgba(255,59,59,.14);border:2px solid var(--red);color:#ffb3b3;border-radius:10px;
+  padding:4px 8px;font-size:13px;line-height:1.35;font-weight:700;
+}
+.rm-arrow{font-size:20px;color:var(--muted)}
+
+/* ---------- chapter cards ---------- */
+.chap{background:var(--card);border-radius:var(--radius);padding:16px;margin:0 0 20px;border:1px solid var(--line);scroll-margin-top:calc(var(--nav-h) + 8px)}
+.chap-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 10px}
+.chap-h h3{margin:0;font-size:22px}
+.chap-h h3 .no{color:var(--pink);margin-right:6px}
+.chap-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:900px){.chap-body{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+h4{margin:0 0 8px;font-size:17px;color:var(--muted)}
+
+ol.tl{list-style:none;margin:0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:2px}
+.tl-item{position:relative;padding:0 0 10px 56px;min-height:44px}
+.tl-num{
+  position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--card2);border:2px solid var(--cyan);font-weight:700;font-size:15px;z-index:1;
+}
+.tl-body{padding:6px 10px;border-radius:10px}
+.tl-title{font-weight:700}
+.tl-note{font-size:15px;color:#c9ccd3;margin-top:2px}
+.tl-item.warn .tl-num{border-color:var(--amber);color:var(--amber)}
+.warnmark{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--amber);color:#1b1300;font-weight:900;margin-right:6px;font-size:15px;vertical-align:middle}
+.tl-item.warn .tl-body{background:rgba(255,176,32,.08);border-left:3px solid var(--amber)}
+.tl-item.hidden-m{opacity:.6}
+.tl-item.hidden-m .tl-num{border-color:var(--gray);color:var(--gray)}
+.tl-item.hidden-m .tl-title{color:var(--gray)}
+.tl-item.ponr .tl-num{background:var(--red);border-color:var(--red);color:#fff}
+.tl-item.ponr .tl-body{background:#4a0b12;border:2px solid var(--red);padding:10px 12px}
+.ponr-flag{display:block;color:#fff;background:var(--red);font-size:20px;font-weight:900;border-radius:8px;padding:4px 10px;margin:0 0 6px;line-height:1.3}
+.tl-gap{padding:0 0 10px 56px}
+.tl-gap button{background:none;border:1px dashed var(--line);color:var(--muted);border-radius:8px;min-height:44px;padding:4px 12px;font-size:14px}
+.expand{margin-top:6px}
+
+.branch{border-left:3px dashed var(--cyan);padding-left:14px}
+.branch ul{list-style:none;margin:0;padding:0}
+.branch li{position:relative;background:var(--card2);border-radius:10px;padding:8px 10px;margin:0 0 10px}
+.branch li::before{content:"";position:absolute;left:-17px;top:20px;width:14px;border-top:3px dashed var(--cyan)}
+.side-t{font-weight:700}
+.kv{font-size:14px;color:#c9ccd3}
+.kv b{color:var(--muted);font-weight:600}
+
+.ponrbox{margin-top:16px;border:2px solid var(--red);border-radius:var(--radius);background:rgba(255,59,59,.08);padding:12px 14px}
+.ponrbox h4{color:#ff8a8a;font-size:19px;margin:0 0 6px}
+.ponrbox p{margin:4px 0}
+.ponrbox .cols2{margin-top:8px}
+
+/* ---------- prep ---------- */
+.progress{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px}
+.bar{height:16px;border-radius:999px;background:var(--card2);overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));width:0;transition:width .25s}
+.prep-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.io{margin-top:10px}
+.io textarea{width:100%;min-height:90px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.io-msg{min-height:1.5em;font-size:15px}
+.group{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;scroll-margin-top:calc(var(--nav-h) + 8px)}
+.group-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline}
+.group-h h3{margin:0;font-size:20px}
+.group-h .cnt{font-weight:700;color:var(--cyan)}
+.group-h .cnt.done{color:var(--green)}
+.group .sub{margin:2px 0 8px;font-size:15px;color:#ffb3b3}
+ul.checks{list-style:none;margin:0;padding:0}
+ul.checks li{border-top:1px solid var(--line)}
+.chk{position:relative;display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.box{
+  flex:0 0 32px;width:32px;height:32px;border-radius:8px;border:3px solid var(--cyan);display:grid;place-items:center;
+  margin-top:2px;background:var(--bg);font-weight:900;color:#06262b;font-size:20px;
+}
+.chk input:checked + .box{background:var(--cyan)}
+.chk input:checked + .box::after{content:"✓"}
+.chk input:focus-visible + .box{outline:3px solid var(--pink);outline-offset:2px}
+.chk input:checked ~ .ctext .ct{text-decoration:line-through;color:var(--muted)}
+.ctext{min-width:0;flex:1}
+
+/* ---------- items ---------- */
+.filters{background:var(--card);border-radius:var(--radius);padding:12px;margin:0 0 12px;display:grid;gap:10px}
+.typebar{display:flex;flex-wrap:wrap;gap:6px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow select,.frow input[type=search]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:6px 10px;max-width:100%}
+.frow input[type=search]{flex:1 1 200px;min-width:0}
+.switch[aria-checked="true"]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(46,196,214,.15);border:1px solid var(--cyan);border-radius:999px;padding:2px 4px 2px 12px}
+.chip button{min-height:36px;min-width:36px;border-radius:999px;border:0;background:transparent;color:var(--cyan);font-size:18px}
+.count{font-size:15px;color:var(--muted);margin:0 0 8px}
+table.items{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:var(--card);border-radius:var(--radius)}
+table.items th{
+  position:sticky;top:var(--nav-h);z-index:5;background:#262b35;text-align:left;padding:10px 8px;font-size:14px;
+  color:#cfd2d8;border-bottom:2px solid var(--line);
+}
+table.items td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.items tr.missrow td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.tname{font-weight:700;font-size:16px}
+.rg{display:block;font-size:13px;color:var(--cyan)}
+.typetag{font-size:13px;color:var(--pink);white-space:nowrap}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+@media (max-width:719.98px){
+  table.items,table.items tbody,table.items tr,table.items td{display:block;width:100%}
+  table.items thead{display:none}
+  table.items{background:transparent}
+  table.items tr{background:var(--card);border-radius:var(--radius);margin:0 0 12px;padding:8px 12px;border:1px solid var(--line)}
+  table.items tr.missrow{border-left:4px solid var(--red)}
+  table.items tr.missrow td:first-child{box-shadow:none}
+  table.items td{border:0;padding:4px 0;display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px}
+  table.items td::before{content:attr(data-label);color:var(--muted);font-size:13px;padding-top:2px}
+  table.items td.c-name{display:block}
+  table.items td.c-name::before{content:none}
+  table.items td.empty{display:block}
+  table.items td.empty::before{content:none}
+}
+
+/* ---------- map ---------- */
+.mapwrap{background:var(--card);border-radius:var(--radius);padding:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:900px){.mapwrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.mapwrap svg{width:100%;height:auto;max-height:78vh;display:block;background:#0b2230;border-radius:10px}
+.disclaimer{background:rgba(255,176,32,.12);border:1px dashed var(--amber);color:#ffd98a;border-radius:10px;padding:8px 12px;font-size:15px;margin:0 0 12px}
+.pin{cursor:pointer}
+.pin circle.dot{fill:var(--pink);stroke:#fff;stroke-width:3}
+.pin circle.halo{fill:rgba(255,79,154,.25)}
+.pin text{fill:#fff;font-size:17px;font-weight:700;paint-order:stroke;stroke:#0b2230;stroke-width:5px;stroke-linejoin:round}
+.pin text.cnt{font-size:13px;fill:#9fe9f2;font-weight:600}
+.pin:hover circle.dot,.pin:focus circle.dot{fill:var(--cyan)}
+.pin:focus{outline:none}
+.pin:focus-visible circle.halo{stroke:var(--pink);stroke-width:3}
+.reglist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.reglist button{width:100%;text-align:left;justify-content:space-between}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:24px 0 96px;margin-top:20px}
+.notfound{background:rgba(177,140,255,.08);border:1px solid var(--purple);border-radius:var(--radius);padding:12px 16px;margin:0 0 20px}
+.notfound h2{margin:0 0 6px;font-size:20px;color:var(--purple)}
+.notfound ul{margin:0;padding-left:20px}
+footer h2.src-h{font-size:20px;margin:0 0 4px}
+details.srcgrp{background:var(--card);border-radius:var(--radius);margin:0 0 10px}
+details.srcgrp summary{min-height:48px;padding:10px 14px;cursor:pointer;font-weight:700;display:list-item}
+details.srcgrp summary .muted{font-weight:400;font-size:14px}
+details.srcgrp ol{margin:0;padding:0 14px 12px 36px}
+details.srcgrp li{margin:6px 0;font-size:15px}
+.yt{color:#ff5a5a;font-weight:900;margin-right:4px}
+.date{color:var(--muted);font-size:13px;margin-right:6px;white-space:nowrap}
+.site{color:var(--pink);font-size:13px;margin-right:6px}
+
+#totop{
+  position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:0;z-index:30;
+  background:var(--pink);color:#fff;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.5);
+}
+@media (max-width:480px){
+  h1{font-size:24px}
+  .banner h2{font-size:20px}
+  .chap,.group{padding:12px}
+  .tl-item,.tl-gap{padding-left:52px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1><span class="hl">GTA6</span> 全中文懶人地圖</h1>
+    <p class="updated">資料更新日期：<span id="updated"></span>　·　主線章節、不可逆點、會錯過的東西一次看</p>
+    <div class="search" role="search">
+      <label for="q" class="sr-only">搜尋任務與物品</label>
+      <span class="ico" aria-hidden="true">🔍</span>
+      <input id="q" type="search" placeholder="搜尋任務、物品（中文或英文，例如「槍」、Tourist）" autocomplete="off">
+    </div>
+    <div class="search-sum" id="searchSum" hidden></div>
+    <div class="banner" id="banner" role="region" aria-label="第1章不可逆點警告"></div>
+    <div class="facts" id="facts"><h2>先知道這些</h2><ul id="factList"></ul></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="分頁">
+  <div class="wrap">
+    <a href="#flow" data-tab="flow">主線流程</a>
+    <a href="#prep" data-tab="prep">進入前必做<span class="tc" id="tabProg"></span></a>
+    <a href="#items" data-tab="items">傳奇道具</a>
+    <a href="#map" data-tab="map">示意地圖</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="flow" aria-labelledby="flow-h">
+    <h2 class="sec" id="flow-h">主線流程<small>依章節排列，紅色 ⚠ 是過了就回不去的點</small></h2>
+    <div class="roadmap" id="roadmap" role="list" aria-label="章節路線圖（可左右滑動）"></div>
+    <p class="count" id="flowCount" hidden></p>
+    <div id="chapters"></div>
+  </section>
+
+  <section id="prep" aria-labelledby="prep-h" hidden>
+    <h2 class="sec" id="prep-h">進入前必做<small>打勾會自動存在這台裝置的瀏覽器</small></h2>
+    <div class="progress">
+      <div><b>整體進度：</b><span id="progTxt"></span></div>
+      <div class="bar" role="progressbar" aria-label="整體進度" aria-valuemin="0" id="progBar"><i id="progFill"></i></div>
+      <div class="prep-tools">
+        <button type="button" class="btn danger" id="resetAll">重置全部</button>
+        <button type="button" class="btn" id="exportBtn">匯出進度碼</button>
+        <button type="button" class="btn" id="importBtn">匯入進度碼</button>
+      </div>
+      <div class="io">
+        <label for="ioText" class="small muted">進度碼（匯出後複製保存；匯入時貼上再按「匯入進度碼」）</label>
+        <textarea id="ioText" spellcheck="false"></textarea>
+        <div class="io-msg" id="ioMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="groups"></div>
+  </section>
+
+  <section id="items" aria-labelledby="items-h" hidden>
+    <h2 class="sec" id="items-h">傳奇道具／車輛／槍枝<small>紅色＝會錯過</small></h2>
+    <div class="filters">
+      <div class="typebar" id="typeBar" role="group" aria-label="類型篩選"></div>
+      <div class="frow">
+        <button type="button" class="btn switch" role="switch" aria-checked="false" id="missOnly">只看會錯過</button>
+        <label class="sr-only" for="chSel">章節</label>
+        <select id="chSel"></select>
+        <label class="sr-only" for="iq">在物品中搜尋</label>
+        <input type="search" id="iq" placeholder="搜尋物品名稱、位置…" autocomplete="off">
+      </div>
+      <div class="frow" id="regionRow" hidden></div>
+    </div>
+    <p class="count" id="itemCount" aria-live="polite"></p>
+    <table class="items" id="itemTable">
+      <thead><tr>
+        <th scope="col">類型</th><th scope="col">名稱</th><th scope="col">位置</th><th scope="col">條件</th>
+        <th scope="col">最晚取得時機</th><th scope="col">是否會錯過</th><th scope="col">狀態</th><th scope="col">來源</th>
+      </tr></thead>
+      <tbody id="itemBody"></tbody>
+    </table>
+  </section>
+
+  <section id="map" aria-labelledby="map-h" hidden>
+    <h2 class="sec" id="map-h">Leonida 示意地圖<small>點地區看該區的物品</small></h2>
+    <p class="disclaimer">示意圖，非比例，位置僅供大致方向參考，以遊戲內地圖為準</p>
+    <div class="mapwrap">
+      <svg id="mapSvg" viewBox="0 0 560 640" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Leonida 示意圖（非比例）</title>
+        <defs>
+          <pattern id="waves" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0 12 q6 -5 12 0 t12 0" fill="none" stroke="#12324a" stroke-width="1.5"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="560" height="640" fill="url(#waves)"/>
+        <!-- 本島：西北狹長陸地＋半島主體 -->
+        <path d="M18 128 Q70 104 130 98 L230 86 L330 80 L400 90 Q430 110 445 150 L478 222 Q484 300 470 360 L458 420 Q440 470 400 492 L350 510 Q300 514 262 488 Q228 455 214 410 L204 340 L198 260 Q195 215 172 192 Q140 176 96 182 Q50 186 22 172 Q8 150 18 128 Z"
+              fill="#24402e" stroke="#4f7d5c" stroke-width="3" stroke-linejoin="round"/>
+        <!-- 沼澤 -->
+        <path d="M250 380 Q300 360 350 390 Q370 430 330 460 Q280 470 255 440 Q236 410 250 380 Z" fill="#2f4d2a" opacity=".85"/>
+        <!-- 內陸湖 -->
+        <ellipse cx="320" cy="290" rx="42" ry="30" fill="#0f3446" stroke="#2c6a82" stroke-width="2"/>
+        <!-- 東南岸城市 -->
+        <g fill="#3b4250" stroke="#59627a" stroke-width="1">
+          <rect x="418" y="330" width="14" height="14"/><rect x="436" y="330" width="14" height="14"/>
+          <rect x="418" y="348" width="14" height="14"/><rect x="436" y="348" width="14" height="14"/>
+          <rect x="400" y="348" width="14" height="14"/><rect x="418" y="366" width="14" height="14"/>
+          <rect x="436" y="366" width="14" height="14"/><rect x="400" y="384" width="14" height="14"/>
+          <rect x="418" y="384" width="14" height="14"/><rect x="436" y="384" width="14" height="14"/>
+        </g>
+        <!-- 外海堰洲 -->
+        <path d="M486 300 Q492 360 476 420" fill="none" stroke="#4f7d5c" stroke-width="5" stroke-linecap="round"/>
+        <!-- 南端群島 -->
+        <g fill="#24402e" stroke="#4f7d5c" stroke-width="2">
+          <ellipse cx="330" cy="528" rx="18" ry="9" transform="rotate(-20 330 528)"/>
+          <ellipse cx="298" cy="546" rx="16" ry="8" transform="rotate(-25 298 546)"/>
+          <ellipse cx="262" cy="562" rx="20" ry="9" transform="rotate(-18 262 562)"/>
+          <ellipse cx="222" cy="578" rx="16" ry="8" transform="rotate(-12 222 578)"/>
+          <ellipse cx="184" cy="590" rx="14" ry="7" transform="rotate(-8 184 590)"/>
+          <ellipse cx="148" cy="600" rx="12" ry="6"/>
+          <ellipse cx="116" cy="606" rx="10" ry="5"/>
+        </g>
+        <!-- 東北外島 -->
+        <path d="M444 78 Q470 62 500 74 Q512 96 492 112 Q466 120 448 104 Q436 92 444 78 Z" fill="#24402e" stroke="#4f7d5c" stroke-width="2"/>
+        <text x="540" y="628" text-anchor="end" fill="#6f8796" font-size="13">示意圖・非比例</text>
+        <g id="compass" transform="translate(40 560)" fill="#9aa0ab" font-size="14" text-anchor="middle">
+          <path d="M0 -22 L7 0 L0 -5 L-7 0 Z" fill="#ff4f9a"/>
+          <text x="0" y="-28">北</text>
+        </g>
+        <g id="pins"></g>
+      </svg>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:18px">地區列表</h3>
+        <ul class="reglist" id="regList"></ul>
+        <p class="small muted">「全地圖」類物品在每個地區都會顯示。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="notfound" id="notfound"><h2>查不到／來源不一的地方</h2><ul id="nfList"></ul></div>
+    <h2 class="src-h">資料來源</h2>
+    <p class="small muted" id="srcSummary"></p>
+    <div id="sources"></div>
+    <p class="small muted">本頁為玩家整理的非官方攻略，與 Rockstar Games 無關。地圖為自繪示意圖。</p>
+  </div>
+</footer>
+
+<button type="button" id="totop" aria-label="回到頂部" hidden>↑</button>
+
+<script id="data" type="application/json">{"updated":"2026-12-05","facts":[{"text":"GTA6 於 2026-11-19 上市，目前只有 PS5／Xbox Series X|S 版，還沒有 PC 版（查詢日 2026-12-05）。","status":"已確認","src":[{"label":"Rockstar Games（官方）","date":"2026-11-19","url":"https://www.rockstargames.com/VI/out-now"}]},{"text":"2026-11-30 推出更新 TU 930.087.001，修正各章卡關問題。","status":"已確認","src":[{"label":"Rockstar Support（官方）","date":"2026-11-30","url":"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"}]},{"text":"主線共 5 章：PC Gamer／OP.GG 算 91 個任務，litop／Eurogamer.de 算 93 個（是否計入 Thrillbillies 等任務的算法不同）。","status":"來源不一","src":[{"label":"PC Gamer","date":"2026-11-18（12/1 更新）","url":"https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/"},{"label":"OP.GG（繁中）","date":"查閱 2026-12-05","url":"https://op.gg/zh-tw/gta6/missions"},{"label":"Leonida Desk (litop)","date":"2026-11-19","url":"https://www.litop.org/guides/mission-list.html"},{"label":"Eurogamer.de","date":"2026-11-20","url":"https://www.eurogamer.de/gta-6-wie-viele-kapitel-hauptmissionen"}]},{"text":"沒有任務重播、沒有章節選擇；15 個手動存檔欄＋1 個自動存檔，任務中不能手動存。","status":"已確認","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Gamerch（繁中）","date":"2026-11-19","url":"https://gamerch.com/gta6/1034448?hl=zh-TW"}]},{"text":"55 個獎盃都不會因劇情鎖死，100% 清單破關後都能補；唯一爭議是第1章陪 Lucia 的冥想。","status":"已確認","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Leonida Desk (litop)","date":"2026-11-19","url":"https://www.litop.org/guides/missable-content.html"}]},{"text":"本頁任務、地名、物品的中文名為本頁自譯（查不到官方繁中譯名），請以括號內英文原名在遊戲中比對。","status":"已確認","src":[]}],"notfound":["第4章最後一個任務（PC Gamer 列為劇透隱藏）與第5章結局任務的正式名稱：各站寫法不一，本頁不填。","第4章開頭任務叫「海洋灘（Ocean Beach）」還是「泳池日（Pool Day）」：PC Gamer 與 IGN 寫法不同。","「最後一哩：傳承」屬第3章還是第4章：Game8 寫第3章，PowerPyx 寫第4章。","Monty 的 1922 手槍位置：IGN／Game8 說在任務中撿，MetaForge 寫在 Rialto Islands 民宅後院。","蘭迪願望清單總台數：IGN 寫 20 台，GameSpot 寫 22 台。","黃色 Scoop 貨櫃祕密車確切台數、可卡因火烈鳥與收藏卡的確切總數：各影片說法不同，查不到確定值。","放過 Arnold 會收到 $10,000：只有玩家回報，未證實。","家庭儲蓄 $2,000,000 與第四結局的關係：僅社群推測。","關係等級是否帶進第2章：多數攻略說保留，有 X 貼文說會掉。","Leonida 地圖的精確位置：本頁示意圖只標大致方向，不是比例圖，以遊戲內地圖為準。"],"chapters":[{"no":1,"zh":"彷彿天堂","en":"Just Like Paradise","area":"雷奧尼達群島（Leonida Keys）／基蘭多（Key Lento）","count":22,"missions":[{"n":1,"zh":"序章","en":"Prologue","note":"序章和任務中都不能手動存檔"},{"n":2,"zh":"出海釣魚","en":"Gone Fishing"},{"n":3,"zh":"整裝上陣","en":"Gear Up"},{"n":4,"zh":"小擦傷而已","en":"Just A Scratch"},{"n":5,"zh":"實驗室費用","en":"Lab Fees"},{"n":6,"zh":"不速關注","en":"Unwanted Attention"},{"n":7,"zh":"修水管","en":"Pipework","tag":"warn","note":"結束後撿 Mandy 丟的雪茄盒；接著 Shirley 兩件事"},{"n":8,"zh":"嘿，阿諾！","en":"Hey Arnold!","note":"可選擇放過 Arnold，犯罪檔案較乾淨"},{"n":9,"zh":"海島夢","en":"Island Dreams"},{"n":10,"zh":"風水","en":"Feng Shui","tag":"warn","note":"之後到回家前可買 Tomas 項鍊"},{"n":11,"zh":"回家","en":"Coming Home","tag":"warn","note":"回家前先做完返家準備"},{"n":12,"zh":"BuckMe 銀行","en":"Buck Me","note":"解鎖 BuckMe 活存與家庭儲蓄"},{"n":13,"zh":"幫唐尼收拾殘局","en":"Clean Up After Donnie"},{"n":14,"zh":"回到地面","en":"Down to Earth","tag":"warn","note":"隔天早上陪 Lucia 冥想"},{"n":15,"zh":"晴空萬里","en":"Clear Skies"},{"n":16,"zh":"放風日","en":"Day Release","tag":"warn","note":"遊艇上拿 Lucia 太陽眼鏡"},{"n":17,"zh":"沼澤之亂","en":"Swamped","tag":"warn","note":"開頭回 Cal 簡訊做「敲鐘！」；結束後 Donnie 收貨點關閉"},{"n":18,"zh":"唐尼不在了","en":"Don Gone","tag":"warn","note":"拖車廁所墨鏡＋後車廂左輪（PC Gamer 列為劇透隱藏，OP.GG 顯示此名）"},{"n":19,"zh":"重新校準","en":"Recalibration","tag":"warn","note":"這是不可逆點前最後一站，先清空信箱"},{"n":20,"zh":"觀光陷阱","en":"Tourist Trap","tag":"ponr","note":"地圖上顯示為「接受 Mattia 的提議（Take Up Mattia's Offer）」"},{"n":21,"zh":"甜蜜的家","en":"Home Sweet Home","note":"已鎖定流程中；叫 Lucia 來接且沒被發現，可拿 Andy 外套"},{"n":22,"zh":"出院時刻","en":"Discharge Time"}],"sides":[{"zh":"Shirley 的蘭姆酒","en":"Get Shirley's Rum","when":"修水管之後","who":"Jason","miss":true,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"zh":"偷代步車","en":"Steal the Scooter","when":"蘭姆酒約一天後","who":"Jason","miss":true,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"找回失落的毒品","en":"Find the Lost Drugs","when":"BuckMe 之後（解鎖時點來源不一）","who":"Jason","miss":true,"status":"已確認","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"},{"label":"MetaForge","date":"2026-11-20","url":"https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return"}]},{"zh":"敲鐘！","en":"Ring the Bell!","when":"沼澤之亂開頭","who":"Jason","miss":true,"status":"已確認","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"zh":"返家準備（雜貨、花、理髮、修房子）","en":"Homecoming errands","when":"回家之前","who":"Jason","miss":true,"status":"已確認","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"搜尋潛水點（Kenton 沉船）","en":"Search the Dive Sites","when":"第1章起，第1章後暫停、之後回歸","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"釣更大的魚（Cal）","en":"Catch a Bigger Fish","when":"第1章起","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"尋找臭鼬猿（Kirk，僅夜間）","en":"Search for the Skunk Ape","when":"第1章起","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"最後一沖（Dr. Merle）、Freddie、渡渡鳥崛起","en":"The Final Flush / Freddie / Dodos Rising","when":"任何章節","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]}],"ponr":{"title":"觀光陷阱（Tourist Trap）","trigger":"地圖目標「接受 Mattia 的提議（Take Up Mattia's Offer）」，在重新校準（Recalibration）之後出現","lose":["身上現金","BuckMe 活存（支票帳戶）","Jason 家（第一章據點）與屋內地板藏錢（第2章起可回老家拿回「應急基金」）","Jason 的車與所有個人車輛、改裝（含終極版車輛）","Shirley 的支線與所有返家任務","Donnie 收貨點（其實 Swamped 結束就關了）"],"keep":["家庭儲蓄（Family Savings），第1章上限 $5,000","已拿到的獨特武器（可在 Ammu-Nation 武器櫃領回）","已買的衣服、刺青","關係等級（多數來源說保留；有 X 貼文說會掉，來源不一）"],"chain":"一開始就會連續打完觀光陷阱 → 甜蜜的家 → 出院時刻，直接進第2章，中間不能回自由行動。","status":"已確認","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"MetaForge","date":"2026-11-20","url":"https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"},{"label":"PC Gamer","date":"2026-11-18（12/1 更新）","url":"https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/"},{"label":"X @RoundtableSpace","date":"2026-11-28","url":"https://x.com/RoundtableSpace/status/2126598218536620306"}]},"checklist":[{"id":"c1-01","text":"序章結束後開始手動存檔，留一格空的給「觀光陷阱」前另存（15 個手動欄＋1 個自動）","status":"已確認","deadline":"","src":[{"label":"Gamerch（繁中）","date":"2026-11-19","url":"https://gamerch.com/gta6/1034448?hl=zh-TW"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c1-02","text":"修水管（Pipework）：撿 Mandy 丟在地上的盒子（Macizo 雪茄，Focus 加成）","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"id":"c1-03","text":"Shirley 的蘭姆酒（Get Shirley's Rum）：到 Three Sheets Liquor 買 Salty Squid 蘭姆酒送去，再查店後的怪聲","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"id":"c1-04","text":"偷代步車（Steal the Scooter）：約一天後把 Peggy 的電動代步車騎到 Shirley 門廊","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c1-05","text":"風水（Feng Shui）之後、回家（Coming Home）之前：到 The Siren's Chest 花 $475 買 Tomas 項鍊","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"},{"label":"Screen Rant","date":"2026-11-26","url":"https://screenrant.com/gta-6-chapter-1-missable-collectibles-quests-interactions/"}]},{"id":"c1-06","text":"回家之前：買雜貨、花、理髮、向 Andy 拿 Lucia 的衣服、修房子（台階、屋頂、欄杆、臥室牆、油漆）","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c1-07","text":"BuckMe 之後：做「找回失落的毒品」（4 包，每包約 $900），在沼澤之亂（Swamped）結束前賣給 Donnie","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"id":"c1-08","text":"放風日（Day Release）：遊艇中層、往下的樓梯旁跟情侶說話，拿 Lucia 的太陽眼鏡","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"id":"c1-09","text":"沼澤之亂開頭：回 Cal 的簡訊，去 Rusty Anchor 做「敲鐘！（Ring the Bell!）」並載他回家（解鎖 T 恤和帽子）","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"id":"c1-10","text":"唐尼不在了（Don Gone）：拖車廁所架上拿飛行員墨鏡（之後去衣櫃登記）；打完架、毀車前開後車廂拿 Donnie 的 H&L .38 左輪","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"id":"c1-11","text":"回到地面（Down to Earth）隔天早上：在家跟 Lucia 說話，陪她去陽台冥想（獎盃是否需要：來源不一）","status":"來源不一","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Beebom","date":"2026-11-20","url":"https://beebom.com/gta-6-chapter-1-missable-items-activities/"},{"label":"Reddit r/Trophies","date":"查閱 2026-12-05","url":"https://www.reddit.com/r/Trophies/comments/1y13v8v/gta6_the_first_mediation_is_very_missable_or/"}]},{"id":"c1-12","text":"重新校準（Recalibration）之前：清空 Jason 家信箱（Brian 倉庫交貨的錢會寄到這裡）","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c1-13","text":"不要在第1章花錢改車（所有車和改裝都會沒）","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"}]},{"id":"c1-14","text":"逛一遍家裡、後陽台和下方小屋：讀雜誌與書（Lethal by Design 回憶錄、Body Copy 雜誌）、看 Michael 的船","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c1-15","text":"拿齊想要的第1章獨特武器（會保留，例如 Key Lento 的 Comshot 12）","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-11-25","url":"https://www.ign.com/wikis/gta-6/Best_Free_Weapons_to_Find_Early"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"id":"c1-16","text":"把最多 $5,000 存進家庭儲蓄（Family Savings），剩下的錢花在武器、配件、衣服、刺青","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"PC Gamer","date":"2026-11-18（12/1 更新）","url":"https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/"},{"label":"MetaForge","date":"2026-11-20","url":"https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return"}]},{"id":"c1-17","text":"另存一格，才去接「接受 Mattia 的提議（Take Up Mattia's Offer）」","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"}]}]},{"no":2,"zh":"失樂園","en":"Paradise Lost","area":"蓋爾霍恩港（Port Gellhorn）／星光汽車旅館（Starlet Motel）","count":11,"missions":[{"n":1,"zh":"袋子裡是什麼？","en":"What's in the Bag?"},{"n":2,"zh":"追救護車","en":"Ambulance Chaser","note":"開章立刻出現；可錯過但沒什麼獎勵"},{"n":3,"zh":"剛搬進來","en":"Just Moved In"},{"n":4,"zh":"姊妹出遊","en":"Girls' Trip","tag":"warn","note":"結束後立刻去 Delights 看 Vicki 跳舞"},{"n":5,"zh":"摩西","en":"Moses"},{"n":6,"zh":"日常座駕","en":"Daily Driver","note":"之後可買車庫"},{"n":7,"zh":"灌籃","en":"Slam Dunk"},{"n":8,"zh":"早餐跑腿","en":"Breakfast Run","note":"之後才能自由切換角色；Lucia 的車被扣，可去扣押場取回"},{"n":9,"zh":"咖啡時間","en":"Coffee Break","tag":"warn","note":"之後出現秘密任務「Capri 警察」"},{"n":10,"zh":"午後歡愉","en":"Afternoon Delight"},{"n":11,"zh":"退房","en":"Checking Out","tag":"ponr","note":"BuckMe 活存存滿 $15,000 才會出現"}],"sides":[{"zh":"Capri 警察（秘密任務）","en":"Capri Cops","when":"咖啡時間之後","who":"—","miss":true,"status":"已確認","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"看 Vicki 在 Delights 跳舞","en":"Vicki's dance at Delights","when":"姊妹出遊結束後立刻","who":"Lucia","miss":true,"status":"已確認","src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_2_Missables"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"}]},{"zh":"查看麥基崔克農場（Kyle）","en":"Check Out McKittrick Farm","when":"第2章起；別讓 Kyle 死或飛機毀","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"蓋爾霍恩失蹤遊客（Alvan）","en":"Gellhorn's Missing Tourists","when":"第2章起","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"幫摩西偷車","en":"Steal Vehicles for Moses","when":"第2章起","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"老兵獵殺（Bret Vogel）","en":"Veteran Hunted","when":"第2章起","who":"Jason","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"泥巴俱樂部（Billy）","en":"Thrillbillies","when":"第2章起","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"OP.GG（繁中）","date":"查閱 2026-12-05","url":"https://op.gg/zh-tw/gta6/missions"}]},{"zh":"取回被扣押的車","en":"Impounded Vehicle","when":"早餐跑腿之後","who":"Lucia","miss":false,"status":"已確認","src":[{"label":"MetaForge","date":"2026-12-02","url":"https://metaforge.app/gta-6/gta-6-how-to-get-jasons-car-back"}]},{"zh":"幫 Wyman 找車（終極版限定）","en":"Find Cars for Wyman","when":"第2章起","who":"—","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"}]}],"ponr":{"title":"退房（Checking Out）","trigger":"BuckMe 活存存到 $15,000 後出現（身上現金和家庭儲蓄不算）","lose":["星光汽車旅館這個家、房間與裡面的收集品（卡片和書別處都有副本）","Vicki 的舞（只在姊妹出遊後那段）"],"keep":["這次錢會保留（和第1章不同）","被扣押的車會留在蓋爾霍恩港"],"chain":"","status":"已確認","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_2_Missables"}]},"checklist":[{"id":"c2-01","text":"姊妹出遊（Girls' Trip）結束後立刻去 Delights 看 Vicki 跳舞","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_2_Missables"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"}]},{"id":"c2-02","text":"咖啡時間（Coffee Break）後的 Capri 警察任務：拿裝備時順手拿警車後車廂右側的 CPD Moreland 850 霰彈槍","status":"已確認","deadline":"","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c2-03","text":"如果向旅館經理 Linda 申請分期付房租，要先還清，拿回押在她那裡的 Tomas 項鍊","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c2-04","text":"Kyle 的第一個任務別讓 Kyle 死或飛機毀，否則整條支線卡住（可等一天去農場偷修好的飛機補救）","status":"已確認","deadline":"","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c2-05","text":"BuckMe 活存存到 $15,000，「退房」才會出現；退房前另存一格","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]}]},{"no":3,"zh":"胸臀與毒錢","en":"Tits Ass Drug Money","area":"罪惡城（Vice City）／Bayside 公寓","count":26,"missions":[{"n":1,"zh":"歡迎來到罪惡城","en":"Welcome to Vice City","tag":"warn","note":"拿到 Bayside 公寓，筆電謎題從這裡開始"},{"n":2,"zh":"莊家選擇","en":"Dealer's Choice"},{"n":3,"zh":"認識海德一家","en":"Meet the Heders"},{"n":4,"zh":"來路不明","en":"Dubious Provenance","tag":"warn","note":"第一次就答應把雕像給 Halifax 才拿得到名錶"},{"n":5,"zh":"媽咪最懂","en":"Mami Knows Best"},{"n":6,"zh":"南雷奧尼達房地產","en":"South Leonida Real Estate"},{"n":7,"zh":"泰隆","en":"Tyrone"},{"n":8,"zh":"小貓咪過來","en":"Here, Kitty Kitty"},{"n":9,"zh":"汽車服務","en":"Car Services"},{"n":10,"zh":"頭條演出","en":"Top Billing"},{"n":11,"zh":"布比時間","en":"Boobie Time"},{"n":12,"zh":"第一印象","en":"First Impressions"},{"n":13,"zh":"被逮個正著","en":"Caught Slipping"},{"n":14,"zh":"跨城車流","en":"Crosstown Traffic"},{"n":15,"zh":"信用查核","en":"Credit Check"},{"n":16,"zh":"幫蘭迪偷 Zorrusso","en":"Steal the Zorruso for Randy","note":"完成後拿到複製鑰匙器（Key Cloner），開啟蘭迪願望清單；部分來源任務名為 Clonin' Keys, Makin' GS"},{"n":17,"zh":"無國界國家銀行","en":"Sinfrontera National Bank"},{"n":18,"zh":"保全專家","en":"Security Expert"},{"n":19,"zh":"生死與共","en":"Ride or Die"},{"n":20,"zh":"公司財產","en":"Company Property","note":"三個炸藥都保持完好，劫案報酬較高（社群整理）"},{"n":21,"zh":"失落的環節","en":"The Missing Link","tag":"warn","note":"回 Monty 攝影室撿 Monty 的 1922 手槍"},{"n":22,"zh":"安全詞","en":"Safe Word","tag":"warn","note":"練習保險箱第一次就打開 → Gil 的 Kalinga .50＋$1,500"},{"n":23,"zh":"蝨子","en":"Cooties"},{"n":24,"zh":"磚塊堆滿","en":"Bricked Up"},{"n":25,"zh":"隱藏費用","en":"Hidden Charges"},{"n":26,"zh":"卡特爾大劫案","en":"The Cartel Heist","tag":"ponr","note":"本章最後任務；之後第4章開頭「海洋灘」會搬離公寓"}],"sides":[{"zh":"Bayside 公寓筆電謎題 → Vanessa 的 Growler＋Del Rio 大道車庫","en":"Laptop puzzle / Vanessa's Growler","when":"歡迎來到罪惡城之後，搬家前","who":"皆可","miss":true,"status":"已確認","src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"和 Yago 比賽（限時）","en":"Race Against Yago","when":"Bumper to Bumper 之後，沙漏一出現就做","who":"皆可","miss":true,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game Rant","date":"2026-11-28","url":"https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6/"}]},{"zh":"找 Halifax（名錶後續）","en":"Find Halifax","when":"來路不明之後，持續打給他","who":"皆可","miss":true,"status":"已確認","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"}]},{"zh":"最後一哩：傳承（Pilot Pete）","en":"The Last Mile: Passing the Torch","when":"Game8 列第3章、PowerPyx 列第4章（來源不一）","who":"Jason","miss":true,"status":"來源不一","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"蘭迪願望清單","en":"Randy's Wish List","when":"拿到複製鑰匙器後","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"IGN","date":"2026-11-22","url":"https://www.ign.com/wikis/gta-6/Randy%27s_Wish_List_-_All_Randy%27s_Car_Locations"},{"label":"Duuro Plays","date":"2026-11-30","url":"https://duuro.net/blog/gta-6-randys-wish-list"}]},{"zh":"Andy 的 Cellerica 直銷支線","en":"Climbing the Cellerichain","when":"第3章起","who":"Lucia","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"Yasmani 搶劫工作（珠寶、ATM、銀行）","en":"Yasmani's Jobs","when":"第3章起","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"剷除貓砂實驗室（Tyrone）","en":"Take Out Kitty Litter","when":"第3章起","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"無名特技人（Papa Audacity）","en":"The Unknown Stuntman","when":"第3章起","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"海事糾紛（Kenton）","en":"Maritime Dispute","when":"第3章","who":"皆可","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]}],"ponr":{"title":"卡特爾大劫案（The Cartel Heist）→ 海洋灘搬家（Ocean Beach）","trigger":"第3章最後任務；第4章第一個任務會搬離 Bayside 公寓","lose":["Bayside 公寓與筆電謎題（Vanessa 的 Growler 與 Del Rio 大道車庫拿不到了）","Halifax 與 Yago 的限時支線","第3章任務中才撿得到的武器"],"keep":["錢與已擁有的物品"],"chain":"劫案前先把現金存進銀行；完美撤離約 $150,000，否則約 $100,000（社群整理）。","status":"已確認","src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},"checklist":[{"id":"c3-01","text":"Bayside 公寓：讀床邊記事本（翻面）和狗的照片，登入筆電（Muffins／Queen／15），從聊天記錄找到密碼 92665，到 La Perle 的 Del Rio 大道車庫輸入 → Vanessa 的 Growler＋免費車庫","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"}]},{"id":"c3-02","text":"來路不明（Dubious Provenance）：Halifax 第一次提出用名錶交換時就答應給雕像，拿 Crowex Octane「Bobby Ambrose」名錶","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c3-03","text":"失落的環節（The Missing Link）：離開前回 Monty 攝影室撿地上的 Monty 1922 手槍","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"}]},{"id":"c3-04","text":"安全詞（Safe Word）：先存檔，練習保險箱第一次就打開 → Gil 的 Kalinga .50＋$1,500","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"id":"c3-05","text":"最後一哩：傳承（The Last Mile: Passing the Torch）：Sundown 私人機場 3 號機庫後辦公室拿 Pete 的 KZ-59，保險箱密碼 3718","status":"已確認","deadline":"","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"id":"c3-06","text":"和 Yago 比賽（Race Against Yago）沙漏一出現就去比","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"id":"c3-07","text":"劫案前先把現金存進銀行，做完想做的支線","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]}]},{"no":4,"zh":"罪惡城，寶貝","en":"Vice City, Baby","area":"罪惡城海洋灘（Ocean Beach）／Y Hotel","count":25,"missions":[{"n":1,"zh":"海洋灘","en":"Ocean Beach","note":"IGN／ConquestCapped 稱開章任務為「泳池日（Pool Day）」，要回應吧台男子 Eddie（名稱來源不一）"},{"n":2,"zh":"另一段人生","en":"Another Life"},{"n":3,"zh":"公司車","en":"Company Cars"},{"n":4,"zh":"請律師","en":"Lawyer Up"},{"n":5,"zh":"狂歡派對","en":"Party Hard","note":"劫案沒完美撤離才會收到 Andrea 簡訊（Bad Driver!）"},{"n":6,"zh":"重活","en":"Heavy Lifting"},{"n":7,"zh":"拍照／槍擊","en":"Photo/Shoot"},{"n":8,"zh":"增肌","en":"Making Gainz","tag":"warn","note":"從這裡到拿下 VCIA，兩人不能一起出去"},{"n":9,"zh":"盯好它","en":"Watch It","tag":"warn","note":"兩套免費 Nola 服裝只能選一套"},{"n":10,"zh":"現金注射","en":"Cash Injections"},{"n":11,"zh":"業餘時段","en":"Amateur Hour"},{"n":12,"zh":"髒活","en":"Dirty Work"},{"n":13,"zh":"行李過多","en":"Too Much Baggage"},{"n":14,"zh":"保母歷險記","en":"Adventures in Babysitting"},{"n":15,"zh":"新證據","en":"Fresh Evidence"},{"n":16,"zh":"權力遊戲","en":"Power Play","tag":"warn","note":"開始前要做完 Bad Driver!"},{"n":17,"zh":"兒戲","en":"Child's Play","tag":"warn","note":"之後切 Lucia 去接 Shayna（限時）"},{"n":18,"zh":"頭牌演出","en":"Headliners","tag":"warn","note":"處理完 DWNPLY 後選「留在夜店」"},{"n":19,"zh":"嚴密監視","en":"Close Surveillance"},{"n":20,"zh":"送貨方式","en":"Delivery Method"},{"n":21,"zh":"團隊建立","en":"Team Building"},{"n":22,"zh":"全包外燴","en":"Fully Catered"},{"n":23,"zh":"拿下 VCIA","en":"VCIA Takedown","tag":"warn","note":"開始就失去 Ajax 健身房 Kordell 區；打完 Francisco 立刻撿 LMG 6"},{"n":24,"zh":"日落","en":"Sunset","tag":"ponr","note":"地圖目標「到櫃檯一趟（Stop by the Front Desk）」"},{"n":25,"zh":"（劇透隱藏）","en":"*redacted*","tag":"hidden","note":"PC Gamer 未公開名稱"}],"sides":[{"zh":"參加 Eddie Acosta 的派對","en":"Attend Eddie Acosta's Party","when":"開章泳池日要回應他，不能直接走開","who":"Jason","miss":true,"status":"已確認","src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"壞司機！（找 Felipe）","en":"Bad Driver!","when":"狂歡派對後出現，權力遊戲前做完","who":"—","miss":true,"status":"已確認","src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"這是一通免付費電話⋯（接 Shayna）","en":"This Is a Free Call From…","when":"兒戲之後，沙漏一出現","who":"Lucia","miss":true,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"Pilot Pete 送貨任務","en":"Pete's Deliveries","when":"第4章","who":"Jason","miss":false,"status":"已確認","src":[{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"zh":"Ajax 健身房 Kordell 區（Three Plate Club）","en":"Kordell's gym area","when":"拿下 VCIA 之前","who":"—","miss":true,"status":"已確認","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]}],"ponr":{"title":"日落（Sunset）","trigger":"地圖目標「到櫃檯一趟（Stop by the Front Desk）」，撿起飯店櫃檯的紙條就開始","lose":["第4章據點","自由行動（直到第5章「野蠻榮耀行動」之後才恢復），中間固定五星通緝","第4章所有限時支線"],"keep":["錢與已擁有的物品"],"chain":"拿紙條前先手動另存一格。","status":"已確認","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"}]},"checklist":[{"id":"c4-01","text":"泳池日：吧台男子 Eddie 邀請時要回應，不要直接走開（才拿得到派對任務）","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c4-02","text":"盯好它（Watch It）：快點選一套 Nola 服裝（太慢 Dre'Quan 會幫你選）","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"}]},{"id":"c4-03","text":"壞司機！（Bad Driver!）：權力遊戲前做完，選「Tap to Reveal」並放過 Felipe → Felipe 的 Declasse '80 Impaler","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c4-04","text":"頭牌演出（Headliners）：處理完 DWNPLY 後選「留在夜店」，拿 DWNPLY 的 K17","status":"已確認","deadline":"","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c4-05","text":"兒戲（Child's Play）之後：切 Lucia 去接 Shayna（限時）","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"}]},{"id":"c4-06","text":"拿下 VCIA 之前：把 Ajax 健身房 Kordell 區想做的做完","status":"已確認","deadline":"","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c4-07","text":"拿下 VCIA（VCIA Takedown）：打完 Francisco 立刻撿 Francisco 的 LMG 6（只有幾秒）","status":"已確認","deadline":"","src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"id":"c4-08","text":"撿起飯店櫃檯紙條（日落）之前，另存一格","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]}]},{"no":5,"zh":"媽，我站上世界頂端了","en":"Top of the World, Ma","area":"罪惡城與全雷奧尼達","count":7,"missions":[{"n":1,"zh":"一鳥在手","en":"Bird in the Hand"},{"n":2,"zh":"放肆","en":"Taking Liberties"},{"n":3,"zh":"罪惡城寶貝","en":"VC Baby"},{"n":4,"zh":"打包剩菜","en":"Doggie Bag"},{"n":5,"zh":"野蠻榮耀行動","en":"Operation Savage Glory","note":"之後恢復自由行動"},{"n":6,"zh":"保護性拘留","en":"Protective Custody","tag":"ponr","note":"地圖目標「去見 Abe（Meet Abe）」；遊戲會問你準備好了沒，可以先說不"},{"n":7,"zh":"結局（劇透隱藏）","en":"*redacted*","tag":"hidden","note":"ConquestCapped／Game8 稱為 The End of the Road"}],"sides":[{"zh":"付 Abe 的 $150,000 帳單（經 BuckMe）","en":"Abe's bill","when":"結局前","who":"—","miss":false,"status":"已確認","src":[{"label":"NiaMeowDB","date":"2026-12-01","url":"https://meowdb.com/gta6/missables"}]},{"zh":"衝家庭儲蓄（$2,000,000 傳聞與第四結局有關）","en":"Family Savings goal","when":"結局前","who":"—","miss":false,"status":"社群推測","src":[{"label":"NiaMeowDB","date":"2026-12-01","url":"https://meowdb.com/gta6/missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"zh":"破關後：Hamlet 的 Brian 車庫拿回 Jason 的 Ganado＋Brian 的 1922","en":"Brian's garage (post-game)","when":"片尾字幕之後","who":"皆可","miss":false,"status":"已確認","src":[{"label":"MetaForge","date":"2026-12-02","url":"https://metaforge.app/gta-6/gta-6-how-to-get-jasons-car-back"},{"label":"Gfinity Esports","date":"2026-12-01","url":"https://www.gfinityesports.com/article/gta-6-how-to-get-jasons-vapid-ganado-back-plus-brians-pistol-free-garage"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]}],"ponr":{"title":"保護性拘留（Protective Custody）／去見 Abe","trigger":"接受「去見 Abe（Meet Abe）」後直接打到結局","lose":["關係等級從這一刻起凍結（破關後不能再升降）"],"keep":["破關後會回到「去見 Abe」之前，兩個角色都能玩，可重打結局；作弊碼與 100% 清單解鎖"],"chain":"遊戲會在這一刻讀取關係等級、兩人的犯罪檔案、家庭儲蓄來決定結局，先另存一格。","status":"已確認","src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"PC Gamer","date":"2026-11-18（12/1 更新）","url":"https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/"}]},"checklist":[{"id":"c5-01","text":"付清 Abe 的 $150,000 帳單（結局會等這筆）","status":"已確認","deadline":"","src":[{"label":"NiaMeowDB","date":"2026-12-01","url":"https://meowdb.com/gta6/missables"}]},{"id":"c5-02","text":"把關係等級、兩人的犯罪檔案、家庭儲蓄調到你要的狀態（結局會讀取）","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"}]},{"id":"c5-03","text":"接「去見 Abe」前另存一格","status":"已確認","deadline":"","src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"}]}]}],"items":[{"type":"槍枝","zh":"Donnie 的 H&L .38 左輪","en":"Donnie's H&L .38","region":"keys","loc":"唐尼不在了任務中，Donnie 車子的後車廂","cond":"打完架、毀車之前打開後車廂","deadline":"第1章「唐尼不在了」任務中","miss":"會錯過","status":"已確認","chapter":1,"src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"CPD Moreland 850 霰彈槍","en":"CPD Moreland 850","region":"vice","loc":"Capri 警察秘密任務，警車後車廂右側","cond":"拿回裝備時一起拿","deadline":"第2章咖啡時間之後的秘密任務中","miss":"會錯過","status":"已確認","chapter":2,"src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"Monty 的 1922 手槍","en":"Monty's 1922","region":"vice","loc":"失落的環節任務，Monty 的攝影室地上（MetaForge 另寫在 Rialto Islands 民宅後院）","cond":"打昏 Monty 後回房間撿","deadline":"第3章「失落的環節」任務中","miss":"會錯過","status":"來源不一","chapter":3,"src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"Gil 的 Kalinga .50 手槍（＋$1,500）","en":"Gil's Kalinga .50","region":"vice","loc":"安全詞任務，Felipe 倉庫的練習保險箱","cond":"第一次就打開保險箱（先存檔）","deadline":"第3章「安全詞」任務中","miss":"會錯過","status":"已確認","chapter":3,"src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"Pete 的 KZ-59 步槍","en":"Pete's KZ-59","region":"vice","loc":"Sundown 私人機場 3 號機庫後辦公室桌上（紅門後），保險箱 3718","cond":"拿包裹離開前開門拿槍","deadline":"「最後一哩：傳承」任務中（章節來源不一：第3或第4章）","miss":"會錯過","status":"已確認","chapter":3,"src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"type":"槍枝","zh":"DWNPLY 的 K17 手槍","en":"DWNPLY's K17","region":"vice","loc":"頭牌演出任務，夜店休息室","cond":"處理完 DWNPLY 後選「留在夜店」","deadline":"第4章「頭牌演出」任務中","miss":"會錯過","status":"已確認","chapter":4,"src":[{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"type":"槍枝","zh":"Francisco 的 LMG 6 機槍","en":"Francisco's LMG 6","region":"vice","loc":"拿下 VCIA 任務中，Francisco 倒下處","cond":"打完 Francisco 幾秒內撿起","deadline":"第4章「拿下 VCIA」任務中","miss":"會錯過","status":"已確認","chapter":4,"src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"Raul 的 CQB 556 步槍","en":"Raul's CQB 556","region":"vice","loc":"日落任務中，Raul 遊艇的槍櫃","cond":"任務中 Jason 會自動拿走","deadline":"第4章「日落」任務","miss":"不會錯過","status":"已確認","chapter":4,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"拆箱 Comshot 12 霰彈槍","en":"Unpacked Comshot 12","region":"keys","loc":"Key Lento 西北岸一棟房子樓上主臥浴室門後，廚房流理台紙條有提示","cond":"無","deadline":"隨時（第1章就能拿，拿到永久保留）","miss":"不會錯過","status":"已確認","chapter":1,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"IGN","date":"2026-11-25","url":"https://www.ign.com/wikis/gta-6/Best_Free_Weapons_to_Find_Early"}]},{"type":"槍枝","zh":"殘酷獵人 SM-69 狙擊槍","en":"Cruel Huntsman's SM-69","region":"grass","loc":"Pelican Valley 沼澤獵人小屋的木棧道，旁邊有鱷魚屍體","cond":"無","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":1,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"IGN","date":"2026-11-25","url":"https://www.ign.com/wikis/gta-6/Best_Free_Weapons_to_Find_Early"}]},{"type":"槍枝","zh":"沼澤誘餌 Akulus 左輪","en":"Swamp Bait Akulus","region":"grass","loc":"Hamlet 西南方沼澤水邊小屋地上","cond":"無","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":1,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"IGN","date":"2026-11-25","url":"https://www.ign.com/wikis/gta-6/Best_Free_Weapons_to_Find_Early"}]},{"type":"槍枝","zh":"毒騾 KZ-59 步槍","en":"Drug Mule KZ-59","region":"keys","loc":"Riquezas Keys 北岸外海沉沒快艇下方（水面有漂浮毒品包）","cond":"需潛水","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":1,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"IGN","date":"2026-11-25","url":"https://www.ign.com/wikis/gta-6/Best_Free_Weapons_to_Find_Early"}]},{"type":"槍枝","zh":"陰謀論者 Type 9 衝鋒槍","en":"Conspiracist Type 9","region":"vice","loc":"Balsero 一間拖車屋內的地板暗門下軍火庫（Griffin 靶場西南）","cond":"無","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":1,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"IGN","date":"2026-11-25","url":"https://www.ign.com/wikis/gta-6/Best_Free_Weapons_to_Find_Early"}]},{"type":"槍枝","zh":"囚犯 Kalinga .50 手槍","en":"Convict Kalinga .50","region":"grass","loc":"雷奧尼達州立監獄附近坍塌的隧道","cond":"無","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":1,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"螃蟹屋 VF5 衝鋒槍","en":"Crabshack VF5","region":"grass","loc":"Pelican Valley 研究站的船屋，門密碼 0212","cond":"先打開變電箱（巴哈攻略）","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":1,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"巴哈姆特哈啦區","date":"2026-11-20","url":"https://forum.gamer.com.tw/C.php?bsn=4737&snA=117988"}]},{"type":"槍枝","zh":"夢魘 KZ-59 步槍","en":"Nightmare KZ-59","region":"north","loc":"Rodgers Ranch 靶場","cond":"所有靶場拿金牌後，花 $2,630 購買","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"毛毛 DW-9 衝鋒槍","en":"Furry DW-9","region":"vice","loc":"夜間 Fleeca Field 附近被警察包圍的狐狸裝扮者","cond":"在警察開槍前帶他逃到藏身處","deadline":"一次性夜間遭遇（ConquestCapped 列為只在某段劇情出現）","miss":"可能會錯過","status":"社群推測","chapter":null,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"type":"彩蛋／隱藏","zh":"總統地堡謎題（起點）","en":"President Russo's Bunkers","region":"vice","loc":"罪惡城市中心公園 Joe S Russo 紀念牆旁大喊的男人 → Little Cuba 他的公寓","cond":"跟他說話選「What really happened?」→「Russo?」","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"GTA Boss","date":"2026-11-27","url":"https://www.gtaboss.gg/gta-6/guides/gta-6-secret-bunker"},{"label":"Game Rant","date":"2026-11-21","url":"https://gamerant.com/gta-6-president-bunker-location-all-codes/"},{"label":"巴哈姆特哈啦區","date":"2026-11-27","url":"https://forum.gamer.com.tw/C.php?bsn=4737&snA=118366"}]},{"type":"槍枝","zh":"Russo 的 1922 手槍","en":"Russo's 1922","region":"ne","loc":"Sharktooth Island 地堡：門密碼 010317，保險箱 2975","cond":"完成地堡謎題前半","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"GTA Boss","date":"2026-11-27","url":"https://www.gtaboss.gg/gta-6/guides/gta-6-secret-bunker"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"槍枝","zh":"冷戰 556 步槍","en":"Cold War 556","region":"keys","loc":"Tola Bay 松林（Big Pine 西邊）樹上鍵盤 085355 → IAA 黑站車庫旁暗室","cond":"完成地堡謎題後半","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"GTA Boss","date":"2026-11-27","url":"https://www.gtaboss.gg/gta-6/guides/gta-6-secret-bunker"},{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"車輛","zh":"坦克（IAA 黑站）","en":"Tank (IAA Black Site)","region":"keys","loc":"IAA 黑站的車庫","cond":"完成地堡謎題；同時獲得永久 Focus 提升","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"GTA Boss","date":"2026-11-27","url":"https://www.gtaboss.gg/gta-6/guides/gta-6-secret-bunker"},{"label":"YouTube · GTA 6: PRESIDENT RUSSO'S SECRET BUNKER! ","date":"2026-11-23","url":"https://www.youtube.com/watch?v=WFFFDIuUVPw"}]},{"type":"槍枝","zh":"洗腦者 1922 手槍","en":"Brainwasher 1922","region":"keys","loc":"IAA 黑站內，完成 Project Rumba 洗腦程式後在電視旁","cond":"完成 Project Rumba","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"}]},{"type":"車輛","zh":"Vanessa 的 Growler＋Del Rio 大道車庫","en":"Vanessa's Growler","region":"vice","loc":"La Perle 的 Del Rio 大道車庫（密碼 92665，來自 Bayside 公寓筆電）","cond":"解開公寓筆電謎題；可賣 $20,500，登記 $29,450","deadline":"第3章，搬離公寓（第4章海洋灘）之前","miss":"會錯過","status":"已確認","chapter":3,"src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"type":"車輛","zh":"Felipe 的 Declasse '80 Impaler","en":"Felipe's Declasse '80 Impaler","region":"vice","loc":"「Felipe 的禮物」目標地點","cond":"卡特爾劫案沒有完美撤離 → 壞司機！選 Tap to Reveal 並放過 Felipe","deadline":"第4章權力遊戲之前","miss":"會錯過","status":"已確認","chapter":4,"src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"type":"車輛","zh":"Vapid '32 Hustler 熱狗車","en":"Vapid '32 Hustler","region":"vice","loc":"Halifax 支線的結局（附現金、珠寶）","cond":"來路不明第一次就給雕像、持續打給 Halifax 並相信他","deadline":"第3章（劫案前）","miss":"會錯過","status":"已確認","chapter":3,"src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"}]},{"type":"車輛","zh":"Jason 的 '70 Ganado","en":"Jason's '70 Ganado","region":"grass","loc":"Hamlet 東區 Big Shots 槍店旁、McClane 招牌後巷的 Brian 車庫","cond":"破關後才開；同時免費得到 McClane 車庫與 Brian 的 1922 手槍","deadline":"破關後隨時","miss":"不會錯過","status":"已確認","chapter":5,"src":[{"label":"MetaForge","date":"2026-12-02","url":"https://metaforge.app/gta-6/gta-6-how-to-get-jasons-car-back"},{"label":"Gfinity Esports","date":"2026-12-01","url":"https://www.gfinityesports.com/article/gta-6-how-to-get-jasons-vapid-ganado-back-plus-brians-pistol-free-garage"},{"label":"YouTube · GTA 6 How to Get Jason's Original Car Ba","date":"查閱 2026-12-05","url":"https://www.youtube.com/watch?v=Yolu8kwNbGg"}]},{"type":"車輛","zh":"複製鑰匙器＋蘭迪願望清單","en":"Key Cloner / Randy's Wish List","region":"vice","loc":"罪惡城，蘭迪（Randy）處","cond":"偷第一台 Granforma Zorrusso 後拿到複製鑰匙器；清單台數：IGN 20 台、GameSpot 22 台（來源不一）","deadline":"第3章起，不會過期","miss":"不會錯過","status":"已確認","chapter":3,"src":[{"label":"IGN","date":"2026-11-22","url":"https://www.ign.com/wikis/gta-6/Randy%27s_Wish_List_-_All_Randy%27s_Car_Locations"},{"label":"PowerPyx","date":"2026-11-25","url":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"label":"Duuro Plays","date":"2026-11-30","url":"https://duuro.net/blog/gta-6-randys-wish-list"},{"label":"YouTube · GTA 6: CLONIN' KEYS, MAKIN' GS Mission G","date":"查閱 2026-12-05","url":"https://www.youtube.com/watch?v=8k5izvtLkqI"}]},{"type":"車輛","zh":"Bravado Gauntlet Hellfire","en":"Bravado Gauntlet Hellfire","region":"grass","loc":"Hamlet、Boone Speedway 東邊 Galerina 街的 M7 廢車場","cond":"需要複製鑰匙器；屬蘭迪清單","deadline":"第3章拿到複製鑰匙器後","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"},{"label":"IGN","date":"2026-11-22","url":"https://www.ign.com/wikis/gta-6/Randy%27s_Wish_List_-_All_Randy%27s_Car_Locations"}]},{"type":"車輛","zh":"Pegassi '96 Infernus「金鏈」","en":"Pegassi Infernus Gold Rope","region":"north","loc":"Ambrosia 一間開著的車庫","cond":"需要複製鑰匙器；有追蹤器","deadline":"第3章拿到複製鑰匙器後","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"},{"label":"IGN","date":"2026-11-25（12/1 更新）","url":"https://www.ign.com/wikis/gta-6/Standout_Vehicles"}]},{"type":"車輛","zh":"Progen Purple Drank Emerus 超跑","en":"Progen Purple Drank Emerus","region":"vice","loc":"Waxman Island 的 Chatfield 倉儲物流（Pay 'N' Spray 旁）","cond":"打倒守衛、按保全室按鈕","deadline":"不明（查不到最晚時機）","miss":"查不到","status":"已確認","chapter":null,"src":[{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"}]},{"type":"車輛","zh":"Truffade Thrax（豪宅 Thrax）","en":"Truffade Andrew Node's Thrax","region":"vice","loc":"Starfish Island 豪宅車庫","cond":"屬蘭迪任務「Mansion Thrax」；有影片說任何章節可拿、無追蹤器","deadline":"—","miss":"不會錯過","status":"社群推測","chapter":null,"src":[{"label":"NiaMeowDB","date":"2026-12-02","url":"https://meowdb.com/gta6/rare-cars"},{"label":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"},{"label":"YouTube · How to Get the MOST EXPENSIVE Car in GTA","date":"約 2026-11-24","url":"https://www.youtube.com/watch?v=-mzJSlSHK-A"}]},{"type":"車輛","zh":"黃色 Scoop 貨櫃祕密車","en":"Scoop container vehicles","region":"vice","loc":"Port Vice City 貨櫃場的黃色 Scoop 貨櫃","cond":"爬貨櫃堆（有警衛）；台數各家說 5／9／17 台不等","deadline":"—","miss":"查不到","status":"社群推測","chapter":null,"src":[{"label":"NiaMeowDB","date":"2026-12-02","url":"https://meowdb.com/gta6/rare-cars"},{"label":"YouTube · GTA 6 – 17 SECRET Cars Hidden in SCOOP C","date":"約 2026-12-03","url":"https://www.youtube.com/watch?v=0XJyw-1TFLw"}]},{"type":"車輛","zh":"突出載具（共 281 台）","en":"Standout Vehicles","region":"all","loc":"固定地點，全地圖","cond":"找齊計入白金與 100%","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"IGN","date":"2026-11-25（12/1 更新）","url":"https://www.ign.com/wikis/gta-6/Standout_Vehicles"},{"label":"AlcastHQ","date":"2026-12-04","url":"https://alcasthq.com/gta-6-standout-vehicles/"},{"label":"Game8","date":"2026-11-19","url":"https://game8.co/games/GTA-6/archives/638607"}]},{"type":"車輛","zh":"'67 Vapid Dominator Buggy（終極版）","en":"'67 Vapid Dominator Buggy","region":"west","loc":"Thrillbilly 泥巴俱樂部","cond":"終極版限定；Wyman 介紹後完成一場泥地賽","deadline":"第2章起","miss":"不會錯過","status":"已確認","chapter":2,"src":[{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"},{"label":"搜狐","date":"2026-11-29","url":"https://www.sohu.com/a/1107865010_122969565"}]},{"type":"車輛","zh":"'95 Grotti Cheetah（終極版）","en":"'95 Grotti Cheetah","region":"vice","loc":"罪惡城 Pegassi Residences 地下車庫","cond":"終極版限定","deadline":"第5章","miss":"不會錯過","status":"已確認","chapter":5,"src":[{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"},{"label":"搜狐","date":"2026-11-29","url":"https://www.sohu.com/a/1107865010_122969565"}]},{"type":"車輛","zh":"'55 Vapid Stanier（復古罪惡城包）","en":"'55 Vapid Stanier","region":"vice","loc":"—","cond":"11/20 前數位預購或實體首批附贈","deadline":"第3章解鎖","miss":"不會錯過","status":"已確認","chapter":3,"src":[{"label":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/"}]},{"type":"道具／服裝","zh":"Tomas 項鍊","en":"Tomas necklace","region":"keys","loc":"Key Lento 西南的 The Siren's Chest","cond":"$475","deadline":"第1章回家之前","miss":"會錯過","status":"已確認","chapter":1,"src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"type":"道具／服裝","zh":"Lucia 的設計師太陽眼鏡","en":"Lucia's sunglasses","region":"keys","loc":"放風日任務，遊艇中層樓梯旁的情侶","cond":"跟他們說話","deadline":"第1章「放風日」任務中","miss":"會錯過","status":"已確認","chapter":1,"src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"type":"道具／服裝","zh":"Donnie 的飛行員墨鏡","en":"Donnie's Aviator Sunglasses","region":"keys","loc":"唐尼不在了任務，拖車廁所架上","cond":"之後去衣櫃登記","deadline":"第1章「唐尼不在了」任務中","miss":"會錯過","status":"已確認","chapter":1,"src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"type":"道具／服裝","zh":"Andy 的「Don't Trip」外套","en":"Andy's jacket","region":"keys","loc":"甜蜜的家任務","cond":"打給 Lucia 來接，且走到她車子前沒被發現","deadline":"第1章「甜蜜的家」任務中","miss":"會錯過","status":"已確認","chapter":1,"src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"type":"道具／服裝","zh":"Rusty Anchor T 恤與帽子","en":"Rusty Anchor T-Shirt and Cap","region":"keys","loc":"Rusty Anchor 酒吧","cond":"完成「敲鐘！」才會在酒吧販售","deadline":"第1章沼澤之亂期間","miss":"會錯過","status":"已確認","chapter":1,"src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"type":"道具／服裝","zh":"Crowex Octane「Bobby Ambrose」名錶","en":"Crowex Octane 'Bobby Ambrose'","region":"vice","loc":"來路不明任務，Benedict Halifax","cond":"第一次就答應給雕像","deadline":"第3章「來路不明」任務中","miss":"會錯過","status":"已確認","chapter":3,"src":[{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables"},{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"}]},{"type":"道具／服裝","zh":"Nola 免費服裝（二選一）","en":"Nola Relaxed / Refined Attire","region":"vice","loc":"盯好它任務","cond":"只能選一套","deadline":"第4章「盯好它」任務中","miss":"會錯過","status":"已確認","chapter":4,"src":[{"label":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables"}]},{"type":"道具／服裝","zh":"Macizo 雪茄（Focus 加成）","en":"Macizo cigars","region":"keys","loc":"修水管任務後 Mandy 丟在地上的盒子","cond":"撿起來","deadline":"第1章觀光陷阱之前","miss":"會錯過","status":"已確認","chapter":1,"src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables"}]},{"type":"收集品","zh":"收藏卡、書、雜誌","en":"Collectible cards / books / magazines","region":"all","loc":"各據點與全地圖","cond":"據點裡的每一張卡、每一本書，別處都有副本","deadline":"隨時","miss":"不會錯過","status":"已確認","chapter":null,"src":[{"label":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/"},{"label":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_2_Missables"}]},{"type":"收集品","zh":"獨特武器全收集（約 130 把）","en":"Unique weapon variants","region":"all","loc":"全地圖、幫派據點、商店、任務","cond":"撿到就進收藏，兩人共用；掉了可去 Ammu-Nation 武器櫃拿回","deadline":"隨時（任務限定的除外）","miss":"部分會錯過","status":"已確認","chapter":null,"src":[{"label":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations"},{"label":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/Unique_Weapon_Variants"},{"label":"Reddit r/GTA6","date":"查閱 2026-12-05","url":"https://www.reddit.com/r/GTA6/comments/1y63ol4/can_you_lose_a_unique_weapon_once_its_in_your_gun/"}]}],"regions":[{"id":"keys","zh":"雷奧尼達群島／基蘭多","en":"Leonida Keys / Key Lento","x":250,"y":560},{"id":"grass","zh":"草河沼澤／哈姆雷特","en":"Grassrivers / Hamlet","x":300,"y":430},{"id":"vice","zh":"罪惡城","en":"Vice City","x":430,"y":360},{"id":"west","zh":"蓋爾霍恩港","en":"Port Gellhorn","x":110,"y":150},{"id":"north","zh":"安布羅西亞（北部內陸）","en":"Ambrosia","x":280,"y":200},{"id":"ne","zh":"鯊齒島（東北）","en":"Sharktooth Island","x":450,"y":110}],"sources":{"A":{"name":"任務順序（主線與各章支線）","list":[{"key":"pcg","title":"GTA 6 mission list: All chapters and missions","site":"PC Gamer","date":"2026-11-18（12/1 更新）","url":"https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/","yt":false},{"key":"gr_list","title":"All GTA 6 missions and chapters","site":"GamesRadar+","date":"2026-11-19","url":"https://www.gamesradar.com/games/grand-theft-auto/gta-6-mission-list/","yt":false},{"key":"gtab_m","title":"GTA 6 Missions List: Story Mode Guide & Walkthrough","site":"GTABase","date":"2026-12-03","url":"https://www.gtabase.com/gta-6/missions/","yt":false},{"key":"litop_m","title":"All 93 GTA 6 Missions: Full List by Chapter","site":"Leonida Desk (litop)","date":"2026-11-19","url":"https://www.litop.org/guides/mission-list.html","yt":false},{"key":"litop_g","title":"GTA 6 Guides: Every Walkthrough, Checklist and Data Page","site":"Leonida Desk (litop)","date":"2026-11-19","url":"https://www.litop.org/guides/","yt":false},{"key":"opgg","title":"GTA 6 任務列表與任務順序：共5章、91個主線任務","site":"OP.GG（繁中）","date":"查閱 2026-12-05","url":"https://op.gg/zh-tw/gta6/missions","yt":false},{"key":"gamersky_m","title":"《GTA6》全任务流程图文攻略 含可选、支线任务解析","site":"游民星空","date":"2026-11-19","url":"https://www.gamersky.com/tools/guide-map/roadbooks/55","yt":false},{"key":"eurode","title":"GTA 6: Alle 93 Missionen aus den 5 Kapiteln auf einen Blick","site":"Eurogamer.de","date":"2026-11-20","url":"https://www.eurogamer.de/gta-6-wie-viele-kapitel-hauptmissionen","yt":false},{"key":"tlp","title":"20 Best GTA 6 Missions, Ranked","site":"That Love Podcast","date":"2026-11-19","url":"https://www.thatlovepodcast.com/post/best-gta-6-missions-ranked-worst-to-best/","yt":false},{"key":"gtgg","title":"GTA 6 Walkthrough: Chapter List and Story Mode Guide","site":"grandtheft.gg","date":"2026-11-17","url":"https://grandtheft.gg/gta-6-walkthrough/","yt":false},{"key":"ign_wt","title":"Walkthrough - GTA 6 Guide","site":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/Walkthrough","yt":false},{"key":"ign_c1","title":"Chapter 1 Walkthrough and Guide","site":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/Chapter_1_Walkthrough_and_Guide","yt":false},{"key":"ign_c2","title":"Chapter 2 Walkthrough and Guide","site":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/Chapter_2_Walkthrough_and_Guide","yt":false},{"key":"ign_c3","title":"Chapter 3 Walkthrough and Guide","site":"IGN","date":"2026-11-22","url":"https://www.ign.com/wikis/gta-6/Chapter_3_Walkthrough_and_Guide","yt":false},{"key":"ign_c4","title":"Chapter 4 Walkthrough and Guide","site":"IGN","date":"2026-11-25","url":"https://www.ign.com/wikis/gta-6/Chapter_4_Walkthrough_and_Guide","yt":false},{"key":"ign_c5","title":"Chapter 5 Walkthrough and Guide","site":"IGN","date":"2026-11-27","url":"https://www.ign.com/wikis/gta-6/Chapter_5_Walkthrough_and_Guide","yt":false},{"key":"ppx_sf","title":"GTA 6 All Strangers & Freaks Side Missions","site":"PowerPyx","date":"2026-11-18","url":"https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/","yt":false},{"key":"gtab_sf","title":"GTA 6 Strangers & Freaks and Side Missions List","site":"GTABase","date":"2026-12-01","url":"https://www.gtabase.com/gta-6/strangers-missions/","yt":false},{"key":"duuro_side","title":"GTA 6 Side Missions: Every Side Quest by Chapter","site":"Duuro Plays","date":"2026-12-04","url":"https://duuro.net/blog/gta-6-side-missions","yt":false},{"key":"gmtreks","title":"All 91 Missions in GTA 6: Story Mission List in Chapter Order","site":"gmtreks","date":"2026-11-18","url":"https://gmtreks.com/gta6/page/01M7QSGT3QP6VF7KRTAP9HRZ1W","yt":false},{"key":"clarin","title":"All GTA 6 missions: Story guide, chapter list","site":"Clarín","date":"2026-11-18","url":"https://www.clarin.com/us-news/all-gta-6-missions-story-guide-chapter-list-and-complete-walkthrough_0_38Dz0A4hTR.html","yt":false},{"key":"hk01_m","title":"GTA 6主線爆機流程攻略｜全5大章節故事大綱及任務列表","site":"香港01","date":"2026-12-01","url":"https://www.hk01.com/%E6%95%B8%E7%A2%BC%E7%94%9F%E6%B4%BB/60414868/","yt":false},{"key":"4gamers","title":"《GTA6》序章、第一章主線全導覽","site":"4Gamers","date":"2026-11-20","url":"https://www.4gamers.com.tw/news/detail/83427/gta6-chapter-1-just-like-paradise-walkthrough","yt":false},{"key":"gtaboom_s","title":"GTA 6 Story Mode Guide: Missions and Walkthroughs","site":"GTABoom","date":"2026-11-18","url":"https://www.gtaboom.com/gta-6-story-mode-guide-ba58","yt":false},{"key":"metaforge_c2","title":"GTA 6 Chapter 2 Missables, Point of No Return and Everything to Do","site":"MetaForge","date":"2026-11-22","url":"https://metaforge.app/gta-6/gta-6-chapter-2-missables-point-of-no-return","yt":false},{"key":"yt:dTXD4m4qomY","title":"GTA 6 Chapter 1 COMPLETE WALKTHROUGH (All Missions & Missables)","site":"YouTube · Jay Dunna","date":"約 2026-11-22","url":"https://www.youtube.com/watch?v=dTXD4m4qomY","yt":true},{"key":"yt:VitS3_-HmBQ","title":"GTA 6 - Chapter 1 - All Optional Missions (Missable) [PS5 4K]","site":"YouTube · GTA Series Videos","date":"約 2026-11-22","url":"https://www.youtube.com/watch?v=VitS3_-HmBQ","yt":true},{"key":"yt:23draJYmBzI","title":"GTA 6 - WARNING: Do This Before Finishing Chapter 4 - Best Missable DRAGON Car & Secret Missions!","site":"YouTube · RageGamingVideos","date":"約 2026-11-30","url":"https://www.youtube.com/watch?v=23draJYmBzI","yt":true},{"key":"yt:2yCbWGdjDQA","title":"Don't Finish Chapter 1 in GTA 6 Until You Do These 16 Things","site":"YouTube · Weeknight Wanted","date":"約 2026-11-30","url":"https://www.youtube.com/watch?v=2yCbWGdjDQA","yt":true},{"key":"yt:mBMBDMiTdz0","title":"[All] Halifax/Statue Best Decisions | GTA 6 Guide","site":"YouTube · TroubleChute Basics","date":"約 2026-11-30","url":"https://www.youtube.com/watch?v=mBMBDMiTdz0","yt":true},{"key":"yt:uIHxgm7RF1s","title":"DON'T Finish Chapter 4 in GTA 6 Until You Do THIS!","site":"YouTube · ABTW","date":"約 2026-11-30","url":"https://www.youtube.com/watch?v=uIHxgm7RF1s","yt":true},{"key":"yt:V8Fft1g1KD4","title":"GTA 6 Chapter 4 100% GUIDE (All Missions & Missables)","site":"YouTube · Jay Dunna","date":"約 2026-12-05","url":"https://www.youtube.com/watch?v=V8Fft1g1KD4","yt":true},{"key":"yt:r4Pd9kLXpV4","title":"GTA 6: Don’t Finish Chapter 2 Without Watching THIS Video","site":"YouTube · Legacy Gaming","date":"約 2026-11-29","url":"https://www.youtube.com/watch?v=r4Pd9kLXpV4","yt":true},{"key":"yt:HKvWN48ln8A","title":"GTA 6 Mission #15 - Clear Skies (Chapter 1) [Full Walkthrough - PS5 4K]","site":"YouTube · GTA Series Videos","date":"約 2026-11-21","url":"https://www.youtube.com/watch?v=HKvWN48ln8A","yt":true},{"key":"yt:oRObswqO9ko","title":"Do This Before GTA 6 Chapter 4 FREEZES Your Money","site":"YouTube · Daylight Heist","date":"約 2026-11-27","url":"https://www.youtube.com/watch?v=oRObswqO9ko","yt":true},{"key":"yt:ebc1n45Em3Y","title":"GTA 6 - All 39 Illegal Operations locations (100% Completion) | GANG OPERATIONS CLEARED","site":"YouTube · GuidingLight","date":"約 2026-11-27","url":"https://www.youtube.com/watch?v=ebc1n45Em3Y","yt":true},{"key":"yt:8XzmiCKzH2U","title":"DON'T Finish Chapter 3 in GTA 6 Until You Do These Things","site":"YouTube · SubscribeForTacos","date":"約 2026-12-04","url":"https://www.youtube.com/watch?v=8XzmiCKzH2U","yt":true},{"key":"yt:2ZB492-zVWA","title":"GTA 6: Get These Things in Chapter 3 for an UNFAIR Advantage...","site":"YouTube · Hazard","date":"約 2026-12-02","url":"https://www.youtube.com/watch?v=2ZB492-zVWA","yt":true},{"key":"yt:MfcSb8pM4oQ","title":"GTA 6 Chapter 3 100% GUIDE (All Missions & Missables)","site":"YouTube · Jay Dunna","date":"約 2026-11-28","url":"https://www.youtube.com/watch?v=MfcSb8pM4oQ","yt":true},{"key":"yt:XnE5QzxPlkQ","title":"GTA 6 - 11 Missable Items, Weapons, Quests & Cars You NEED to Get! (Chapters 1-3)","site":"YouTube · Arekkz Gaming","date":"約 2026-11-27","url":"https://www.youtube.com/watch?v=XnE5QzxPlkQ","yt":true},{"key":"yt:KsNoKqQgBtk","title":"GTA 6: Full Platinum Guide – All 55 Trophies (Watch Before You Play)","site":"YouTube · Mubzi Plays","date":"約 2026-11-26","url":"https://www.youtube.com/watch?v=KsNoKqQgBtk","yt":true},{"key":"yt:OFC1ZVSjB3o","title":"GTA 6 ULTIMATE Beginner's Guide! 25+ Tips & Tricks You NEED to Know","site":"YouTube · Arekkz Gaming","date":"約 2026-11-22","url":"https://www.youtube.com/watch?v=OFC1ZVSjB3o","yt":true},{"key":"yt:Pg_koW8jmdw","title":"GTA 6 - How to Get a Perfect Cartel Heist in Chapter 3 (Good Ending / +$50,000)","site":"YouTube · Maka91Productions","date":"約 2026-11-30","url":"https://www.youtube.com/watch?v=Pg_koW8jmdw","yt":true},{"key":"yt:BWUjs-FxGIU","title":"DON'T Finish Chapter 3 in GTA 6 Until You Do THIS!","site":"YouTube · ABTW","date":"約 2026-11-26","url":"https://www.youtube.com/watch?v=BWUjs-FxGIU","yt":true},{"key":"yt:hq_uJR6k5wI","title":"25 Things You MUST Do Before Leaving Chapter 3 in GTA 6!","site":"YouTube · HamVI","date":"約 2026-12-01","url":"https://www.youtube.com/watch?v=hq_uJR6k5wI","yt":true},{"key":"yt:A6S_shorzWg","title":"GTA6第一章必做支线任务攻略","site":"YouTube","date":"2026-12-04","url":"https://www.youtube.com/watch?v=A6S_shorzWg","yt":true},{"key":"yt:gONsPO2L8Jc","title":"GTA6第二章全支线与退房前必做攻略","site":"YouTube","date":"查閱 2026-12-05","url":"https://www.youtube.com/watch?v=gONsPO2L8Jc","yt":true},{"key":"yt:UotVut-NAK4","title":"GTA6第三章全支线与大劫案前必做攻略","site":"YouTube","date":"2026-12-04","url":"https://www.youtube.com/watch?v=UotVut-NAK4","yt":true},{"key":"yt:8u-T2iWnp58","title":"GTA6第四章全支线与撞南墙前必做攻略","site":"YouTube","date":"2026-12-04","url":"https://www.youtube.com/watch?v=8u-T2iWnp58","yt":true},{"key":"yt:ypMdxRuHxKI","title":"GTA6第五章终局必做与全结局攻略","site":"YouTube","date":"2026-12-05","url":"https://www.youtube.com/watch?v=ypMdxRuHxKI","yt":true}]},"B":{"name":"不可逆點與會錯過的內容","list":[{"key":"game8_m","title":"Missables and Points of No Return","site":"Game8","date":"2026-11-18（12/2 更新）","url":"https://game8.co/games/GTA-6/archives/638531","yt":false},{"key":"ign_m1","title":"All Chapter 1 Missables","site":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/All_Chapter_1_Missables","yt":false},{"key":"ign_m2","title":"All Chapter 2 Missables","site":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_2_Missables","yt":false},{"key":"ign_m3","title":"All Chapter 3 Missables","site":"IGN","date":"2026-11-30","url":"https://www.ign.com/wikis/gta-6/All_Chapter_3_Missables","yt":false},{"key":"ign_m4","title":"All Chapter 4 Missables","site":"IGN","date":"2026-12-02","url":"https://www.ign.com/wikis/gta-6/All_Chapter_4_Missables","yt":false},{"key":"cq","title":"GTA 6 — Chapter Locks: Missables & Points of No Return Guide","site":"ConquestCapped","date":"2026-12-03","url":"https://conquestcapped.com/guides/gta-6/missables/","yt":false},{"key":"gamerant_m","title":"All GTA 6 Points of No Return and Missables","site":"Game Rant","date":"2026-11-28","url":"https://gamerant.com/gta-6-missables-points-of-no-return-grand-theft-auto-6/","yt":false},{"key":"dualshockers","title":"GTA 6: All Points of No Return","site":"DualShockers","date":"2026-12-01","url":"https://www.dualshockers.com/gta-6-points-of-no-return/","yt":false},{"key":"meowdb_m","title":"GTA 6 Missables: Do This Before Each Chapter Ends","site":"NiaMeowDB","date":"2026-12-01","url":"https://meowdb.com/gta6/missables","yt":false},{"key":"comicbook","title":"GTA 6 Every Major Missable Mission & Reward in Each Chapter","site":"ComicBook.com","date":"2026-11-26","url":"https://comicbook.com/gaming/feature/gta-6-every-major-missable-mission-reward-in-each-chapter-of-the-game/","yt":false},{"key":"u7buy","title":"GTA 6 All Missable Content","site":"U7BUY","date":"2026-12-02","url":"https://www.u7buy.com/blog/gta-6-all-missable-content/","yt":false},{"key":"vice","title":"How Long Is Chapter 3 in GTA 6? All Missables and Mission List","site":"VICE","date":"2026-11-23","url":"https://www.vice.com/en/article/gta-6-chapter-3-length-missions-missables/","yt":false},{"key":"sr_c2","title":"GTA 6: All Missables In Chapter 2","site":"Screen Rant","date":"2026-11-30","url":"https://screenrant.com/gta-6-missable-collectibles-quests-items-chapter-2/","yt":false},{"key":"beebom_c2","title":"GTA 6 Chapter 2 Missables and Items to Get Before It Ends","site":"Beebom","date":"2026-11-23","url":"https://beebom.com/gta-6-chapter-2-missables-items/","yt":false},{"key":"sr_c1","title":"GTA 6: All Missables In Chapter 1","site":"Screen Rant","date":"2026-11-26","url":"https://screenrant.com/gta-6-chapter-1-missable-collectibles-quests-interactions/","yt":false},{"key":"metaforge_c1","title":"GTA 6 Missables: Chapter 1 Point of No Return and What You Lose","site":"MetaForge","date":"2026-11-20","url":"https://metaforge.app/gta-6/gta-6-chapter-1-missables-point-of-no-return","yt":false},{"key":"litop_mc","title":"GTA 6 Missable Content: Points of No Return List","site":"Leonida Desk (litop)","date":"2026-11-19","url":"https://www.litop.org/guides/missable-content.html","yt":false},{"key":"etalon","title":"GTA 6 Missables Checklist: What to Finish in Each Chapter","site":"EtalonGame","date":"2026-11-30","url":"https://etalongame.com/en/gta-6-missable-checklist/","yt":false},{"key":"xboxhub","title":"GTA 6 Missable Missions: What to Finish Now and What Can Wait","site":"TheXboxHub","date":"2026-11-25","url":"https://www.thexboxhub.com/gta-6-missable-missions-what-to-finish-now-and-what-can-wait/","yt":false},{"key":"duuro_m","title":"GTA 6 Missables and the Chapter 1 Point of No Return","site":"Duuro Plays","date":"2026-11-20","url":"https://duuro.net/blog/gta-6-missables","yt":false},{"key":"outputlag_m","title":"GTA 6 Missables: What You Lose After Chapter 1","site":"Output Lag","date":"2026-11-19","url":"https://outputlag.com/guides/gta-6-missables/","yt":false},{"key":"gamerch_m","title":"【GTA6】無法挽回的要素一覽｜限時任務與限定道具","site":"Gamerch（繁中）","date":"2026-11-19","url":"https://gamerch.com/gta6/1034369?hl=zh-TW","yt":false},{"key":"zol","title":"GTA6全要素收集指南：章节绑定隐藏任务、专属武器与不可逆奖励","site":"中關村在線","date":"2026-11-26","url":"https://game.zol.com.cn/1276/12768032.html","yt":false},{"key":"beebom_c1","title":"All Missable Things to Do Before GTA 6 Chapter 1 Ends","site":"Beebom","date":"2026-11-20","url":"https://beebom.com/gta-6-chapter-1-missable-items-activities/","yt":false},{"key":"baha_117996","title":"【心得】GTA6第一章結束前建議事項","site":"巴哈姆特哈啦區","date":"2026-11-20","url":"https://forum.gamer.com.tw/C.php?bsn=4737&snA=117996","yt":false},{"key":"gamerch_save","title":"【GTA6】存檔方式（15 手動欄＋1 自動）","site":"Gamerch（繁中）","date":"2026-11-19","url":"https://gamerch.com/gta6/1034448?hl=zh-TW","yt":false},{"key":"reddit_m","title":"All Missables and Points of No Return - GTA 6","site":"Reddit r/grandtheftauto","date":"查閱 2026-12-05","url":"https://www.reddit.com/r/grandtheftauto/comments/1y6ry6u/all_missables_and_points_of_no_return_gta_6/","yt":false},{"key":"reddit_med","title":"The first meditation is very missable (or not?)","site":"Reddit r/Trophies","date":"查閱 2026-12-05","url":"https://www.reddit.com/r/Trophies/comments/1y13v8v/gta6_the_first_mediation_is_very_missable_or/","yt":false},{"key":"x_rts","title":"每章不可逆點整理（稱會失去關係等級，與他站衝突）","site":"X @RoundtableSpace","date":"2026-11-28","url":"https://x.com/RoundtableSpace/status/2126598218536620306","yt":false},{"key":"rockstar_tu","title":"GTAVI Title Update 930.087.001 Notes","site":"Rockstar Support（官方）","date":"2026-11-30","url":"https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s","yt":false},{"key":"rockstar_out","title":"Grand Theft Auto VI — Out Now","site":"Rockstar Games（官方）","date":"2026-11-19","url":"https://www.rockstargames.com/VI/out-now","yt":false},{"key":"yt:5DetnMAx76c","title":"Every Missable in GTA 6 & Every Point of No Return (No Mission Replay!)","site":"YouTube · GTA 6 Central","date":"約 2026-12-04","url":"https://www.youtube.com/watch?v=5DetnMAx76c","yt":true},{"key":"yt:YCoQiNnAN1U","title":"GTA 6 All Missables And Points Of No Return – Complete Chapter-Wise Guide To Missable Content","site":"YouTube · The Man Cave Channel: Cars","date":"約 2026-12-03","url":"https://www.youtube.com/watch?v=YCoQiNnAN1U","yt":true},{"key":"yt:V8Fft1g1KD4","title":"GTA 6 Chapter 4 100% GUIDE (All Missions & Missables)","site":"YouTube · Jay Dunna","date":"約 2026-12-05","url":"https://www.youtube.com/watch?v=V8Fft1g1KD4","yt":true},{"key":"yt:JLUCjWcq9lI","title":"GTA 6 Missables Checklist: Points of No Return (Every Chapter)","site":"YouTube · Guide To Leonida","date":"約 2026-12-03","url":"https://www.youtube.com/watch?v=JLUCjWcq9lI","yt":true},{"key":"yt:Rg_J06geE4M","title":"All Missables and Points of No Return in GTA 6","site":"YouTube · Game Time America","date":"約 2026-11-29","url":"https://www.youtube.com/watch?v=Rg_J06geE4M","yt":true},{"key":"yt:6OIxdWeuk0k","title":"Don't Miss These in GTA 6: Every Missable + Point of No Return, Chapter by Chapter","site":"YouTube · Leonida Daily","date":"約 2026-12-02","url":"https://www.youtube.com/watch?v=6OIxdWeuk0k","yt":true},{"key":"yt:dTXD4m4qomY","title":"GTA 6 Chapter 1 COMPLETE WALKTHROUGH (All Missions & Missables)","site":"YouTube · Jay Dunna","date":"約 2026-11-22","url":"https://www.youtube.com/watch?v=dTXD4m4qomY","yt":true},{"key":"yt:jV02vGr-BII","title":"GTA 6: Don't Finish Chapter 3 YET! (20 Tips, Missables & Exotic Cars)","site":"YouTube · KultZ","date":"約 2026-11-28","url":"https://www.youtube.com/watch?v=jV02vGr-BII","yt":true},{"key":"yt:MfcSb8pM4oQ","title":"GTA 6 Chapter 3 100% GUIDE (All Missions & Missables)","site":"YouTube · Jay Dunna","date":"約 2026-11-28","url":"https://www.youtube.com/watch?v=MfcSb8pM4oQ","yt":true},{"key":"yt:jl2e7a-6iWo","title":"Every Point of No Return in GTA 6 (Chapters 1-4)","site":"YouTube · Getaway Goblin","date":"約 2026-11-22","url":"https://www.youtube.com/watch?v=jl2e7a-6iWo","yt":true},{"key":"yt:vnRKCWObISQ","title":"Don't Finish Chapter 4 In GTA 6 Until You Do This (Missables)","site":"YouTube · ZoneX","date":"約 2026-11-26","url":"https://www.youtube.com/watch?v=vnRKCWObISQ","yt":true},{"key":"yt:ojWu3thlzkc","title":"GTA 6: Don't Start Tourist Trap Until You Do This (Missables + Hidden Tricks)","site":"YouTube · Leonida Report","date":"約 2026-11-22","url":"https://www.youtube.com/watch?v=ojWu3thlzkc","yt":true},{"key":"yt:wiY53W6T4cI","title":"GTA 6 Chapter 1 Missables: The Definitive Checklist Before Tourist Trap","site":"YouTube · Get There Already","date":"約 2026-12-03","url":"https://www.youtube.com/watch?v=wiY53W6T4cI","yt":true},{"key":"yt:XnE5QzxPlkQ","title":"GTA 6 - 11 Missable Items, Weapons, Quests & Cars You NEED to Get! (Chapters 1-3)","site":"YouTube · Arekkz Gaming","date":"約 2026-11-27","url":"https://www.youtube.com/watch?v=XnE5QzxPlkQ","yt":true},{"key":"yt:E85aesTkBzc","title":"GTA 6 第一章千萬別急著接這個任務！錢會全部歸零｜錯過就沒了 #1 #GTA6","site":"YouTube","date":"2026-12-02","url":"https://www.youtube.com/watch?v=E85aesTkBzc","yt":true},{"key":"yt:3Y0-wi9fJT0","title":"【GTA 6 Chapter 4 Starter Guide】Don't Make These 3 Mistakes! You Could Miss the Hidden Felipe Ride...","site":"YouTube","date":"2026-12-04","url":"https://www.youtube.com/watch?v=3Y0-wi9fJT0","yt":true},{"key":"yt:AUVzU59wYmM","title":"《GTA 6》第一章隱藏物品全收集！4樣錯過就永久拿不到的限定道具，Lucia出獄前千萬別急著推進劇情！「Recalibration」任務前務必手動存檔，你拿齊了幾樣？","site":"YouTube · 小綠駭客【遊戲頻道】","date":"約 2026-11-21","url":"https://www.youtube.com/watch?v=AUVzU59wYmM","yt":true},{"key":"yt:bvEX6fyeA6M","title":"【GTA6】進第二章前必看！第一章永久錯過的物品!","site":"YouTube","date":"2026-11-27","url":"https://www.youtube.com/watch?v=bvEX6fyeA6M","yt":true},{"key":"yt:PDmah-Xkgvg","title":"How To Finish Shirley's Missable Favors Before Tourist Trap In GTA 6","site":"YouTube","date":"2026-11-20","url":"https://www.youtube.com/watch?v=PDmah-Xkgvg","yt":true}]},"C":{"name":"傳奇／特殊物品（槍枝、車輛、道具）","list":[{"key":"mf_w","title":"GTA 6 Unique Weapons: Every Variant and Where to Find It","site":"MetaForge","date":"2026-11-21","url":"https://metaforge.app/gta-6/gta-6-unique-weapons-locations","yt":false},{"key":"ign_uw","title":"Unique Weapon Variants - GTA 6 Guide","site":"IGN","date":"2026-11-19","url":"https://www.ign.com/wikis/gta-6/Unique_Weapon_Variants","yt":false},{"key":"ign_free","title":"Best Free Weapons to Find Early","site":"IGN","date":"2026-11-25","url":"https://www.ign.com/wikis/gta-6/Best_Free_Weapons_to_Find_Early","yt":false},{"key":"game8_uw","title":"All Unique and Legendary Weapons","site":"Game8","date":"2026-11-19","url":"https://game8.co/games/GTA-6/archives/638610","yt":false},{"key":"ign_sv","title":"Standout Vehicles - GTA 6 Guide","site":"IGN","date":"2026-11-25（12/1 更新）","url":"https://www.ign.com/wikis/gta-6/Standout_Vehicles","yt":false},{"key":"alcast","title":"All GTA 6 Standout Vehicles: 281 Rare Car Locations by Set","site":"AlcastHQ","date":"2026-12-04","url":"https://alcasthq.com/gta-6-standout-vehicles/","yt":false},{"key":"game8_sv","title":"List of All Standout Vehicles","site":"Game8","date":"2026-11-19","url":"https://game8.co/games/GTA-6/archives/638607","yt":false},{"key":"meowdb_c","title":"GTA 6 Rare Car Locations and Randy's Wish List","site":"NiaMeowDB","date":"2026-12-02","url":"https://meowdb.com/gta6/rare-cars","yt":false},{"key":"hotcars","title":"GTA 6's 7 Rarest Cars And How To Get Them","site":"HotCars","date":"2026-11-21（11/23 更新）","url":"https://www.hotcars.com/gta-6s-5-rarest-cars-how-to-get-them/","yt":false},{"key":"ppx_randy","title":"GTA 6 Randy's Wish List Car Locations Walkthrough","site":"PowerPyx","date":"2026-11-25","url":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/","yt":false},{"key":"ign_randy","title":"Randy's Wish List - All Randy's Car Locations","site":"IGN","date":"2026-11-22","url":"https://www.ign.com/wikis/gta-6/Randy%27s_Wish_List_-_All_Randy%27s_Car_Locations","yt":false},{"key":"duuro_randy","title":"GTA 6 Randy's Wish List: Every Car Location","site":"Duuro Plays","date":"2026-11-30","url":"https://duuro.net/blog/gta-6-randys-wish-list","yt":false},{"key":"rt_randy","title":"GTA 6 Randy's Wishlist car locations","site":"Radio Times","date":"2026-11-30","url":"https://www.radiotimes.com/technology/gaming/gta-6-randys-wishlist-cars/","yt":false},{"key":"mf_car","title":"How to Get Jason's Car Back in GTA 6: '70 Ganado Location","site":"MetaForge","date":"2026-12-02","url":"https://metaforge.app/gta-6/gta-6-how-to-get-jasons-car-back","yt":false},{"key":"gfinity","title":"GTA 6: How to Get Jason's Vapid Ganado Back","site":"Gfinity Esports","date":"2026-12-01","url":"https://www.gfinityesports.com/article/gta-6-how-to-get-jasons-vapid-ganado-back-plus-brians-pistol-free-garage","yt":false},{"key":"gamerch_car","title":"【GTA6】特殊車輛・稀有車輛位置一覽","site":"Gamerch（繁中）","date":"2026-11-19","url":"https://gamerch.com/gta6/1034411?hl=zh-TW","yt":false},{"key":"pino_ar","title":"【GTA6】全金色／獨特武器位置與獲取！（突擊步槍篇）","site":"PinoGamer 皮諾電玩","date":"查閱 2026-12-05","url":"https://pinogamer.com/21666","yt":false},{"key":"pino_sr","title":"【GTA6】全金色／獨特武器位置與獲取！（獵用步槍篇）","site":"PinoGamer 皮諾電玩","date":"2026-12-02","url":"https://pinogamer.com/21674","yt":false},{"key":"baha_crab","title":"【攻略】獨特武器 螃蟹屋VF5 取得方法","site":"巴哈姆特哈啦區","date":"2026-11-20","url":"https://forum.gamer.com.tw/C.php?bsn=4737&snA=117988","yt":false},{"key":"baha_ak","title":"【攻略】GTA6必拿免費永久金色AK＋金色跑車｜隱藏保險箱密碼","site":"巴哈姆特哈啦區","date":"2026-11-21","url":"https://forum.gamer.com.tw/C.php?bsn=4737&snA=118072","yt":false},{"key":"baha_arsenal","title":"【GTA6】GTA6隱藏軍火庫曝光｜5把金色武器一次拿","site":"巴哈姆特創作大廳","date":"2026-11-29","url":"https://home.gamer.com.tw/artwork.php?sn=6439460","yt":false},{"key":"baha_bunker","title":"【攻略】GTA6隱藏神秘地堡","site":"巴哈姆特哈啦區","date":"2026-11-27","url":"https://forum.gamer.com.tw/C.php?bsn=4737&snA=118366","yt":false},{"key":"gtaboss","title":"GTA 6 Secret Bunker: Free Tank and Focus Upgrade","site":"GTA Boss","date":"2026-11-27","url":"https://www.gtaboss.gg/gta-6/guides/gta-6-secret-bunker","yt":false},{"key":"gamerant_bunker","title":"How to Open the Mysterious Bunker in GTA 6","site":"Game Rant","date":"2026-11-21","url":"https://gamerant.com/gta-6-president-bunker-location-all-codes/","yt":false},{"key":"detonated","title":"All GTA 6 Unique Weapon Variant Locations","site":"Detonated","date":"2026-11-20","url":"https://detonated.com/gta-6-weapon-variant-locations","yt":false},{"key":"outputlag_w","title":"GTA 6 Unique Weapons: Every Gold Gun Location So Far","site":"Output Lag","date":"2026-11-20","url":"https://outputlag.com/guides/gta-6-unique-weapons-locations/","yt":false},{"key":"sr_w","title":"GTA 6: All Unique Weapons & Where To Find Them","site":"Screen Rant","date":"2026-11-23","url":"https://screenrant.com/gta-6-unique-weapons-locations/","yt":false},{"key":"dexerto","title":"All Unique Weapon Locations in GTA 6","site":"Dexerto","date":"2026-11-24","url":"https://www.dexerto.com/wikis/gta-6/unique-weapon-locations/","yt":false},{"key":"gamerch_w","title":"【GTA6】隱藏武器・獨特武器取得地點一覽","site":"Gamerch（繁中）","date":"2026-11-20","url":"https://gamerch.com/gta6/1034777?hl=zh-TW","yt":false},{"key":"sohu_ue","title":"《GTA6》终极版奖励全收集攻略","site":"搜狐","date":"2026-11-29","url":"https://www.sohu.com/a/1107865010_122969565","yt":false},{"key":"reddit_uw","title":"Can you lose a unique weapon once it's in your gun locker?","site":"Reddit r/GTA6","date":"查閱 2026-12-05","url":"https://www.reddit.com/r/GTA6/comments/1y63ol4/can_you_lose_a_unique_weapon_once_its_in_your_gun/","yt":false},{"key":"leonidaverse","title":"GTA 6 Rare Cars（互動地圖分類）","site":"Leonida Verse","date":"查閱 2026-12-05","url":"https://leonidaverse.com/en/gta-6-map/category/vehicle-spawns","yt":false},{"key":"yt:NsJ4RIdL0x8","title":"GTA 6 - 9 Secret & GOLD Weapons You NEED To Get! (All Unique  Locations)","site":"YouTube · Arekkz Gaming","date":"約 2026-11-21","url":"https://www.youtube.com/watch?v=NsJ4RIdL0x8","yt":true},{"key":"yt:NP02EJWbOn8","title":"10 Secret Weapons You NEED To Find in GTA 6 (Legendary Guide)","site":"YouTube · Legacy Gaming","date":"約 2026-11-30","url":"https://www.youtube.com/watch?v=NP02EJWbOn8","yt":true},{"key":"yt:-tGxzUESkiE","title":"GTA 6 All 130 Legendary Weapons (Every Unique & Gold Weapon Location)","site":"YouTube · 100% Guides","date":"約 2026-12-01","url":"https://www.youtube.com/watch?v=-tGxzUESkiE","yt":true},{"key":"yt:-eA9Gx0qD0Y","title":"GTA 6: Every Gold Gun + Location (All 118 Unique Weapons)","site":"YouTube · PlayWithMuteeb","date":"約 2026-11-26","url":"https://www.youtube.com/watch?v=-eA9Gx0qD0Y","yt":true},{"key":"yt:vn4ffsOJdds","title":"30 Unique Weapon Variants Locations GTA 6","site":"YouTube · WoW Quests","date":"約 2026-11-25","url":"https://www.youtube.com/watch?v=vn4ffsOJdds","yt":true},{"key":"yt:yWYddLr-K3M","title":"20 UNIQUE Weapons You NEED to Get in GTA 6 (All Locations)","site":"YouTube · Misleading","date":"約 2026-11-21","url":"https://www.youtube.com/watch?v=yWYddLr-K3M","yt":true},{"key":"yt:aNGZJTCP1Es","title":"How To Get ALL Rare Cars in GTA 6! (New Rare Car Locations Guide)","site":"YouTube · Hakiii","date":"約 2026-11-27","url":"https://www.youtube.com/watch?v=aNGZJTCP1Es","yt":true},{"key":"yt:18PWqFgCQ4U","title":"GTA 6 - SECRET Street Racing Car Locations! (Custom 'Standout' Cars)","site":"YouTube · CovertMF","date":"約 2026-11-22","url":"https://www.youtube.com/watch?v=18PWqFgCQ4U","yt":true},{"key":"yt:0XJyw-1TFLw","title":"GTA 6 – 17 SECRET Cars Hidden in SCOOP Containers (Don't Waste Your Cash!)","site":"YouTube · LunarGaming","date":"約 2026-12-03","url":"https://www.youtube.com/watch?v=0XJyw-1TFLw","yt":true},{"key":"yt:7C4w2eLLjiM","title":"25 BEST Free Cars in GTA 6 (Locations + Which to Keep)","site":"YouTube · Caspahz","date":"約 2026-12-02","url":"https://www.youtube.com/watch?v=7C4w2eLLjiM","yt":true},{"key":"yt:Gw6t8MWowH0","title":"GTA 6 - 10 BEST Secret Cars You Don't Want to Miss! (FREE Supercars, Tiny Car & NO Clone Keys)","site":"YouTube · Arekkz Gaming","date":"約 2026-11-25","url":"https://www.youtube.com/watch?v=Gw6t8MWowH0","yt":true},{"key":"yt:9Vn-Z6UiTa0","title":"ALL RARE CAR LOCATIONS in GTA 6 (Free Car Locations)","site":"YouTube · ImHybrid","date":"約 2026-11-24","url":"https://www.youtube.com/watch?v=9Vn-Z6UiTa0","yt":true},{"key":"yt:EYGSLjkNscc","title":"Who Killed President Russo? GTA 6 Bunker Easter Egg","site":"YouTube · GTA6Info","date":"約 2026-11-26","url":"https://www.youtube.com/watch?v=EYGSLjkNscc","yt":true},{"key":"yt:7vJqftMQDZ8","title":"How to Unlock the Hidden Military Bunker in GTA 6 (Free Tank + Legendary Weapons)","site":"YouTube · SubscribeForTacos","date":"約 2026-11-28","url":"https://www.youtube.com/watch?v=7vJqftMQDZ8","yt":true},{"key":"yt:QidWFcrawKY","title":"GTA 6 - Finding President Russo's Secret Bunker & Free Tank Easter Egg Guide","site":"YouTube · TheGamingRevolution","date":"約 2026-11-26","url":"https://www.youtube.com/watch?v=QidWFcrawKY","yt":true},{"key":"yt:OT9VS3yBodM","title":"GTA 6 SECRET BUNKER FOUND IN GRASSRIVERS","site":"YouTube · Robbin Rams","date":"約 2026-11-21","url":"https://www.youtube.com/watch?v=OT9VS3yBodM","yt":true},{"key":"yt:WFFFDIuUVPw","title":"GTA 6: PRESIDENT RUSSO'S SECRET BUNKER! UNLOCK A TANK & 2 ...","site":"YouTube","date":"2026-11-23","url":"https://www.youtube.com/watch?v=WFFFDIuUVPw","yt":true},{"key":"yt:Yolu8kwNbGg","title":"GTA 6 How to Get Jason's Original Car Back (Vapid Ganado)","site":"YouTube","date":"查閱 2026-12-05","url":"https://www.youtube.com/watch?v=Yolu8kwNbGg","yt":true}]}}}</script>
+<script>
+(function () {
+  'use strict';
+  // 由程式自行決定初始捲動位置，不讓瀏覽器還原上次位置
+  if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ } }
+
+  /* ---------- 基本工具 ---------- */
+  var DATA;
+  try { DATA = JSON.parse(document.getElementById('data').textContent); }
+  catch (e) { DATA = {}; }
+  var chapters = DATA.chapters || [];
+  var items = DATA.items || [];
+  var regions = DATA.regions || [];
+  var PREFIX = 'gta6lazymap:';
+  var TABS = ['flow', 'prep', 'items', 'map'];
+  var TYPE_ORDER = ['槍枝', '車輛', '道具／服裝', '收集品', '彩蛋／隱藏'];
+
+  var store = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(PREFIX + k); return v === null ? d : JSON.parse(v); }
+      catch (e) { return d; }
+    },
+    set: function (k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) { /* 無痕模式等 */ } },
+    del: function (k) { try { localStorage.removeItem(PREFIX + k); } catch (e) { /* ignore */ } }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  /* 建立 DOM：所有資料一律以 textContent / setAttribute 寫入，不用 innerHTML */
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'class') el.className = v;
+        else if (k === 'text') el.textContent = v;
+        else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? '' : String(v));
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { append(el, x); }); return; }
+    if (typeof c === 'string' || typeof c === 'number') el.appendChild(document.createTextNode(String(c)));
+    else el.appendChild(c);
+  }
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function s(tag, attrs) {
+    var el = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') el.textContent = attrs[k];
+      else el.setAttribute(k, String(attrs[k]));
+    });
+    for (var i = 2; i < arguments.length; i++) if (arguments[i]) el.appendChild(arguments[i]);
+    return el;
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : null; }
+
+  function norm(x) {
+    var t = String(x === null || x === undefined ? '' : x);
+    try { t = t.normalize('NFKC'); } catch (e) { /* 舊瀏覽器 */ }
+    return t.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function tokens(q) { return norm(q).split(' ').filter(Boolean); }
+  function hit(toks, hay) {
+    for (var i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) === -1) return false;
+    return true;
+  }
+
+  /* ---------- 標籤 ---------- */
+  var STATUS = {
+    '已確認': ['st-ok', '✓'],
+    '社群推測': ['st-guess', '?'],
+    '來源不一': ['st-diff', '⇄']
+  };
+  function statusBadge(st) {
+    var m = STATUS[st] || ['st-guess', '?'];
+    return h('span', { 'class': 'badge ' + m[0], title: '資料狀態：' + (st || '未標示') },
+      h('span', { 'aria-hidden': 'true', text: m[1] }), st || '未標示');
+  }
+  function missBadge(m) {
+    var cls = 'm-unk';
+    if (m === '會錯過' || m === true) cls = 'm-yes';
+    else if (m === '不會錯過' || m === false) cls = 'm-no';
+    else if (m === '可能會錯過' || m === '部分會錯過') cls = 'm-part';
+    var label = m === true ? '會錯過' : m === false ? '不會錯過' : (m || '查不到');
+    return h('span', { 'class': 'badge ' + cls, text: (cls === 'm-yes' ? '⚠ ' : '') + label });
+  }
+  function isMissable(m) { return m === '會錯過' || m === '可能會錯過' || m === '部分會錯過'; }
+  function srcLinks(src) {
+    if (!src || !src.length) return null;
+    var wrap = h('span', { 'class': 'srcs' }, h('span', { 'class': 'muted', text: '來源：' }));
+    src.forEach(function (x) {
+      var u = safeUrl(x.url);
+      var label = (x.label || '來源') + (x.date ? '（' + x.date + '）' : '');
+      if (u) wrap.appendChild(h('a', { href: u, target: '_blank', rel: 'noopener', text: label }));
+      else wrap.appendChild(h('span', { 'class': 'muted', text: ' ' + label }));
+    });
+    return wrap;
+  }
+  function chapterById(no) {
+    for (var i = 0; i < chapters.length; i++) if (chapters[i].no === no) return chapters[i];
+    return null;
+  }
+  var regionById = {};
+  regions.forEach(function (r) { regionById[r.id] = r; });
+  function regionName(id) {
+    if (id === 'all') return '全地圖';
+    var r = regionById[id];
+    return r ? r.zh : (id || '');
+  }
+
+  /* ---------- 狀態 ---------- */
+  var state = {
+    q: '',
+    type: 'all',
+    missOnly: false,
+    chapter: 'all',
+    iq: '',
+    region: null,
+    expanded: {}
+  };
+  var checks = store.get('checks', {});
+  if (!checks || typeof checks !== 'object' || Array.isArray(checks)) checks = {};
+
+  /* ---------- 頁首 ---------- */
+  $('updated').textContent = DATA.updated || '—';
+
+  function renderFacts() {
+    var ul = $('factList');
+    (DATA.facts || []).forEach(function (f) {
+      ul.appendChild(h('li', null, f.text, ' ', statusBadge(f.status), ' ', srcLinks(f.src)));
+    });
+  }
+
+  function lossKeep(p) {
+    return h('div', { 'class': 'cols2' },
+      h('div', { 'class': 'lose' }, h('h3', { text: '✕ 會失去' }),
+        h('ul', null, (p.lose || []).map(function (t) { return h('li', { text: t }); }))),
+      h('div', { 'class': 'keep' }, h('h3', { text: '✓ 會保留' }),
+        h('ul', null, (p.keep || []).map(function (t) { return h('li', { text: t }); }))));
+  }
+
+  function renderBanner() {
+    var b = $('banner');
+    var c1 = chapterById(1);
+    if (!c1 || !c1.ponr) { b.hidden = true; return; }
+    var p = c1.ponr;
+    append(b, [
+      h('h2', { text: '⚠ 第1章不可逆點：' + (p.title || '觀光陷阱（Tourist Trap）') }),
+      p.trigger ? h('p', { 'class': 'trig', text: '觸發：' + p.trigger }) : null,
+      lossKeep(p),
+      p.chain ? h('p', { 'class': 'chain', text: '⚠ ' + p.chain }) : null,
+      h('button', {
+        type: 'button', 'class': 'btn',
+        onclick: function () { goTab('prep', 'grp-1'); }
+      }, '→ 看第1章必做清單')
+    ]);
+  }
+
+  /* ---------- 分頁 ---------- */
+  var tabLinks = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a[data-tab]'));
+  function showTab(id) {
+    if (TABS.indexOf(id) === -1) id = 'flow';
+    TABS.forEach(function (t) { $(t).hidden = t !== id; });
+    tabLinks.forEach(function (a) {
+      if (a.getAttribute('data-tab') === id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    store.set('tab', id);
+    return id;
+  }
+  function goTab(id, targetId) {
+    id = showTab(id);
+    if (location.hash !== '#' + id) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// 某些情況 */ }
+    }
+    var target = (targetId && $(targetId)) || $(id);
+    var nav = $('tabs');
+    // 只有在已經捲過分頁列時才捲動，避免每次切換都跳
+    if (targetId || nav.getBoundingClientRect().top <= 0) {
+      target.scrollIntoView({ block: 'start' });
+    }
+  }
+  tabLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      goTab(a.getAttribute('data-tab'));
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    var id = location.hash.slice(1);
+    if (TABS.indexOf(id) !== -1) showTab(id);
+  });
+
+  function updateNavH() {
+    var hgt = $('tabs').offsetHeight || 60;
+    document.documentElement.style.setProperty('--nav-h', hgt + 'px');
+  }
+  window.addEventListener('resize', updateNavH);
+
+  /* ---------- 主線流程 ---------- */
+  function renderRoadmap() {
+    var rm = $('roadmap');
+    chapters.forEach(function (c, i) {
+      rm.appendChild(h('button', {
+        type: 'button', 'class': 'rm-ch', role: 'listitem',
+        onclick: function () { goTab('flow', 'ch-' + c.no); }
+      }, h('b', { text: '第' + c.no + '章' }), h('span', { text: c.zh })));
+      if (i < chapters.length - 1) {
+        rm.appendChild(h('div', { 'class': 'rm-gap', 'aria-hidden': 'false' },
+          h('span', { 'class': 'rm-arrow', 'aria-hidden': 'true', text: '→' }),
+          c.ponr ? h('span', { 'class': 'rm-ponr', text: '⚠ ' + c.ponr.title }) : null,
+          h('span', { 'class': 'rm-arrow', 'aria-hidden': 'true', text: '→' })));
+      }
+    });
+  }
+
+  function missionHay(c, m) {
+    return norm([m.zh, m.en, m.note, '第' + c.no + '章', c.zh, c.en, '任務'].join(' '));
+  }
+  function sideHay(c, x) {
+    return norm([x.zh, x.en, x.when, x.who, x.status, x.miss ? '會錯過' : '不會錯過', '支線', '第' + c.no + '章'].join(' '));
+  }
+
+  function missionNode(m) {
+    var cls = 'tl-item' + (m.tag === 'ponr' ? ' ponr' : m.tag === 'warn' ? ' warn' : m.tag === 'hidden' ? ' hidden-m' : '');
+    return h('li', { 'class': cls },
+      h('span', { 'class': 'tl-num', 'aria-hidden': 'true', text: m.n }),
+      h('div', { 'class': 'tl-body' },
+        m.tag === 'ponr' ? h('span', { 'class': 'ponr-flag', text: '⚠ 過了就回不去' }) : null,
+        h('div', { 'class': 'tl-title' },
+          h('span', { 'class': 'sr-only', text: '任務 ' + m.n + '：' }),
+          m.tag === 'warn' ? h('span', { 'class': 'warnmark', title: '注意：這裡有會錯過的東西', text: '！' }) : null,
+          m.zh),
+        m.en ? h('span', { 'class': 'en', lang: 'en', text: m.en }) : null,
+        m.note ? h('div', { 'class': 'tl-note', text: m.note }) : null));
+  }
+
+  function renderChapter(c, toks) {
+    var searching = toks.length > 0;
+    var ms = c.missions || [];
+    var sides = c.sides || [];
+    var mShow, sShow;
+    if (searching) {
+      mShow = ms.filter(function (m) { return hit(toks, missionHay(c, m)); });
+      sShow = sides.filter(function (x) { return hit(toks, sideHay(c, x)); });
+      if (!mShow.length && !sShow.length) return null;
+    } else {
+      mShow = ms; sShow = sides;
+    }
+
+    var ol = h('ol', { 'class': 'tl' });
+    var long = ms.length > 8;
+    var collapsed = !searching && long && !state.expanded[c.no];
+    if (collapsed) {
+      var last = -1;
+      ms.forEach(function (m, i) {
+        var keep = i === 0 || i === ms.length - 1 || m.tag === 'ponr' || m.tag === 'warn';
+        if (!keep) return;
+        var gap = i - last - 1;
+        if (gap > 0) {
+          ol.appendChild(h('li', { 'class': 'tl-gap' }, h('button', {
+            type: 'button', onclick: function () { state.expanded[c.no] = true; renderFlow(); }
+          }, '⋯ 省略 ' + gap + ' 個任務（點此展開）')));
+        }
+        ol.appendChild(missionNode(m));
+        last = i;
+      });
+    } else {
+      mShow.forEach(function (m) { ol.appendChild(missionNode(m)); });
+    }
+
+    var left = h('div', null,
+      h('h4', { text: '主線任務（' + (searching ? mShow.length + ' / ' : '') + ms.length + '）' }),
+      mShow.length ? ol : h('p', { 'class': 'muted small', text: '沒有符合搜尋的主線任務。' }),
+      (!searching && long) ? h('button', {
+        type: 'button', 'class': 'btn expand', 'aria-expanded': state.expanded[c.no] ? 'true' : 'false',
+        onclick: function () { state.expanded[c.no] = !state.expanded[c.no]; renderFlow(); }
+      }, state.expanded[c.no] ? '收合（只看重點）' : '展開全部（' + ms.length + ' 個任務）') : null);
+
+    var right = h('div', { 'class': 'branch' },
+      h('h4', { text: '支線／旁支（' + (searching ? sShow.length + ' / ' : '') + sides.length + '）' }),
+      sShow.length ? h('ul', null, sShow.map(function (x) {
+        return h('li', null,
+          h('div', null, h('span', { 'class': 'side-t', text: x.zh }), ' ', missBadge(!!x.miss)),
+          x.en ? h('span', { 'class': 'en', lang: 'en', text: x.en }) : null,
+          h('div', { 'class': 'kv' }, h('b', { text: '時機：' }), x.when || '—', '　', h('b', { text: '角色：' }), x.who || '—'),
+          h('div', { 'class': 'meta' }, statusBadge(x.status), srcLinks(x.src)));
+      })) : h('p', { 'class': 'muted small', text: searching ? '沒有符合搜尋的支線。' : '本章沒有列出支線。' }));
+
+    var p = c.ponr;
+    var ponrBox = p ? h('div', { 'class': 'ponrbox' },
+      h('h4', { text: '⚠ 不可逆點：' + p.title }),
+      p.trigger ? h('p', null, h('b', { text: '觸發：' }), p.trigger) : null,
+      lossKeep(p),
+      p.chain ? h('p', null, h('b', { text: '連鎖：' }), p.chain) : null,
+      h('div', { 'class': 'meta' }, statusBadge(p.status), srcLinks(p.src))) : null;
+
+    return h('article', { 'class': 'chap', id: 'ch-' + c.no, 'aria-labelledby': 'chh-' + c.no },
+      h('div', { 'class': 'chap-h' },
+        h('h3', { id: 'chh-' + c.no }, h('span', { 'class': 'no', text: '第' + c.no + '章' }), c.zh),
+        h('span', { 'class': 'en', lang: 'en', text: c.en }),
+        h('span', { 'class': 'small muted', text: '📍 ' + (c.area || '') + '　·　主線 ' + (c.count || ms.length) + ' 個任務' })),
+      h('div', { 'class': 'chap-body' }, left, right),
+      ponrBox);
+  }
+
+  function renderFlow() {
+    var box = $('chapters');
+    clear(box);
+    var toks = tokens(state.q);
+    var n = 0;
+    chapters.forEach(function (c) {
+      var card = renderChapter(c, toks);
+      if (card) { box.appendChild(card); n++; }
+    });
+    var fc = $('flowCount');
+    if (toks.length) {
+      fc.hidden = false;
+      fc.textContent = n ? '搜尋「' + state.q.trim() + '」：只顯示符合的任務與支線。' : '';
+      if (!n) box.appendChild(h('p', { 'class': 'empty', text: '找不到符合「' + state.q.trim() + '」的任務。' }));
+    } else {
+      fc.hidden = true;
+    }
+  }
+
+  function countFlowHits(toks) {
+    var n = 0;
+    chapters.forEach(function (c) {
+      (c.missions || []).forEach(function (m) { if (hit(toks, missionHay(c, m))) n++; });
+      (c.sides || []).forEach(function (x) { if (hit(toks, sideHay(c, x))) n++; });
+    });
+    return n;
+  }
+
+  /* ---------- 進入前必做 ---------- */
+  var allCheckIds = [];
+  chapters.forEach(function (c) { (c.checklist || []).forEach(function (k) { allCheckIds.push(k.id); }); });
+
+  function saveChecks() { store.set('checks', checks); }
+
+  function renderPrep() {
+    var box = $('groups');
+    clear(box);
+    chapters.forEach(function (c) {
+      var list = c.checklist || [];
+      if (!list.length) return;
+      var cnt = h('span', { 'class': 'cnt' });
+      var ul = h('ul', { 'class': 'checks' });
+      list.forEach(function (k) {
+        var id = 'chk-' + k.id;
+        var input = h('input', { type: 'checkbox', id: id });
+        input.checked = !!checks[k.id];
+        input.addEventListener('change', function () {
+          if (input.checked) checks[k.id] = true; else delete checks[k.id];
+          saveChecks();
+          updateProgress();
+        });
+        ul.appendChild(h('li', null, h('label', { 'class': 'chk', 'for': id },
+          input, h('span', { 'class': 'box', 'aria-hidden': 'true' }),
+          h('span', { 'class': 'ctext' },
+            h('span', { 'class': 'ct', text: k.text }),
+            k.deadline ? h('span', { 'class': 'kv', text: '　期限：' + k.deadline }) : null,
+            h('span', { 'class': 'meta' }, statusBadge(k.status), srcLinks(k.src))))));
+      });
+      cnt.setAttribute('data-ch', c.no);
+      box.appendChild(h('div', { 'class': 'group', id: 'grp-' + c.no },
+        h('div', { 'class': 'group-h' },
+          h('h3', null, h('span', { style: 'color:var(--pink)', text: '第' + c.no + '章 ' }), c.zh), cnt),
+        c.ponr ? h('p', { 'class': 'sub', text: '⚠ 在「' + c.ponr.title + '」之前做完' }) : null,
+        ul));
+    });
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var done = 0, total = 0;
+    chapters.forEach(function (c) {
+      var list = c.checklist || [];
+      var d = list.filter(function (k) { return checks[k.id]; }).length;
+      done += d; total += list.length;
+      var el = document.querySelector('.cnt[data-ch="' + c.no + '"]');
+      if (el) {
+        el.textContent = '已完成 ' + d + ' / ' + list.length;
+        el.className = 'cnt' + (list.length && d === list.length ? ' done' : '');
+      }
+    });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    $('progTxt').textContent = done + ' / ' + total + '（' + pct + '%）';
+    $('progFill').style.width = pct + '%';
+    var bar = $('progBar');
+    bar.setAttribute('aria-valuemax', String(total));
+    bar.setAttribute('aria-valuenow', String(done));
+    $('tabProg').textContent = done + '/' + total;
+  }
+
+  function b64encode(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64decode(code) {
+    var bin = atob(code.replace(/\s+/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function ioMsg(t, ok) {
+    var m = $('ioMsg');
+    m.textContent = t;
+    m.style.color = ok ? 'var(--green)' : '#ff8a8a';
+  }
+
+  $('resetAll').addEventListener('click', function () {
+    if (!window.confirm('確定要清除所有打勾嗎？這個動作無法復原。')) return;
+    checks = {};
+    store.del('checks');
+    renderPrep();
+    ioMsg('已重置全部打勾。', true);
+  });
+  $('exportBtn').addEventListener('click', function () {
+    var ids = allCheckIds.filter(function (id) { return checks[id]; });
+    var code = b64encode(JSON.stringify({ v: 1, app: 'gta6lazymap', checked: ids }));
+    var ta = $('ioText');
+    ta.value = code;
+    ta.focus();
+    ta.select();
+    ioMsg('已產生進度碼（' + ids.length + ' 項已勾選），請複製保存。', true);
+  });
+  $('importBtn').addEventListener('click', function () {
+    var raw = $('ioText').value.trim();
+    if (!raw) { ioMsg('請先把進度碼貼到上方文字框。', false); return; }
+    var obj;
+    try { obj = JSON.parse(b64decode(raw)); }
+    catch (e) { ioMsg('進度碼格式錯誤，無法讀取。', false); return; }
+    if (!obj || !Array.isArray(obj.checked)) { ioMsg('進度碼內容不正確。', false); return; }
+    var valid = obj.checked.filter(function (id) { return typeof id === 'string' && allCheckIds.indexOf(id) !== -1; });
+    if (!window.confirm('匯入會覆蓋目前的打勾（共 ' + valid.length + ' 項），確定嗎？')) return;
+    checks = {};
+    valid.forEach(function (id) { checks[id] = true; });
+    saveChecks();
+    renderPrep();
+    ioMsg('匯入完成：' + valid.length + ' 項已勾選。', true);
+  });
+
+  /* ---------- 物品 ---------- */
+  var types = TYPE_ORDER.filter(function (t) { return items.some(function (it) { return it.type === t; }); });
+  items.forEach(function (it) { if (types.indexOf(it.type) === -1) types.push(it.type); });
+
+  items.forEach(function (it) {
+    var r = regionById[it.region];
+    it._hay = norm([it.type, it.zh, it.en, it.loc, it.cond, it.deadline, it.miss, it.status,
+      regionName(it.region), r ? r.en : '', it.chapter ? '第' + it.chapter + '章' : '不限章節', '物品'].join(' '));
+  });
+
+  function renderTypeBar() {
+    var bar = $('typeBar');
+    clear(bar);
+    ['all'].concat(types).forEach(function (t) {
+      var n = t === 'all' ? items.length : items.filter(function (it) { return it.type === t; }).length;
+      bar.appendChild(h('button', {
+        type: 'button', 'class': 'btn', 'aria-pressed': state.type === t ? 'true' : 'false',
+        onclick: function () { state.type = t; renderTypeBar(); renderItems(); }
+      }, (t === 'all' ? '全部' : t) + ' ' + n));
+    });
+  }
+
+  function renderChapterSelect() {
+    var sel = $('chSel');
+    sel.appendChild(h('option', { value: 'all', text: '全部章節' }));
+    chapters.forEach(function (c) {
+      sel.appendChild(h('option', { value: String(c.no), text: '第' + c.no + '章 ' + c.zh }));
+    });
+    if (items.some(function (it) { return it.chapter === null || it.chapter === undefined; })) {
+      sel.appendChild(h('option', { value: 'none', text: '不限章節' }));
+    }
+    sel.addEventListener('change', function () { state.chapter = sel.value; renderItems(); });
+  }
+
+  function renderRegionChip() {
+    var row = $('regionRow');
+    clear(row);
+    if (!state.region) { row.hidden = true; return; }
+    row.hidden = false;
+    row.appendChild(h('span', { 'class': 'chip' },
+      '地區：' + regionName(state.region) + '（含全地圖物品）',
+      h('button', {
+        type: 'button', 'aria-label': '清除地區篩選', text: '✕',
+        onclick: function () { state.region = null; renderRegionChip(); renderItems(); }
+      })));
+  }
+
+  function filterItems(useLocalFilters) {
+    var gt = tokens(state.q);
+    var lt = tokens(state.iq);
+    return items.filter(function (it) {
+      if (gt.length && !hit(gt, it._hay)) return false;
+      if (!useLocalFilters) return true;
+      if (lt.length && !hit(lt, it._hay)) return false;
+      if (state.type !== 'all' && it.type !== state.type) return false;
+      if (state.missOnly && !isMissable(it.miss)) return false;
+      if (state.chapter !== 'all') {
+        if (state.chapter === 'none') { if (it.chapter !== null && it.chapter !== undefined) return false; }
+        else if (String(it.chapter) !== state.chapter) return false;
+      }
+      if (state.region && it.region !== state.region && it.region !== 'all') return false;
+      return true;
+    });
+  }
+
+  function td(label, cls) {
+    var el = h('td', { 'data-label': label, 'class': cls || null });
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+
+  function renderItems() {
+    var body = $('itemBody');
+    clear(body);
+    var list = filterItems(true);
+    list.forEach(function (it) {
+      var chap = it.chapter ? chapterById(it.chapter) : null;
+      body.appendChild(h('tr', { 'class': it.miss === '會錯過' ? 'missrow' : null },
+        td('類型', null, h('span', { 'class': 'typetag', text: it.type })),
+        td('名稱', 'c-name', h('span', { 'class': 'tname', text: it.zh }), it.en ? h('span', { 'class': 'en', lang: 'en', text: it.en }) : null),
+        td('位置', null, h('span', null,
+          h('span', { 'class': 'rg', text: '📍 ' + regionName(it.region) + (chap ? '　·　第' + chap.no + '章起' : '') }),
+          it.loc || '—')),
+        td('條件', null, h('span', { text: it.cond || '—' })),
+        td('最晚取得', null, h('span', { text: it.deadline || '—' })),
+        td('會錯過？', null, h('span', null, missBadge(it.miss))),
+        td('狀態', null, h('span', null, statusBadge(it.status))),
+        td('來源', null, h('span', null, srcLinks(it.src) || '—'))));
+    });
+    if (!list.length) {
+      body.appendChild(h('tr', null, h('td', { colspan: '8', 'class': 'empty', text: '沒有符合條件的物品，試著放寬篩選。' })));
+    }
+    var missN = list.filter(function (it) { return it.miss === '會錯過'; }).length;
+    $('itemCount').textContent = '顯示 ' + list.length + ' / ' + items.length + ' 項，其中 ' + missN + ' 項會錯過';
+  }
+
+  $('missOnly').addEventListener('click', function () {
+    state.missOnly = !state.missOnly;
+    this.setAttribute('aria-checked', state.missOnly ? 'true' : 'false');
+    this.title = '包含「會錯過」「部分會錯過」「可能會錯過」';
+    renderItems();
+  });
+  $('iq').addEventListener('input', function () { state.iq = this.value; renderItems(); });
+
+  /* ---------- 地圖 ---------- */
+  function pickRegion(id) {
+    state.region = id;
+    renderRegionChip();
+    renderItems();
+    goTab('items', 'items');
+  }
+  function regionCount(id) {
+    return items.filter(function (it) { return it.region === id; }).length;
+  }
+  function renderMap() {
+    var g = $('pins');
+    var ul = $('regList');
+    regions.forEach(function (r) {
+      var x = Number(r.x) || 0, y = Number(r.y) || 0;
+      var anchor = x < 140 ? 'start' : x > 420 ? 'end' : 'middle';
+      var lx = anchor === 'start' ? x - 10 : anchor === 'end' ? x + 10 : x;
+      var n = regionCount(r.id);
+      var label = r.zh + '（' + n + ' 項物品）';
+      var pin = s('g', { 'class': 'pin', tabindex: '0', role: 'button', 'aria-label': label },
+        s('title', { text: label + '｜' + (r.en || '') }),
+        s('circle', { 'class': 'halo', cx: x, cy: y, r: 22 }),
+        s('circle', { 'class': 'dot', cx: x, cy: y, r: 9 }),
+        s('text', { x: lx, y: y - 18, 'text-anchor': anchor, text: r.zh }),
+        s('text', { 'class': 'cnt', x: lx, y: y + 30, 'text-anchor': anchor, text: n + ' 項' }));
+      pin.addEventListener('click', function () { pickRegion(r.id); });
+      pin.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickRegion(r.id); }
+      });
+      g.appendChild(pin);
+      ul.appendChild(h('li', null, h('button', {
+        type: 'button', 'class': 'btn', onclick: function () { pickRegion(r.id); }
+      }, h('span', null, h('b', { text: r.zh }), h('span', { 'class': 'en', lang: 'en', text: r.en })),
+        h('span', { 'class': 'muted small', text: n + ' 項 →' }))));
+    });
+    var allN = regionCount('all');
+    if (allN) ul.appendChild(h('li', { 'class': 'small muted', text: '另有 ' + allN + ' 項「全地圖」物品。' }));
+  }
+
+  /* ---------- 全域搜尋 ---------- */
+  var qTimer = null;
+  function applySearch() {
+    renderFlow();
+    renderItems();
+    var sum = $('searchSum');
+    clear(sum);
+    var toks = tokens(state.q);
+    if (!toks.length) { sum.hidden = true; return; }
+    var fn = countFlowHits(toks);
+    var inN = filterItems(false).length;
+    sum.hidden = false;
+    append(sum, [
+      h('span', { 'class': 'small muted', text: '搜尋結果：' }),
+      h('button', { type: 'button', 'class': 'btn', onclick: function () { goTab('flow', 'flow'); } }, '任務／支線 ' + fn + ' 筆'),
+      h('button', { type: 'button', 'class': 'btn', onclick: function () { goTab('items', 'items'); } }, '物品 ' + inN + ' 筆'),
+      h('button', {
+        type: 'button', 'class': 'btn', onclick: function () { $('q').value = ''; state.q = ''; applySearch(); $('q').focus(); }
+      }, '清除')
+    ]);
+  }
+  $('q').addEventListener('input', function () {
+    var v = this.value;
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { state.q = v; applySearch(); }, 120);
+  });
+
+  /* ---------- 頁尾 ---------- */
+  function renderFooter() {
+    var nf = $('nfList');
+    var list = DATA.notfound || [];
+    if (!list.length) $('notfound').hidden = true;
+    list.forEach(function (t) { nf.appendChild(h('li', { text: t })); });
+
+    var box = $('sources');
+    var src = DATA.sources || {};
+    var total = 0, ytTotal = 0;
+    ['A', 'B', 'C'].forEach(function (k) {
+      var g = src[k];
+      if (!g) return;
+      var l = g.list || [];
+      var yt = l.filter(function (x) { return x.yt; }).length;
+      total += l.length; ytTotal += yt;
+      box.appendChild(h('details', { 'class': 'srcgrp' },
+        h('summary', null, k + '. ' + (g.name || ''), ' ',
+          h('span', { 'class': 'muted', text: '（' + l.length + ' 個來源，其中 YouTube ' + yt + ' 個）' })),
+        h('ol', null, l.map(function (x) {
+          var u = safeUrl(x.url);
+          return h('li', null,
+            h('span', { 'class': 'date', text: x.date || '' }),
+            h('span', { 'class': 'site', text: x.site || '' }),
+            x.yt ? h('span', { 'class': 'yt', title: 'YouTube 影片', 'aria-label': 'YouTube 影片', text: '▶' }) : null,
+            u ? h('a', { href: u, target: '_blank', rel: 'noopener', text: x.title || u }) : h('span', { text: x.title || '' }));
+        }))));
+    });
+    $('srcSummary').textContent = '共 ' + total + ' 個來源（YouTube ' + ytTotal + ' 個），點開各類查看。';
+  }
+
+  /* ---------- 回頂部 ---------- */
+  var topBtn = $('totop');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  window.addEventListener('scroll', function () { topBtn.hidden = window.scrollY < 400; }, { passive: true });
+
+  /* ---------- 啟動 ---------- */
+  renderFacts();
+  renderBanner();
+  renderRoadmap();
+  renderFlow();
+  renderPrep();
+  renderTypeBar();
+  renderChapterSelect();
+  renderRegionChip();
+  renderItems();
+  renderMap();
+  renderFooter();
+  updateNavH();
+
+  // 初次載入：網址帶分頁 hash 才捲到該分頁，否則一律停在最上方
+  var hashTab = location.hash.slice(1);
+  var fromHash = TABS.indexOf(hashTab) !== -1;
+  var initial = showTab(fromHash ? hashTab : store.get('tab', 'flow'));
+  // 不再於初始化時寫入 #hash，避免重新整理時觸發瀏覽器原生錨點捲動
+  function instantScroll(fn) {
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    fn();
+    root.style.scrollBehavior = prev;
+  }
+  function applyInitialScroll() {
+    instantScroll(function () {
+      if (fromHash) $(initial).scrollIntoView({ block: 'start' });
+      else window.scrollTo(0, 0);
+    });
+  }
+  applyInitialScroll();
+  if (document.readyState === 'complete') requestAnimationFrame(applyInitialScroll);
+  else window.addEventListener('load', function () { requestAnimationFrame(applyInitialScroll); }, { once: true });
+})();
+</script>
+</body>
+</html>
